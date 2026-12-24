@@ -3,15 +3,15 @@
  "method": "maps CLI (country KR) — 이름+주소 장소검색 좌표를 기본으로 하고, 주소 지오코딩·역지오코딩(구 일치)으로 교차 검증",
  "bounds": {
   "lat": [
-   37.41,
-   37.71
+   37.0083,
+   37.7587
   ],
   "lng": [
-   126.76,
-   127.19
+   126.6342,
+   127.1576
   ]
  },
- "total": 41,
+ "total": 74,
  "centers": [
   {
    "index": 0,
@@ -749,6 +749,600 @@
     126.886744
    ],
    "reverseAddress": "서울특별시 양천구 안양천로 1071",
+   "guMatches": true
+  },
+  {
+   "index": 41,
+   "id": "inha",
+   "name": "인하대병원 건강증진센터",
+   "gu": "제물포구",
+   "district": "",
+   "address": "인천 제물포구 인항로 27 (신흥동 3가)",
+   "lat": 37.458855,
+   "lng": 126.634167,
+   "verified": true,
+   "source": "maps geocode: 인천 제물포구 인항로 27 (신흥동 3가)",
+   "addressGeocode": [
+    37.458855,
+    126.634167
+   ],
+   "reverseAddress": "인천광역시 제물포구 인항로 27 (신흥동 3가)",
+   "guMatches": true
+  },
+  {
+   "index": 42,
+   "id": "gil",
+   "name": "가천대 길병원 건강증진센터",
+   "gu": "남동구",
+   "district": "구월",
+   "address": "인천 남동구 남동대로774번길 21 (구월동)",
+   "lat": 37.452099,
+   "lng": 126.709695,
+   "verified": true,
+   "source": "maps geocode: 인천 남동구 남동대로774번길 21 (구월동)",
+   "addressGeocode": [
+    37.452099,
+    126.709695
+   ],
+   "reverseAddress": "인천광역시 남동구 남동대로774번길 21 (구월동)",
+   "guMatches": true
+  },
+  {
+   "index": 43,
+   "id": "ismc-incheon",
+   "name": "가톨릭대학교 인천성모병원 종합건강증진센터",
+   "gu": "부평구",
+   "district": "부평",
+   "address": "인천 부평구 동수로 56 (부평동)",
+   "lat": 37.484132,
+   "lng": 126.725207,
+   "verified": true,
+   "source": "maps geocode: 인천 부평구 동수로 56 (부평동)",
+   "addressGeocode": [
+    37.484132,
+    126.725207
+   ],
+   "reverseAddress": "인천광역시 부평구 동수로 56 (부평동)",
+   "guMatches": true
+  },
+  {
+   "index": 44,
+   "id": "ish",
+   "name": "가톨릭관동대학교 국제성모병원 건강증진센터",
+   "gu": "서해구",
+   "district": "심곡",
+   "address": "인천 서해구 심곡로100번길 25",
+   "lat": 37.542331,
+   "lng": 126.683608,
+   "verified": true,
+   "source": "maps geocode: 인천 서해구 심곡로100번길 25",
+   "addressGeocode": [
+    37.542331,
+    126.683608
+   ],
+   "reverseAddress": "인천광역시 서해구 심곡로100번길 25",
+   "guMatches": true
+  },
+  {
+   "index": 45,
+   "id": "nasaret",
+   "name": "나사렛국제병원 종합검진센터",
+   "gu": "연수구",
+   "district": "동춘",
+   "address": "인천 연수구 먼우금로 98 (동춘동)",
+   "lat": 37.407949,
+   "lng": 126.670484,
+   "verified": true,
+   "source": "maps geocode: 인천 연수구 먼우금로 98 (동춘동)",
+   "addressGeocode": [
+    37.407949,
+    126.670484
+   ],
+   "reverseAddress": "인천광역시 연수구 먼우금로 98 (동춘동)",
+   "guMatches": true
+  },
+  {
+   "index": 46,
+   "id": "hallym-incheon",
+   "name": "한림병원 종합건강증진센터",
+   "gu": "계양구",
+   "district": "작전",
+   "address": "인천 계양구 장제로 722 (작전동)",
+   "lat": 37.532247,
+   "lng": 126.734335,
+   "verified": true,
+   "source": "maps geocode: 인천 계양구 장제로 722 (작전동)",
+   "addressGeocode": [
+    37.532247,
+    126.734335
+   ],
+   "reverseAddress": "인천광역시 계양구 장제로 722 (작전동)",
+   "guMatches": true
+  },
+  {
+   "index": 47,
+   "id": "kahp-incheon",
+   "name": "한국건강관리협회 인천지부 (메디체크)",
+   "gu": "남동구",
+   "district": "구월",
+   "address": "인천 남동구 인주대로 556 (구월동)",
+   "lat": 37.449875,
+   "lng": 126.698542,
+   "verified": true,
+   "source": "maps geocode: 인천 남동구 인주대로 556 (구월동)",
+   "addressGeocode": [
+    37.449875,
+    126.698542
+   ],
+   "reverseAddress": "인천광역시 남동구 인주대로 556 (구월동)",
+   "guMatches": true
+  },
+  {
+   "index": 48,
+   "id": "tap",
+   "name": "검단탑병원 종합건강증진센터",
+   "gu": "검단구",
+   "district": "검단",
+   "address": "인천 검단구 청마로 19번길 5 (당하동)",
+   "lat": 37.592624,
+   "lng": 126.670716,
+   "verified": true,
+   "source": "maps geocode: 인천 검단구 청마로 19번길 5 (당하동)",
+   "addressGeocode": [
+    37.592624,
+    126.670716
+   ],
+   "reverseAddress": "인천광역시 검단구 청마로 19번길 5 (당하동)",
+   "guMatches": true
+  },
+  {
+   "index": 49,
+   "id": "gwh",
+   "name": "김포우리병원 건강증진센터",
+   "gu": "김포시",
+   "district": "김포",
+   "address": "경기 김포시 감암로 11",
+   "lat": 37.632998,
+   "lng": 126.710557,
+   "verified": true,
+   "source": "maps geocode: 경기 김포시 감암로 11",
+   "addressGeocode": [
+    37.632998,
+    126.710557
+   ],
+   "reverseAddress": "경기도 김포시 감암로 11",
+   "guMatches": true
+  },
+  {
+   "index": 50,
+   "id": "newkoryo",
+   "name": "뉴고려병원 평생건강증진센터",
+   "gu": "김포시",
+   "district": "장기",
+   "address": "경기 김포시 김포한강3로 283 (장기동)",
+   "lat": 37.640957,
+   "lng": 126.660229,
+   "verified": true,
+   "source": "maps geocode: 경기 김포시 김포한강3로 283 (장기동)",
+   "addressGeocode": [
+    37.640957,
+    126.660229
+   ],
+   "reverseAddress": "경기도 김포시 김포한강3로 283 (장기동)",
+   "guMatches": true
+  },
+  {
+   "index": 51,
+   "id": "schmc-bucheon",
+   "name": "순천향대학교 부속 부천병원 건강증진센터",
+   "gu": "부천시",
+   "district": "부천",
+   "address": "경기 부천시 원미구 조마루로 170",
+   "lat": 37.498371,
+   "lng": 126.762109,
+   "verified": true,
+   "source": "maps geocode: 경기 부천시 원미구 조마루로 170",
+   "addressGeocode": [
+    37.498371,
+    126.762109
+   ],
+   "reverseAddress": "경기도 부천시 원미구 조마루로 170",
+   "guMatches": true
+  },
+  {
+   "index": 52,
+   "id": "cmcbucheon",
+   "name": "가톨릭대학교 부천성모병원 종합검진센터",
+   "gu": "부천시",
+   "district": "부천",
+   "address": "경기 부천시 원미구 소사로 327 (소사동)",
+   "lat": 37.487497,
+   "lng": 126.793033,
+   "verified": true,
+   "source": "maps geocode: 경기 부천시 원미구 소사로 327 (소사동)",
+   "addressGeocode": [
+    37.487497,
+    126.793033
+   ],
+   "reverseAddress": "경기도 부천시 원미구 소사로 327 (소사동)",
+   "guMatches": true
+  },
+  {
+   "index": 53,
+   "id": "sejong-bucheon",
+   "name": "부천세종병원 종합검진센터",
+   "gu": "부천시",
+   "district": "부천",
+   "address": "경기 부천시 소사구 호현로489번길 28 (소사본동)",
+   "lat": 37.481103,
+   "lng": 126.791248,
+   "verified": true,
+   "source": "maps geocode: 경기 부천시 소사구 호현로489번길 28 (소사본동)",
+   "addressGeocode": [
+    37.481103,
+    126.791248
+   ],
+   "reverseAddress": "경기도 부천시 소사구 호현로489번길 28 (소사본동)",
+   "guMatches": true
+  },
+  {
+   "index": 54,
+   "id": "caumc-gwangmyeong",
+   "name": "중앙대학교 광명병원 소하검진센터",
+   "gu": "광명시",
+   "district": "소하",
+   "address": "경기 광명시 소하로 190 광명G타워 A동 3층",
+   "lat": 37.445528,
+   "lng": 126.893964,
+   "verified": true,
+   "source": "maps geocode: 경기 광명시 소하로 190 광명G타워 A동 3층",
+   "addressGeocode": [
+    37.445528,
+    126.893964
+   ],
+   "reverseAddress": "경기도 광명시 소하로 190 광명G타워 A동 3층",
+   "guMatches": true
+  },
+  {
+   "index": 55,
+   "id": "nhis-ilsan",
+   "name": "국민건강보험 일산병원 종합검진센터",
+   "gu": "고양시",
+   "district": "일산",
+   "address": "경기 고양시 일산동구 일산로 100 (백석동)",
+   "lat": 37.645475,
+   "lng": 126.79304,
+   "verified": true,
+   "source": "maps geocode: 경기 고양시 일산동구 일산로 100 (백석동)",
+   "addressGeocode": [
+    37.645475,
+    126.79304
+   ],
+   "reverseAddress": "경기도 고양시 일산동구 일산로 100 (백석동)",
+   "guMatches": true
+  },
+  {
+   "index": 56,
+   "id": "ncc",
+   "name": "국립암센터 암예방검진센터",
+   "gu": "고양시",
+   "district": "일산",
+   "address": "경기 고양시 일산동구 일산로 323 (마두동)",
+   "lat": 37.663257,
+   "lng": 126.783369,
+   "verified": true,
+   "source": "maps geocode: 경기 고양시 일산동구 일산로 323 (마두동)",
+   "addressGeocode": [
+    37.663257,
+    126.783369
+   ],
+   "reverseAddress": "경기도 고양시 일산동구 일산로 323 (마두동)",
+   "guMatches": true
+  },
+  {
+   "index": 57,
+   "id": "ilsan-paik",
+   "name": "인제대학교 일산백병원 건강증진센터",
+   "gu": "고양시",
+   "district": "일산",
+   "address": "경기 고양시 일산서구 주화로 170 (대화동)",
+   "lat": 37.674333,
+   "lng": 126.750351,
+   "verified": true,
+   "source": "maps geocode: 경기 고양시 일산서구 주화로 170 (대화동)",
+   "addressGeocode": [
+    37.674333,
+    126.750351
+   ],
+   "reverseAddress": "경기도 고양시 일산서구 주화로 170 (대화동)",
+   "guMatches": true
+  },
+  {
+   "index": 58,
+   "id": "dongguk-ilsan",
+   "name": "동국대학교 일산병원 건강증진센터",
+   "gu": "고양시",
+   "district": "일산",
+   "address": "경기 고양시 일산동구 동국로 27 (식사동) 건강증진센터 4층",
+   "lat": 37.676435,
+   "lng": 126.805564,
+   "verified": true,
+   "source": "maps geocode: 경기 고양시 일산동구 동국로 27 (식사동) 건강증진센터 4층",
+   "addressGeocode": [
+    37.676435,
+    126.805564
+   ],
+   "reverseAddress": "경기도 고양시 일산동구 동국로 27 (식사동) 건강증진센터 4층",
+   "guMatches": true
+  },
+  {
+   "index": 59,
+   "id": "uijeongbu-st-marys",
+   "name": "가톨릭대학교 의정부성모병원 건강증진센터",
+   "gu": "의정부시",
+   "district": "의정부",
+   "address": "경기 의정부시 천보로 271 (금오동) 신관 8층",
+   "lat": 37.758651,
+   "lng": 127.077951,
+   "verified": true,
+   "source": "maps geocode: 경기 의정부시 천보로 271 (금오동) 신관 8층",
+   "addressGeocode": [
+    37.758651,
+    127.077951
+   ],
+   "reverseAddress": "경기도 의정부시 천보로 271 (금오동) 신관 8층",
+   "guMatches": true
+  },
+  {
+   "index": 60,
+   "id": "eulji-uijeongbu",
+   "name": "의정부을지대학교병원 건강증진센터",
+   "gu": "의정부시",
+   "district": "의정부",
+   "address": "경기 의정부시 동일로 712",
+   "lat": 37.751829,
+   "lng": 127.050696,
+   "verified": true,
+   "source": "maps geocode: 경기 의정부시 동일로 712",
+   "addressGeocode": [
+    37.751829,
+    127.050696
+   ],
+   "reverseAddress": "경기도 의정부시 동일로 712",
+   "guMatches": true
+  },
+  {
+   "index": 61,
+   "id": "snubh",
+   "name": "분당서울대학교병원 건강증진센터",
+   "gu": "성남시",
+   "district": "분당",
+   "address": "경기 성남시 분당구 구미로173번길 82 (구미동) 2동 4층",
+   "lat": 37.352009,
+   "lng": 127.1245,
+   "verified": true,
+   "source": "maps geocode: 경기 성남시 분당구 구미로173번길 82 (구미동) 2동 4층",
+   "addressGeocode": [
+    37.352009,
+    127.1245
+   ],
+   "reverseAddress": "경기도 성남시 분당구 구미로173번길 82 (구미동) 2동 4층",
+   "guMatches": true
+  },
+  {
+   "index": 62,
+   "id": "bundang-cha",
+   "name": "분당차병원 건강증진센터",
+   "gu": "성남시",
+   "district": "분당",
+   "address": "경기 성남시 분당구 야탑로 59 (야탑동) 분당차병원 지하 1층",
+   "lat": 37.410466,
+   "lng": 127.125837,
+   "verified": true,
+   "source": "maps geocode: 경기 성남시 분당구 야탑로 59 (야탑동) 분당차병원 지하 1층",
+   "addressGeocode": [
+    37.410466,
+    127.125837
+   ],
+   "reverseAddress": "경기도 성남시 분당구 야탑로 59 (야탑동) 분당차병원 지하 1층",
+   "guMatches": true
+  },
+  {
+   "index": 63,
+   "id": "bundang-jeil",
+   "name": "분당제생병원 건강증진센터",
+   "gu": "성남시",
+   "district": "분당",
+   "address": "경기 성남시 분당구 서현로180번길 20 (서현동) 신관 3층",
+   "lat": 37.388204,
+   "lng": 127.121778,
+   "verified": true,
+   "source": "maps geocode: 경기 성남시 분당구 서현로180번길 20 (서현동) 신관 3층",
+   "addressGeocode": [
+    37.388204,
+    127.121778
+   ],
+   "reverseAddress": "경기도 성남시 분당구 서현로180번길 20 (서현동) 신관 3층",
+   "guMatches": true
+  },
+  {
+   "index": 64,
+   "id": "hanyang-guri",
+   "name": "한양대학교구리병원 건강증진센터",
+   "gu": "구리시",
+   "district": "구리",
+   "address": "경기 구리시 경춘로 153 신관 1층",
+   "lat": 37.601275,
+   "lng": 127.132507,
+   "verified": true,
+   "source": "maps geocode: 경기 구리시 경춘로 153 신관 1층",
+   "addressGeocode": [
+    37.601275,
+    127.132507
+   ],
+   "reverseAddress": "경기도 구리시 경춘로 153 신관 1층",
+   "guMatches": true
+  },
+  {
+   "index": 65,
+   "id": "ajou",
+   "name": "아주대학교병원 건강증진센터",
+   "gu": "수원시",
+   "district": "수원",
+   "address": "경기 수원시 영통구 월드컵로 164 웰빙센터 5층",
+   "lat": 37.279439,
+   "lng": 127.047519,
+   "verified": true,
+   "source": "maps geocode: 경기 수원시 영통구 월드컵로 164 웰빙센터 5층",
+   "addressGeocode": [
+    37.279439,
+    127.047519
+   ],
+   "reverseAddress": "경기도 수원시 영통구 월드컵로 164 웰빙센터 5층",
+   "guMatches": true
+  },
+  {
+   "index": 66,
+   "id": "st-vincent",
+   "name": "가톨릭대학교 성빈센트병원 건강증진센터",
+   "gu": "수원시",
+   "district": "수원",
+   "address": "경기 수원시 팔달구 중부대로 93 (지동)",
+   "lat": 37.277924,
+   "lng": 127.02745,
+   "verified": true,
+   "source": "maps geocode: 경기 수원시 팔달구 중부대로 93 (지동)",
+   "addressGeocode": [
+    37.277924,
+    127.02745
+   ],
+   "reverseAddress": "경기도 수원시 팔달구 중부대로 93 (지동)",
+   "guMatches": true
+  },
+  {
+   "index": 67,
+   "id": "kmi-suwon",
+   "name": "KMI 한국의학연구소 수원검진센터",
+   "gu": "수원시",
+   "district": "수원",
+   "address": "경기 수원시 권선구 동수원로 232 (권선동, 1·2층)",
+   "lat": 37.25026,
+   "lng": 127.034691,
+   "verified": true,
+   "source": "maps geocode: 경기 수원시 권선구 동수원로 232 (권선동, 1·2층)",
+   "addressGeocode": [
+    37.25026,
+    127.034691
+   ],
+   "reverseAddress": "경기도 수원시 권선구 동수원로 232 (권선동, 1·2층)",
+   "guMatches": true
+  },
+  {
+   "index": 68,
+   "id": "kahp-gyeonggi",
+   "name": "한국건강관리협회 경기지부 (메디체크)",
+   "gu": "수원시",
+   "district": "수원",
+   "address": "경기 수원시 장안구 경수대로 857 (조원동)",
+   "lat": 37.29717,
+   "lng": 127.013594,
+   "verified": true,
+   "source": "maps geocode: 경기 수원시 장안구 경수대로 857 (조원동)",
+   "addressGeocode": [
+    37.29717,
+    127.013594
+   ],
+   "reverseAddress": "경기도 수원시 장안구 경수대로 857 (조원동)",
+   "guMatches": true
+  },
+  {
+   "index": 69,
+   "id": "yongin-severance",
+   "name": "용인세브란스병원 헬스체크업",
+   "gu": "용인시",
+   "district": "기흥",
+   "address": "경기 용인시 기흥구 동백죽전대로 363 (중동) 4층",
+   "lat": 37.270775,
+   "lng": 127.148187,
+   "verified": true,
+   "source": "maps geocode: 경기 용인시 기흥구 동백죽전대로 363 (중동) 4층",
+   "addressGeocode": [
+    37.270775,
+    127.148187
+   ],
+   "reverseAddress": "경기도 용인시 기흥구 동백죽전대로 363 (중동) 4층",
+   "guMatches": true
+  },
+  {
+   "index": 70,
+   "id": "dongtan-sim",
+   "name": "한림대학교동탄성심병원 건강증진센터",
+   "gu": "화성시",
+   "district": "동탄",
+   "address": "경기 화성시 동탄구 큰재봉길 7 (석우동) 별관 3층",
+   "lat": 37.216497,
+   "lng": 127.079947,
+   "verified": true,
+   "source": "maps geocode: 경기 화성시 동탄구 큰재봉길 7 (석우동) 별관 3층",
+   "addressGeocode": [
+    37.216497,
+    127.079947
+   ],
+   "reverseAddress": "경기도 화성시 동탄구 큰재봉길 7 (석우동) 별관 3층",
+   "guMatches": true
+  },
+  {
+   "index": 71,
+   "id": "hallym-sacred",
+   "name": "한림대학교성심병원 웰니스건강증진센터",
+   "gu": "안양시",
+   "district": "평촌",
+   "address": "경기 안양시 동안구 관평로170번길 22 (평촌동) 제2별관 2층",
+   "lat": 37.391651,
+   "lng": 126.961972,
+   "verified": true,
+   "source": "maps geocode: 경기 안양시 동안구 관평로170번길 22 (평촌동) 제2별관 2층",
+   "addressGeocode": [
+    37.391651,
+    126.961972
+   ],
+   "reverseAddress": "경기도 안양시 동안구 관평로170번길 22 (평촌동) 제2별관 2층",
+   "guMatches": true
+  },
+  {
+   "index": 72,
+   "id": "korea-ansan",
+   "name": "고려대학교 안산병원 건강증진센터",
+   "gu": "안산시",
+   "district": "안산",
+   "address": "경기 안산시 단원구 적금로 123 (고잔동)",
+   "lat": 37.318858,
+   "lng": 126.824999,
+   "verified": true,
+   "source": "maps geocode: 경기 안산시 단원구 적금로 123 (고잔동)",
+   "addressGeocode": [
+    37.318858,
+    126.824999
+   ],
+   "reverseAddress": "경기도 안산시 단원구 적금로 123 (고잔동)",
+   "guMatches": true
+  },
+  {
+   "index": 73,
+   "id": "pyeongtaek-st-marys",
+   "name": "평택성모병원 건강검진센터",
+   "gu": "평택시",
+   "district": "평택",
+   "address": "경기 평택시 평택로 284",
+   "lat": 37.008347,
+   "lng": 127.074293,
+   "verified": true,
+   "source": "maps geocode: 경기 평택시 평택로 284",
+   "addressGeocode": [
+    37.008347,
+    127.074293
+   ],
+   "reverseAddress": "경기도 평택시 평택로 284",
    "guMatches": true
   }
  ]

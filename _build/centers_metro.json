@@ -1,0 +1,2432 @@
+{
+ "confirmedDate": "2026-12-24",
+ "total": 74,
+ "sido": [
+  {
+   "key": "all",
+   "label": "전체",
+   "count": 74
+  },
+  {
+   "key": "seoul",
+   "label": "서울",
+   "count": 41
+  },
+  {
+   "key": "gyeonggi",
+   "label": "경기",
+   "count": 25
+  },
+  {
+   "key": "incheon",
+   "label": "인천",
+   "count": 8
+  }
+ ],
+ "regions": [
+  {
+   "key": "gangseo",
+   "label": "강서·마곡",
+   "sido": "seoul",
+   "gus": [
+    "강서구",
+    "양천구"
+   ]
+  },
+  {
+   "key": "gangnam",
+   "label": "강남·서초",
+   "sido": "seoul",
+   "gus": [
+    "강남구",
+    "서초구"
+   ]
+  },
+  {
+   "key": "songpa",
+   "label": "송파·강동",
+   "sido": "seoul",
+   "gus": [
+    "송파구",
+    "강동구"
+   ]
+  },
+  {
+   "key": "yeouido",
+   "label": "여의도·영등포",
+   "sido": "seoul",
+   "gus": [
+    "영등포구"
+   ]
+  },
+  {
+   "key": "downtown",
+   "label": "도심(종로·중구·용산)",
+   "sido": "seoul",
+   "gus": [
+    "종로구",
+    "중구",
+    "용산구"
+   ]
+  },
+  {
+   "key": "mapo",
+   "label": "마포·서대문·은평",
+   "sido": "seoul",
+   "gus": [
+    "마포구",
+    "서대문구",
+    "은평구"
+   ]
+  },
+  {
+   "key": "northeast",
+   "label": "동북(노원·성북·동대문·광진)",
+   "sido": "seoul",
+   "gus": [
+    "노원구",
+    "성북구",
+    "동대문구",
+    "광진구",
+    "성동구",
+    "중랑구",
+    "강북구",
+    "도봉구"
+   ]
+  },
+  {
+   "key": "south",
+   "label": "남부(구로·금천·동작·관악)",
+   "sido": "seoul",
+   "gus": [
+    "구로구",
+    "금천구",
+    "동작구",
+    "관악구"
+   ]
+  },
+  {
+   "key": "gimpo-bucheon",
+   "label": "김포·부천·광명",
+   "sido": "gyeonggi",
+   "gus": [
+    "김포시",
+    "부천시",
+    "광명시"
+   ]
+  },
+  {
+   "key": "goyang",
+   "label": "고양·일산",
+   "sido": "gyeonggi",
+   "gus": [
+    "고양시"
+   ]
+  },
+  {
+   "key": "uijeongbu",
+   "label": "의정부",
+   "sido": "gyeonggi",
+   "gus": [
+    "의정부시"
+   ]
+  },
+  {
+   "key": "seongnam",
+   "label": "성남·분당",
+   "sido": "gyeonggi",
+   "gus": [
+    "성남시"
+   ]
+  },
+  {
+   "key": "guri",
+   "label": "구리",
+   "sido": "gyeonggi",
+   "gus": [
+    "구리시"
+   ]
+  },
+  {
+   "key": "suwon",
+   "label": "수원·화성(동탄)",
+   "sido": "gyeonggi",
+   "gus": [
+    "수원시",
+    "화성시"
+   ]
+  },
+  {
+   "key": "yongin",
+   "label": "용인",
+   "sido": "gyeonggi",
+   "gus": [
+    "용인시"
+   ]
+  },
+  {
+   "key": "anyang-ansan",
+   "label": "안양·안산",
+   "sido": "gyeonggi",
+   "gus": [
+    "안양시",
+    "안산시"
+   ]
+  },
+  {
+   "key": "pyeongtaek",
+   "label": "평택",
+   "sido": "gyeonggi",
+   "gus": [
+    "평택시"
+   ]
+  },
+  {
+   "key": "incheon-songdo",
+   "label": "송도·연수",
+   "sido": "incheon",
+   "gus": [
+    "연수구",
+    "제물포구"
+   ]
+  },
+  {
+   "key": "incheon-guil",
+   "label": "구월·남동",
+   "sido": "incheon",
+   "gus": [
+    "남동구"
+   ]
+  },
+  {
+   "key": "incheon-bupyeong",
+   "label": "부평·계양",
+   "sido": "incheon",
+   "gus": [
+    "부평구",
+    "계양구"
+   ]
+  },
+  {
+   "key": "incheon-seogu",
+   "label": "서구·검단",
+   "sido": "incheon",
+   "gus": [
+    "서해구",
+    "검단구"
+   ]
+  }
+ ],
+ "centers": [
+  {
+   "id": "inha",
+   "name": "인하대병원 건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-songdo",
+   "gu": "제물포구",
+   "districtShort": "",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "인천 제물포구 인항로 27 (신흥동 3가)",
+   "phoneDisplay": "032-890-3331",
+   "tel": "0328903331",
+   "hours": "평일 07:30~17:00 · 토 08:00~12:00",
+   "hoursNote": "건강증진센터 032-890-3331 / 플러스센터 032-890-3300 / 공단·채용검진 032-890-2861·2836",
+   "features": "건강증진센터(본원 3층) 운영 · 검진 예약·문의 032-890-3331 · PET CT·MRI·MD CT 등 영상장비 안내 · 건강보험공단·채용검진 별도 창구(032-890-2861·2836) · 검진 결과 조회·외래 연계 안내",
+   "booking": "전화 032-890-3331 또는 홈페이지 인터넷 예약(종합검진 예약하기) · 본원 3층 건강증진센터 방문 예약",
+   "bookingNote": "평일 07:30~17:00, 토 08:00~12:00 예약·문의. 공단·채용검진은 032-890-2861·2836으로 문의하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "건강증진센터는 본원 3층에 있어요.",
+    "공단검진·채용검진은 032-890-2861·2836으로 문의하세요."
+   ],
+   "sources": [
+    [
+     "인하대병원 건강증진센터",
+     "https://inha.com/site/inhealth/main"
+    ],
+    [
+     "센터 소개",
+     "https://www.inha.com/site/inhealth/info/center"
+    ],
+    [
+     "예약·운영시간 안내",
+     "https://www.inha.com/site/inhealth/center/step"
+    ]
+   ],
+   "ctaUrl": "https://inha.com/site/inhealth/main",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://www.inha.com/site/inhealth/center/step",
+   "secondaryLabel": "검진 절차·운영시간 안내",
+   "guideNote": "전화 032-890-3331 또는 홈페이지 인터넷 예약. 공단검진 032-890-2861·2836.",
+   "searchExtra": "인하대학교병원 인항로 PET CT MRI MDCT 공단검진 인천 건강검진",
+   "lat": 37.458855,
+   "lng": 126.634167
+  },
+  {
+   "id": "gil",
+   "name": "가천대 길병원 건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-guil",
+   "gu": "남동구",
+   "districtShort": "구월",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 640000,
+   "max": 4700000,
+   "mid": 1,
+   "priceBig": "남 64만원~",
+   "priceSub": "여 68만원~",
+   "address": "인천 남동구 남동대로774번길 21 (구월동)",
+   "phoneDisplay": "1577-2299",
+   "tel": "15772299",
+   "hours": "건강증진센터(암센터 13층) · 국민검진센터 평일 08:00~16:30 (토·공휴일 미운영)",
+   "hoursNote": "가천대 길병원 대표 1577-2299 (건강증진센터 2번→1번 / 국민검진센터 032-460-3777·3888)",
+   "features": "건강증진센터(암센터 13층)와 국민검진센터 운영 · PET-CT·CT·MRI·대장내시경·초음파 등 검진 장비 안내 · 2026년 검진 프로그램(기본검진·특화 패키지·프리미엄A/B·뇌건강 패키지) 홈페이지 공개",
+   "booking": "건강증진센터 1577-2299(2번→1번) 또는 암센터 13층 방문 예약 · 공단·채용검진은 국민검진센터 032-460-3777·3888",
+   "bookingNote": "2026년 3월 1일부터 일부 검진 프로그램 단가가 조정되었어요. 공단검진은 평일 08:00~16:30 국민검진센터에서 예약·접수해요.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 640,000원 · 여 680,000원",
+     "items": "혈액검사(70종), 소변·대변, 신체계측·체성분, 흉부X선, 골밀도, 심전도, 안압·안저, 폐기능, 복부초음파, 위내시경(수면비 별도), 여성 자궁세포진·유방촬영",
+     "note": "수면비 별도"
+    },
+    {
+     "name": "특화 패키지(기본검진+선택)",
+     "price": "호흡기 13만원 · 심장 80만원 · 소화기 50만원 · 여성 49만원 · 남성 24만원 · 만성피로 34만원",
+     "items": "호흡기: 저선량 폐 CT / 심장: 경동맥·심장초음파, 심장관상동맥조영CT 등 / 소화기: 복부조영CT, 수면 위·대장내시경 / 여성·남성·만성피로 항목",
+     "note": "특화 패키지는 단독 검진 불가"
+    },
+    {
+     "name": "프리미엄A",
+     "price": "남 2,550,000원 · 여 2,850,000원",
+     "items": "기본검진 + 특화 5종(호흡기·심장·소화기·정밀·여성/남성)",
+     "note": ""
+    },
+    {
+     "name": "프리미엄B",
+     "price": "남 4,400,000원 · 여 4,700,000원",
+     "items": "기본검진 + 특화 5종 + 뇌 MRI/MRA, 아이캔서치 등",
+     "note": ""
+    },
+    {
+     "name": "뇌건강 패키지",
+     "price": "뇌졸중 195만원 · 파킨슨 190만원 · 치매 초진 230만원 · 치매+파킨슨 초진 250만원",
+     "items": "뇌 MRI+MRA, 심장초음파, 경동맥초음파, 혈액·소변, 치매선별검사 등",
+     "note": "재진·세부 구성은 공식 홈페이지 참고"
+    }
+   ],
+   "notes": [
+    "국민건강보험공단 검진·채용검진은 국민검진센터에서 별도 예약해요(토·공휴일 미운영).",
+    "2026년 3월 1일부터 일부 검진 프로그램 단가가 조정되었어요.",
+    "수면내시경은 당일 자가운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "VIP 건강증진센터(종합검진·가격)",
+     "https://www.gilhospital.com/-344"
+    ],
+    [
+     "국민검진센터(공단검진)",
+     "https://www.gilhospital.com/-340"
+    ]
+   ],
+   "ctaUrl": "https://www.gilhospital.com/-344",
+   "ctaLabel": "공식 건강증진센터(2026 프로그램) ↗",
+   "secondaryUrl": "https://www.gilhospital.com/-340",
+   "secondaryLabel": "국민검진센터(공단검진) 안내",
+   "guideNote": "종합검진 1577-2299(2번→1번), 공단·채용검진 국민검진센터 032-460-3777·3888.",
+   "searchExtra": "가천대길병원 길병원 암센터 13층 프리미엄 뇌건강 공단검진 국민검진센터 인천 건강검진",
+   "lat": 37.452099,
+   "lng": 126.709695
+  },
+  {
+   "id": "ismc-incheon",
+   "name": "가톨릭대학교 인천성모병원 종합건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-bupyeong",
+   "gu": "부평구",
+   "districtShort": "부평",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진"
+   ],
+   "themes": [
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "인천 부평구 동수로 56 (부평동)",
+   "phoneDisplay": "032-280-5114",
+   "tel": "0322805114",
+   "hours": "건강관리센터 평일 08:00~12:00·13:00~17:00 · 토 08:00~12:00",
+   "hoursNote": "종합건강증진센터 032-280-5114·5115 / 건강검진센터(국민건강보험) 032-280-6114·6115 (ARS 032-280-6053·6054)",
+   "features": "종합건강증진센터(뇌병원 3층)와 건강검진센터(국민건강보험) 운영 · 국민건강보험공단 일반건강검진·암검진 및 채용 신체검사 안내 · 검진 결과 조회·외래 연계 안내",
+   "booking": "종합검진 032-280-5114·5115 / 국민건강보험 검진 032-280-6114·6115 · 뇌병원 3층 방문 예약",
+   "bookingNote": "국민건강보험 검진은 평일 08:00~12:00·13:00~17:00, 토 08:00~12:00(일·국경일 휴진) 건강관리센터에서 진행해요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 종합검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강보험 검진은 건강검진센터(032-280-6114)로 문의하세요.",
+    "종합건강증진센터는 뇌병원 3층에 있어요."
+   ],
+   "sources": [
+    [
+     "건강관리센터·종합건강증진센터 안내",
+     "https://www.cmcism.or.kr/treatment/center_info?deptSeq=130"
+    ],
+    [
+     "주요 전화번호 안내",
+     "https://www.cmcism.or.kr/use_guide/tel"
+    ]
+   ],
+   "ctaUrl": "https://www.cmcism.or.kr/treatment/center_info?deptSeq=130",
+   "ctaLabel": "공식 건강관리센터 안내 ↗",
+   "secondaryUrl": "https://www.cmcism.or.kr/use_guide/tel",
+   "secondaryLabel": "주요 전화번호 안내",
+   "guideNote": "종합검진 032-280-5114 / 국민건강보험 검진 032-280-6114. 뇌병원 3층.",
+   "searchExtra": "인천성모병원 가톨릭대학교 뇌병원 3층 건강검진센터 공단검진 부평 건강검진",
+   "lat": 37.484132,
+   "lng": 126.725207
+  },
+  {
+   "id": "ish",
+   "name": "가톨릭관동대학교 국제성모병원 건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-seogu",
+   "gu": "서해구",
+   "districtShort": "심곡",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "인천 서해구 심곡로100번길 25",
+   "phoneDisplay": "1600-8291",
+   "tel": "16008291",
+   "hours": "국가검진 예약·문의 평일 08:00~17:00 · 토 08:00~11:30 (공휴일 예약 불가)",
+   "hoursNote": "건강증진센터 2층 · 종합검진·국가검진 문의 1600-8291",
+   "features": "2014년 2월 병원동 2층 건강증진센터 개소 · 2015년 4월 특수건강검진 기관 지정 · 종합검진과 국가검진 별도 홈페이지 운영 · PET-CT·MRI·CT·유방촬영·초음파·골밀도·내시경 안내",
+   "booking": "종합검진·국가검진 1600-8291 · 국가검진은 우편·문자 통보 후 전화 예약 또는 신분증 지참 후 2층 건강관리센터 방문 예약",
+   "bookingNote": "국가검진 예약·문의는 평일 08:00~17:00, 토 08:00~11:30(공휴일 제외). 종합검진은 1600-8291로 문의하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 종합검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가검진은 국민건강보험공단 대상자 통보 후 예약할 수 있어요.",
+    "국가검진 방문 장소는 2층 건강관리센터예요."
+   ],
+   "sources": [
+    [
+     "국제성모병원 종합검진",
+     "https://www.ish.or.kr/h1/"
+    ],
+    [
+     "종합검진 센터소개",
+     "https://www.ish.or.kr/h1/contents.do?idx=5997"
+    ],
+    [
+     "국가검진(공단검진) 안내",
+     "https://www.ish.or.kr/h2/"
+    ],
+    [
+     "국가검진 예약·유의사항",
+     "https://www.ish.or.kr/h2/contents.do?idx=6126"
+    ]
+   ],
+   "ctaUrl": "https://www.ish.or.kr/h1/",
+   "ctaLabel": "공식 종합검진센터 ↗",
+   "secondaryUrl": "https://www.ish.or.kr/h2/",
+   "secondaryLabel": "국가검진(공단검진) 안내",
+   "guideNote": "종합검진·국가검진 1600-8291. 2층 건강관리센터.",
+   "searchExtra": "국제성모병원 가톨릭관동대 특수건강검진 국가검진 공단검진 서해구 건강검진",
+   "lat": 37.542331,
+   "lng": 126.683608
+  },
+  {
+   "id": "nasaret",
+   "name": "나사렛국제병원 종합검진센터",
+   "sido": "incheon",
+   "region": "incheon-songdo",
+   "gu": "연수구",
+   "districtShort": "동춘",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "인천 연수구 먼우금로 98 (동춘동)",
+   "phoneDisplay": "032-899-9999",
+   "tel": "0328999999",
+   "hours": "월·수·금 07:30~15:30 · 화·목 07:30~16:00 · 토 07:30~11:30 (일·공휴일 휴진)",
+   "hoursNote": "10층 종합건강검진센터 · 검진예약 032-899-9999 (내선 2번 검진문의 → 내선 4번 개인종합검진)",
+   "features": "종합검진센터(10층)와 국민건강 검진센터 운영 · 기본형·정밀형·스페셜·프리미엄 종합검진 구성 · 뇌 MRI·MRA, 췌장 MRI, 대장수면내시경, 심장초음파·CT 등 항목 안내",
+   "booking": "검진예약 032-899-9999 (내선 2번 → 내선 4번) · 10층 종합건강검진센터 방문 예약",
+   "bookingNote": "토요일 07:30~11:30 검진 가능. 수면내시경 당일 자가운전 불가·보호자 동행 권장.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강 검진센터에서 6대 암검진·생애전환기 검진을 운영해요.",
+    "검진 장소는 10층 종합건강검진센터예요."
+   ],
+   "sources": [
+    [
+     "나사렛국제병원 종합검진센터",
+     "https://www.nasaret.co.kr/sub02/sub02-6.php"
+    ],
+    [
+     "나사렛국제병원 메인",
+     "https://nasaret.co.kr/index.php"
+    ]
+   ],
+   "ctaUrl": "https://www.nasaret.co.kr/sub02/sub02-6.php",
+   "ctaLabel": "공식 종합검진센터 안내 ↗",
+   "secondaryUrl": "https://nasaret.co.kr/index.php",
+   "secondaryLabel": "나사렛국제병원 메인",
+   "guideNote": "검진예약 032-899-9999(내선 2→4). 10층 종합건강검진센터.",
+   "searchExtra": "나사렛병원 연수구 동춘동 국민건강검진센터 대장수면내시경 뇌MRI 공단검진 인천 건강검진",
+   "lat": 37.407949,
+   "lng": 126.670484
+  },
+  {
+   "id": "hallym-incheon",
+   "name": "한림병원 종합건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-bupyeong",
+   "gu": "계양구",
+   "districtShort": "작전",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "value",
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": 480000,
+   "max": 680000,
+   "mid": 1,
+   "priceBig": "48만원~",
+   "priceSub": null,
+   "address": "인천 계양구 장제로 722 (작전동)",
+   "phoneDisplay": "032-540-9090",
+   "tel": "0325409090",
+   "hours": "평일 07:30~16:30 · 토 07:30~11:30",
+   "hoursNote": "종합건강증진센터 3관 10층 · 상담·문의 032-540-9090 (대표 032-540-9114)",
+   "features": "종합건강증진센터(3관 10층) · 종합검진·정밀검진·선택검진(소화기·심장·뇌정밀형)·PET-MRI 특화검진·일반(공단)검진·6대 암검진·특수검진·출장검진 안내",
+   "booking": "검진 상담·예약 032-540-9090 · 방문 상담 가능(3관 10층)",
+   "bookingNote": "공단검진·6대 암검진은 종합건강증진센터에서 진행해요. 선택검진·PET-MRI 비용은 별도 문의.",
+   "packages": [
+    {
+     "name": "종합검진",
+     "price": "480,000원",
+     "items": "기초검사·안과·청력·심폐기능·흉부X선·구강검진·혈액검사·종양표지자, 위내시경 또는 위장조영(수면비 별도), 복부CT(조영제)",
+     "note": "수면비·조직검사·용종제거·재료 비용 별도"
+    },
+    {
+     "name": "정밀검진",
+     "price": "680,000원",
+     "items": "종합검진 전 항목 + 갑상선초음파, 남성 저선량 폐CT·전립선초음파 / 여성 유방초음파·유방촬영·자궁경부암",
+     "note": "수면비·조직검사 등 별도"
+    },
+    {
+     "name": "선택검진·PET-MRI",
+     "price": "별도 문의",
+     "items": "소화기정밀형·심장정밀형·뇌정밀형 / PET-MRI 암 특화검진(A~D형)",
+     "note": "검진비용 별도 문의"
+    }
+   ],
+   "notes": [
+    "수면내시경 당일 자가운전이 위험하므로 대중교통을 이용하세요.",
+    "조직검사·용종제거·재료 비용은 별도예요.",
+    "공단검진·6대 암검진을 운영해요."
+   ],
+   "sources": [
+    [
+     "종합건강증진센터 소개",
+     "https://hallym.net/examination_center/introduction.php"
+    ],
+    [
+     "검진 프로그램·비용",
+     "https://www.hallym.net/examination_center/program.php"
+    ]
+   ],
+   "ctaUrl": "https://www.hallym.net/examination_center/introduction.php",
+   "ctaLabel": "공식 검진센터 안내 ↗",
+   "secondaryUrl": "https://www.hallym.net/examination_center/program.php",
+   "secondaryLabel": "검진 프로그램·비용",
+   "guideNote": "검진 상담·예약 032-540-9090. 3관 10층.",
+   "searchExtra": "한림병원 계양구 작전동 PET-MRI 뇌MRI 공단검진 6대암검진 인천 건강검진",
+   "lat": 37.532247,
+   "lng": 126.734335
+  },
+  {
+   "id": "kahp-incheon",
+   "name": "한국건강관리협회 인천지부 (메디체크)",
+   "sido": "incheon",
+   "region": "incheon-guil",
+   "gu": "남동구",
+   "districtShort": "구월",
+   "clinic": "전문기관",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "value",
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": 380000,
+   "max": 3300000,
+   "mid": 1,
+   "priceBig": "남 38만원대~",
+   "priceSub": "여 43만원대~",
+   "address": "인천 남동구 인주대로 556 (구월동)",
+   "phoneDisplay": "032-890-8700",
+   "tel": "0328908700",
+   "hours": "월~금 07:30~16:00 · 토 07:30~11:30 (공휴일 휴진)",
+   "hoursNote": "대표번호 1670-4618 · 치과 07:30~17:00",
+   "features": "한국건강관리협회(메디체크) 인천지부 · 종합검진(기본·플러스·정밀·프리미엄)·국가건강검진·국가 암검진 운영 · CT·MRI·내시경·초음파 검진 안내",
+   "booking": "전화 032-890-8700·1670-4618 또는 홈페이지 검진예약(상담원 연락 후 확정)",
+   "bookingNote": "홈페이지에 프로그램별 검사항목과 비용(기본·플러스·정밀·프리미엄)이 공개되어 있어요.",
+   "packages": [
+    {
+     "name": "기본 종합검진",
+     "price": "남 38만원대 · 여 43만원대",
+     "items": "기초검사·체성분·심전도·소변·대변·혈액질환 18종·간기능 8종·당뇨 2종·고지혈증 4종·신장기능 4종·통풍·hs-CRP·간염 C·종양표지자 3종·갑상선 3종·FIB-4·상복부·갑상선 초음파·위장검사(위조영/일반위내시경 택1)·X선·여성 부인과·유방검사",
+     "note": ""
+    },
+    {
+     "name": "플러스 종합검진",
+     "price": "남 64만원대 · 여 81만원대",
+     "items": "기본 종합검진 + 영양평가·안과 2종·동맥경화·Cystatin C·폐암표지자 2종·난소/전립선 표지자·칼슘·호모시스테인·여성 유방초음파·질초음파/남성 전립선 초음파·CT(두부/요추/경추/흉부 택1)·여성 골밀도",
+     "note": ""
+    },
+    {
+     "name": "정밀 종합검진",
+     "price": "남 133만원대 · 여 152만원대",
+     "items": "플러스 종합검진 + AI 안저 심혈관평가·호흡기능·소변암·심혈관계 2종·췌장·LDH·간염 B·M2BPGi·산화스트레스 2종·비타민D 3종·KL-6·HPV·경동맥/심장 초음파·골밀도·일반 대장내시경",
+     "note": "대장내시경 수면비 별도"
+    },
+    {
+     "name": "프리미엄 종합검진",
+     "price": "남 311만원대 · 여 330만원대",
+     "items": "정밀 종합검진 + AI평가 II·심뇌혈관질환예측·단백분획·전해질 2종·간염 A·소화기성암 표지자·지질대사 2종·anti-CCP·NGS 암 유전 패널(심장/암 택1)·CTD screen·심장관상동맥조영 CT·췌장 MRI·뇌위축도 MRI·MRI 2종",
+     "note": ""
+    }
+   ],
+   "notes": [
+    "국가건강검진·국가 암검진을 운영해요.",
+    "대장내시경 수면비 등은 별도예요.",
+    "지부별로 프로그램 구성과 비용이 다를 수 있으니 예약 시 확인하세요."
+   ],
+   "sources": [
+    [
+     "한국건강관리협회 인천지부",
+     "https://incheon.kahp.or.kr/incheonMain.do"
+    ],
+    [
+     "종합건강검진 프로그램·비용",
+     "https://incheon.kahp.or.kr/ho/hlthChk/cprsvchk/cprsvchkIntro.do"
+    ]
+   ],
+   "ctaUrl": "https://incheon.kahp.or.kr/incheonMain.do",
+   "ctaLabel": "공식 인천지부 홈페이지 ↗",
+   "secondaryUrl": "https://incheon.kahp.or.kr/ho/hlthChk/cprsvchk/cprsvchkIntro.do",
+   "secondaryLabel": "종합검진 프로그램·비용",
+   "guideNote": "전화 032-890-8700. 홈페이지 검진예약 후 상담원 연락.",
+   "searchExtra": "한국건강관리협회 메디체크 인천 구월동 국가건강검진 공단검진 인천 건강검진",
+   "lat": 37.449875,
+   "lng": 126.698542
+  },
+  {
+   "id": "tap",
+   "name": "검단탑병원 종합건강증진센터",
+   "sido": "incheon",
+   "region": "incheon-seogu",
+   "gu": "검단구",
+   "districtShort": "검단",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "인천 검단구 청마로 19번길 5 (당하동)",
+   "phoneDisplay": "032-590-0123",
+   "tel": "0325900123",
+   "hours": "예약·상담 평일 08:00~16:30 · 토 08:00~11:30",
+   "hoursNote": "본관 2층 종합건강증진센터 · 대표전화 032-590-0114",
+   "features": "종합건강증진센터(본관 2층) · MRI·CT·내시경·초음파 장비 안내 · 맞춤형 종합검진·국가검진 안내 · 검진 결과 카카오톡·내원 상담",
+   "booking": "전화 032-590-0123 또는 방문 예약(본관 2층 종합건강증진센터) · 홈페이지 회원가입 후 인터넷 예약",
+   "bookingNote": "검진은 예약제로 운영해요. 국가검진은 검단탑병원 국가검진안내 페이지에서 절차를 확인하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가검진은 별도 '국가검진안내' 페이지에서 절차를 안내해요.",
+    "수면내시경 등 검진 항목에 따라 비용이 달라질 수 있어요."
+   ],
+   "sources": [
+    [
+     "종합건강증진센터",
+     "https://www.tophospital.co.kr/department/center/checkup/index.html"
+    ],
+    [
+     "예약안내",
+     "https://www.tophospital.co.kr/department/center/checkup/reservation.html"
+    ],
+    [
+     "국가검진안내",
+     "https://www.tophospital.co.kr/check/mn02_01.php"
+    ]
+   ],
+   "ctaUrl": "https://www.tophospital.co.kr/department/center/checkup/index.html",
+   "ctaLabel": "공식 종합건강증진센터 ↗",
+   "secondaryUrl": "https://www.tophospital.co.kr/check/mn02_01.php",
+   "secondaryLabel": "국가검진안내",
+   "guideNote": "검진 예약 032-590-0123(평일 08:00~16:30, 토 08:00~11:30). 본관 2층.",
+   "searchExtra": "검단탑병원 당하동 MRI CT 내시경 국가검진 공단검진 인천 건강검진",
+   "lat": 37.592624,
+   "lng": 126.670716
+  },
+  {
+   "id": "gwh",
+   "name": "김포우리병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "김포시",
+   "districtShort": "김포",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 김포시 감암로 11",
+   "phoneDisplay": "1551-8275",
+   "tel": "15518275",
+   "hours": "평일 07:30~16:00 · 토 07:30~13:00",
+   "hoursNote": "신관 5층 건강증진센터 · 대표 1551-7575",
+   "features": "건강증진센터(신관 5층) · 기본검진·특화검진(소화기·심장·뇌혈관·치매안심·호흡기)·정밀검진·플래티넘·VIP 검진·예비부부 검진 안내 · 뇌 MRI·뇌혈관 MRA·수면대장내시경·복부CT 등 항목 안내 · 국민건강보험공단 일반·암검진 운영",
+   "booking": "건강증진센터 1551-8275 / 대표 1551-7575 · 홈페이지 인터넷 예약(24시간 내 전화 확인)",
+   "bookingNote": "예약·접수 평일 07:30~16:00, 토 07:30~13:00. 인터넷 예약 후 24시간 내 전화로 일정을 확정해요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "조직검사·용종제거·수반 재료 비용은 별도예요.",
+    "국민건강보험공단 건강검진·6대 암검진·생애전환기 검진을 운영해요."
+   ],
+   "sources": [
+    [
+     "김포우리병원 건강검진안내",
+     "https://www.gwhospital.co.kr/clinic/general.php?q_center=PCTR_110"
+    ],
+    [
+     "김포우리병원 메인",
+     "https://www.gwhospital.co.kr/"
+    ]
+   ],
+   "ctaUrl": "https://www.gwhospital.co.kr/clinic/general.php?q_center=PCTR_110",
+   "ctaLabel": "공식 건강검진안내 ↗",
+   "secondaryUrl": "https://www.gwhospital.co.kr/",
+   "secondaryLabel": "김포우리병원 메인",
+   "guideNote": "건강증진센터 1551-8275. 신관 5층. 인터넷 예약 후 전화 확인.",
+   "searchExtra": "김포우리병원 신관 5층 뇌MRI 뇌혈관MRA 수면대장내시경 공단검진 경기 건강검진",
+   "lat": 37.632998,
+   "lng": 126.710557
+  },
+  {
+   "id": "newkoryo",
+   "name": "뉴고려병원 평생건강증진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "김포시",
+   "districtShort": "장기",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 김포시 김포한강3로 283 (장기동)",
+   "phoneDisplay": "1833-9988",
+   "tel": "18339988",
+   "hours": "검진센터 문의 1833-9988 (운영시간은 센터 확인)",
+   "hoursNote": "대표전화 031-980-9114",
+   "features": "평생건강증진센터 운영 · 기본건강형·종합소망형·종합믿음형·종합행복형·프리미엄 사랑해 등 검진 프로그램 안내 · 뇌 MRI·뇌혈관 MRA·대장내시경·CT·초음파 항목 안내 · 공단검진·채용·특수·기업체 검진 안내",
+   "booking": "검진센터 문의 1833-9988 · 홈페이지 또는 방문 예약",
+   "bookingNote": "운영시간·가격은 검진센터 1833-9988로 확인하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가건강검진(공단검진) 지정 기관이에요.",
+    "대장내시경·MRI 등 추가 정밀검사는 예약 시 상담이 필요해요."
+   ],
+   "sources": [
+    [
+     "뉴고려병원 메인",
+     "https://nkhospital.net/"
+    ],
+    [
+     "평생건강증진센터 안내",
+     "https://nkhospital.net/v3/detail.php?gubun=D&idx=40"
+    ]
+   ],
+   "ctaUrl": "https://nkhospital.net/",
+   "ctaLabel": "공식 홈페이지 ↗",
+   "secondaryUrl": "https://nkhospital.net/v3/detail.php?gubun=D&idx=40",
+   "secondaryLabel": "평생건강증진센터 안내",
+   "guideNote": "검진센터 1833-9988. 대표 031-980-9114. 김포 장기동.",
+   "searchExtra": "뉴고려병원 김포 장기동 김포한강3로 평생건강증진센터 뇌MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.640957,
+   "lng": 126.660229
+  },
+  {
+   "id": "schmc-bucheon",
+   "name": "순천향대학교 부속 부천병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "부천시",
+   "districtShort": "부천",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 부천시 원미구 조마루로 170",
+   "phoneDisplay": "032-621-5026~7",
+   "tel": "0326215026",
+   "hours": "건진 가능시간 평일 08:00~12:00 · 토 08:00~12:00",
+   "hoursNote": "향설관 1층 건강증진센터 · 예약 032-621-5026·5027·5032",
+   "features": "건강증진센터(향설관 1층) · 종합건강검진·기업검진·국민건강보험공단 국가검진 운영 · PET-CT·MRI·CT·내시경·초음파 안내 · 대장내시경 중 용종 발견 시 검진 당일 용종절제술 시행(공식 안내)",
+   "booking": "전화 032-621-5026·5027·5032 또는 향설관 1층 방문 예약",
+   "bookingNote": "건진 가능시간은 평일 08:00~12:00, 토요일 08:00~12:00(토요일 세부 일정은 공지사항 확인).",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강보험공단 국가검진을 운영해요.",
+    "건강검진 결과는 홈페이지 및 순천향 APP에서 조회할 수 있어요."
+   ],
+   "sources": [
+    [
+     "순천향대 부천병원 건강증진센터",
+     "https://www.schmc.ac.kr/bucheonCphshealth/index.do"
+    ],
+    [
+     "센터 소개",
+     "https://www.schmc.ac.kr/bucheonCphshealth/contents.do?key=4062"
+    ],
+    [
+     "검진 절차·가능시간",
+     "https://schmc.ac.kr/bucheonCphshealth/contents.do?key=13085"
+    ]
+   ],
+   "ctaUrl": "https://www.schmc.ac.kr/bucheonCphshealth/index.do",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://schmc.ac.kr/bucheonCphshealth/contents.do?key=13085",
+   "secondaryLabel": "검진 절차·가능시간",
+   "guideNote": "예약 032-621-5026~7. 향설관 1층. 평일·토 08:00~12:00.",
+   "searchExtra": "순천향대 부천병원 향설관 1층 PET-CT MRI 당일 용종절제술 공단검진 경기 건강검진",
+   "lat": 37.498371,
+   "lng": 126.762109
+  },
+  {
+   "id": "cmcbucheon",
+   "name": "가톨릭대학교 부천성모병원 종합검진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "부천시",
+   "districtShort": "부천",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 부천시 원미구 소사로 327 (소사동)",
+   "phoneDisplay": "032-340-2160~2",
+   "tel": "0323402160",
+   "hours": "예약·상담 평일 08:00~17:00 · 검진일 월~금 (공휴일 제외)",
+   "hoursNote": "종합검진센터 032-340-2160~2 / 일반건강검진실 032-340-2169",
+   "features": "종합검진센터와 일반건강검진실 운영 · 종합건강진단·입사신체검사·일반건강진단·기업체 건강검진 안내 · MRI·CT·PET CT 등 보유 장비 안내 · 건강보험공단 일반건강검진·생애전환기 검진 운영",
+   "booking": "종합검진 032-340-2160~2 (방문·전화) / 일반건강검진 032-340-2169",
+   "bookingNote": "검진일은 매주 월~금(공휴일 제외). 수면내시경은 20세 이상 보호자 동반이 필요해요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "수면내시경 검진 시 보호자 동반이 필요해요.",
+    "일반건강검진은 일반검진실(032-340-2169)로 문의하세요."
+   ],
+   "sources": [
+    [
+     "가톨릭대 부천성모병원 종합건강검진",
+     "https://www.cmcbucheon.or.kr/hospitalguide.total_checkup.sp"
+    ],
+    [
+     "건강증진의학과 안내",
+     "https://www.cmcbucheon.or.kr/page/department/A/1110/1"
+    ]
+   ],
+   "ctaUrl": "https://www.cmcbucheon.or.kr/hospitalguide.total_checkup.sp",
+   "ctaLabel": "공식 종합건강검진 안내 ↗",
+   "secondaryUrl": "https://www.cmcbucheon.or.kr/page/department/A/1110/1",
+   "secondaryLabel": "건강증진의학과 안내",
+   "guideNote": "종합검진 032-340-2160~2 / 일반검진 032-340-2169.",
+   "searchExtra": "부천성모병원 가톨릭대 종합검진센터 건강검진실 MRI PET CT 공단검진 경기 건강검진",
+   "lat": 37.487497,
+   "lng": 126.793033
+  },
+  {
+   "id": "sejong-bucheon",
+   "name": "부천세종병원 종합검진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "부천시",
+   "districtShort": "부천",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 부천시 소사구 호현로489번길 28 (소사본동)",
+   "phoneDisplay": "1551-2345",
+   "tel": "15512345",
+   "hours": "종합검진센터 6층 · 예약 1551-2345 · 토요일 오전 검진 가능(세부 항목 제한)",
+   "hoursNote": "대표전화 1599-6677",
+   "features": "종합검진센터(6층)와 국가검진센터 운영 · 개인종합검진·기업건강검진·국민건강보험공단 건강검진(일반·암검진)·채용신체검사 안내 · AI 보조 내시경(ENAD) 도입·영상장비 활용 검사 안내",
+   "booking": "전화 1551-2345 (종합검진센터·국가검진센터) · 6층 방문 예약",
+   "bookingNote": "토요일은 오전만 검진 가능하며 일부 항목은 제한될 수 있어요. 예약 변경·취소는 검진일 7일 전까지.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강보험공단 일반검진·6대 암검진을 운영해요(구강·영유아 검진은 미시행).",
+    "토요일은 오전만 검진이 가능해요."
+   ],
+   "sources": [
+    [
+     "부천세종병원 종합검진센터",
+     "https://bucheon.sejongh.co.kr/center/center_part01?category=2&idx=4&tab=center"
+    ],
+    [
+     "검진 관련 FAQ",
+     "https://bucheon.sejongh.co.kr/faq?sca=%EA%B2%80%EC%A7%84%EA%B4%80%EB%A0%A8"
+    ]
+   ],
+   "ctaUrl": "https://bucheon.sejongh.co.kr/center/center_part01?category=2&idx=4&tab=center",
+   "ctaLabel": "공식 종합검진센터 ↗",
+   "secondaryUrl": "https://bucheon.sejongh.co.kr/faq?sca=%EA%B2%80%EC%A7%84%EA%B4%80%EB%A0%A8",
+   "secondaryLabel": "검진 FAQ",
+   "guideNote": "종합·국가검진 예약 1551-2345. 6층 종합검진센터.",
+   "searchExtra": "부천세종병원 종합검진센터 국가검진센터 AI 내시경 ENAD 토요일 오전 공단검진 경기 건강검진",
+   "lat": 37.481103,
+   "lng": 126.791248
+  },
+  {
+   "id": "caumc-gwangmyeong",
+   "name": "중앙대학교 광명병원 소하검진센터",
+   "sido": "gyeonggi",
+   "region": "gimpo-bucheon",
+   "gu": "광명시",
+   "districtShort": "소하",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 560000,
+   "max": 3800000,
+   "mid": 1,
+   "priceBig": "남 56만원~",
+   "priceSub": "여 60만원~",
+   "address": "경기 광명시 소하로 190 광명G타워 A동 3층",
+   "phoneDisplay": "02-2610-9400",
+   "tel": "0226109400",
+   "hours": "예약·문의 월~금 07:30~16:30 · 검진 결과 문의 월~금 13:00~16:30",
+   "hoursNote": "예약문의 02-2610-9400 / 결과문의 02-2610-9406~10",
+   "features": "광명소하검진센터(광명G타워 A동 3층) · 기본검진·정밀검진(폐·심장·뇌·소화기 등) 프로그램 운영 · 기본검진에 위내시경·복부초음파 포함 · MRI·MRA·CT·대장내시경 안내 · 공단 등록 검진 항목: 일반검진·암검진(위·대장·간·유방·자궁경부)",
+   "booking": "예약문의 02-2610-9400 (월~금 07:30~16:30) · 홈페이지 회원가입 후 개인건강검진 예약",
+   "bookingNote": "검진 장소는 병원 본관이 아닌 광명G타워 A동 3층이에요. 광명G타워 주차 기본 4시간 지원.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 560,000원 · 여 600,000원",
+     "items": "신체계측·체성분, 안과(안압·안저·시력), 청력, 흉부촬영, 심전도, 혈액·소변·대변, 복부초음파, 위내시경, 여성 유방X선·자궁경부암·여성호르몬 등",
+     "note": "약 2시간 소요(월~금)"
+    },
+    {
+     "name": "정밀검진 프로그램",
+     "price": "700,000원~3,800,000원",
+     "items": "폐정밀·심장정밀·뇌정밀(CT/MRI)·소화기정밀 등",
+     "note": "프로그램별 항목·가격은 공식 홈페이지 참고"
+    }
+   ],
+   "notes": [
+    "공개 가격은 기본검진·정밀검진 페이지 기준이며, 선택 항목에 따라 달라질 수 있어요.",
+    "기본검진에는 대장내시경이 포함되지 않아 정밀 프로그램 또는 추가 선택이 필요해요.",
+    "검진 장소는 광명G타워 A동 3층 소하검진센터예요(병원 본관과 다름)."
+   ],
+   "sources": [
+    [
+     "중앙대 광명소하검진센터",
+     "https://www.cauhs.or.kr/health/"
+    ],
+    [
+     "기본검진 프로그램·비용",
+     "https://www.cauhs.or.kr/health/conts/101001010000000.do"
+    ],
+    [
+     "정밀검진 프로그램",
+     "https://www.cauhs.or.kr/health/conts/101001003000000.do"
+    ],
+    [
+     "자주 묻는 질문",
+     "https://www.cauhs.or.kr/health/conts/109002000000000.do"
+    ]
+   ],
+   "ctaUrl": "https://www.cauhs.or.kr/health/",
+   "ctaLabel": "공식 광명소하검진센터 ↗",
+   "secondaryUrl": "https://www.cauhs.or.kr/health/conts/101001010000000.do",
+   "secondaryLabel": "기본검진 프로그램·비용",
+   "guideNote": "예약 02-2610-9400(월~금 07:30~16:30). 광명G타워 A동 3층.",
+   "searchExtra": "중앙대 광명병원 소하검진센터 광명G타워 기본검진 정밀검진 뇌정밀MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.445528,
+   "lng": 126.893964
+  },
+  {
+   "id": "nhis-ilsan",
+   "name": "국민건강보험 일산병원 종합검진센터",
+   "sido": "gyeonggi",
+   "region": "goyang",
+   "gu": "고양시",
+   "districtShort": "일산",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 고양시 일산동구 일산로 100 (백석동)",
+   "phoneDisplay": "1577-7013",
+   "tel": "15777013",
+   "hours": "검진 평일 08:00~17:00 · 토 08:00~12:00 (토요검진은 5·7·9·11월 둘째 주 운영)",
+   "hoursNote": "종합검진센터 1577-7013 / 국가검진센터 1577-8013 (국민건강보험 일산동구 일산로 86 카프성모병원 4층)",
+   "features": "종합검진센터와 국가검진센터 운영 · 종합검진·소화기정밀 등 프로그램 안내 · 뇌 MRI/MRA·뇌CT·대장내시경·척추MRI 등 추가검사 비용 공개 · 국가검진센터 별도 운영",
+   "booking": "종합검진 1577-7013 (평일 10:00~16:30) · 국가검진 1577-8013 (별도 국가검진센터)",
+   "bookingNote": "종합검진은 예약제이며 온라인 예약신청 후 센터 상담 전화로 확정돼요. 국가검진은 국가검진센터로 예약하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 종합검진 패키지 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요(추가검사별 비용은 공개).",
+    "국가검진센터는 카프성모병원 4층에 별도 운영해요.",
+    "토요검진은 5·7·9·11월 둘째 주만 운영해요."
+   ],
+   "sources": [
+    [
+     "국민건강보험 일산병원 종합검진센터",
+     "https://www.nhimc.or.kr/thealth/"
+    ],
+    [
+     "종합검진 예약 안내",
+     "https://www.nhimc.or.kr/thealth/request.do"
+    ],
+    [
+     "소화기정밀 프로그램",
+     "https://www.nhimc.or.kr/health/conts/102002002000000.do"
+    ],
+    [
+     "국가검진 안내",
+     "https://www.nhimc.or.kr/health/conts/103002000000000.do"
+    ]
+   ],
+   "ctaUrl": "https://www.nhimc.or.kr/thealth/",
+   "ctaLabel": "공식 종합검진센터 ↗",
+   "secondaryUrl": "https://www.nhimc.or.kr/thealth/request.do",
+   "secondaryLabel": "종합검진 예약 안내",
+   "guideNote": "종합검진 1577-7013 / 국가검진 1577-8013. 토요검진 5·7·9·11월 둘째 주.",
+   "searchExtra": "국민건강보험 일산병원 공단 일산병원 종합검진센터 국가검진센터 뇌MRI 대장내시경 카프성모병원 경기 건강검진",
+   "lat": 37.645475,
+   "lng": 126.79304
+  },
+  {
+   "id": "ncc",
+   "name": "국립암센터 암예방검진센터",
+   "sido": "gyeonggi",
+   "region": "goyang",
+   "gu": "고양시",
+   "districtShort": "일산",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 고양시 일산동구 일산로 323 (마두동)",
+   "phoneDisplay": "031-920-1212",
+   "tel": "0319201212",
+   "hours": "예약·문의 평일 08:00~17:00 · 방문예약 국가암예방검진동 3층",
+   "hoursNote": "공단검진 031-920-1313 / 대표 1588-8110",
+   "features": "암예방검진센터(국가암예방검진동 3층) · 기본·정밀·뇌특수정밀·2030신세대·실버암예방·암경험자 검진 프로그램 · 뇌 MRI·MRA, PET-CT, 대장내시경 등 선택 항목 안내 · 국가검진(당해연도 대상자) 병행 가능",
+   "booking": "개인검진 031-920-1212 · 공단검진 031-920-1313 · 홈페이지 인터넷 또는 모바일 앱 예약(담당자 통화 후 확정)",
+   "bookingNote": "인터넷·모바일 예약은 예약 의뢰만 가능하며 담당자 통화 후 확정돼요. 검진 소요시간은 항목에 따라 3~5시간.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 금액이 공개되어 있지 않아 '가격 미공개'로 표시해요(진정료 별도).",
+    "검진비용은 비급여 수가로 실손보험 청구가 불가능해요(공식 안내).",
+    "국가검진(당해연도 대상자) 병행이 가능하며 중복 항목 비용이 차감돼요."
+   ],
+   "sources": [
+    [
+     "국립암센터 암예방검진센터",
+     "https://ncc.re.kr/main.ncc?uri=subIndex20"
+    ],
+    [
+     "검진 안내",
+     "https://www.ncc.re.kr/main.ncc?uri=care_info01"
+    ],
+    [
+     "검진 절차·유의사항",
+     "https://www.ncc.re.kr/main.ncc?uri=care_guide01"
+    ]
+   ],
+   "ctaUrl": "https://ncc.re.kr/main.ncc?uri=subIndex20",
+   "ctaLabel": "공식 암예방검진센터 ↗",
+   "secondaryUrl": "https://www.ncc.re.kr/main.ncc?uri=care_info01",
+   "secondaryLabel": "검진 안내",
+   "guideNote": "개인검진 031-920-1212 / 공단검진 031-920-1313. 국가암예방검진동 3층.",
+   "searchExtra": "국립암센터 암예방검진센터 국가암예방검진동 3층 뇌MRI 대장내시경 PET-CT 공단검진 경기 건강검진",
+   "lat": 37.663257,
+   "lng": 126.783369
+  },
+  {
+   "id": "ilsan-paik",
+   "name": "인제대학교 일산백병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "goyang",
+   "gu": "고양시",
+   "districtShort": "일산",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 고양시 일산서구 주화로 170 (대화동)",
+   "phoneDisplay": "031-910-7027~8",
+   "tel": "0319107027",
+   "hours": "평일 07:30~16:30 · 토요일 매월 셋째 주 07:30~12:00",
+   "hoursNote": "예약·검진 문의 031-910-7027~8 · 접수 08:00~09:00",
+   "features": "건강증진센터 운영 · 기본종합건강검진(Package A·B·C)과 추가 항목(수면대장내시경, 뇌 MRI·MRA, 경추·요추·무릎 MRI, 뇌CT·복부CT·심장 MSCT, PET-CT, 초음파 등) 안내 · 공단검진(국민건강보험) 운영",
+   "booking": "전화 031-910-7027~8 또는 방문 예약 · 홈페이지 간편 검진 예약(평일 08:00~17:00 상담)",
+   "bookingNote": "국민건강보험 검진은 방문 예약만 가능해요. 검진 접수 08:00~09:00, 소요 약 3시간.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강보험 검진은 방문 예약만 가능해요.",
+    "토요일 검진은 매월 셋째 주 오전만 운영해요."
+   ],
+   "sources": [
+    [
+     "일산백병원 건강증진센터",
+     "https://ilsan.paik.ac.kr/ilsan_hpc/user/main/view.do"
+    ],
+    [
+     "건강증진센터 소개",
+     "https://www.paik.ac.kr/ilsan_hpc/user/contents/view.do?menuNo=1600041"
+    ]
+   ],
+   "ctaUrl": "https://ilsan.paik.ac.kr/ilsan_hpc/user/main/view.do",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://www.paik.ac.kr/ilsan_hpc/user/checkup/reservation.do?menuNo=1600031",
+   "secondaryLabel": "검진 예약 안내",
+   "guideNote": "예약·문의 031-910-7027~8. 공단검진은 방문 예약. 토요일은 셋째 주.",
+   "searchExtra": "일산백병원 인제대 고양 대화동 건강증진센터 뇌MRI 대장내시경 PET-CT 공단검진 경기 건강검진",
+   "lat": 37.674333,
+   "lng": 126.750351
+  },
+  {
+   "id": "dongguk-ilsan",
+   "name": "동국대학교 일산병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "goyang",
+   "gu": "고양시",
+   "districtShort": "일산",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "stay"
+   ],
+   "min": 550000,
+   "max": 3200000,
+   "mid": 1,
+   "priceBig": "남 55만원~",
+   "priceSub": "여 60만원~",
+   "address": "경기 고양시 일산동구 동국로 27 (식사동) 건강증진센터 4층",
+   "phoneDisplay": "031-961-7700~2",
+   "tel": "0319617700",
+   "hours": "평일 07:20~16:20 (건진리플렛 기준) · 예약상담 031-961-7700~2",
+   "hoursNote": "진료예약 1577-7000 / 건강증진센터 4층",
+   "features": "건강증진센터(4층) · 기본검진·정밀검진·특화 패키지(소화기·심장·뇌정밀·암정밀) 운영 · 뇌 MRI·MRA, 뇌·전신 PET-CT, 대장내시경(진정), CT·초음파 항목 안내 · 국가검진센터 운영",
+   "booking": "전화 031-961-7700~2 · 4층 건강증진센터 방문 예약",
+   "bookingNote": "기본검진 남 55만원·여 60만원. 정밀·특화·숙박 패키지 가격은 공식 리플렛 참고.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 550,000원 · 여 600,000원",
+     "items": "문진·신체측정·안과·청력·폐기능·심전도·흉부X선·혈액·소변·대변, 위내시경(일반), 복부초음파, 여성 자궁경부세포검사·유방X선 등",
+     "note": ""
+    },
+    {
+     "name": "정밀검진",
+     "price": "남 900,000원 · 여 1,000,000원",
+     "items": "기본검진 + 동맥경화·혈액응고·헬리코박터·갑상선초음파·저선량 폐CT 및 성별 항목",
+     "note": "사전 예약 필요"
+    },
+    {
+     "name": "특화 패키지",
+     "price": "소화기·심장 남 1,200,000원·여 1,300,000원 / 뇌정밀 남 1,650,000원·여 1,750,000원 / 암정밀 남 2,100,000원·여 2,200,000원",
+     "items": "소화기: 위·대장내시경(진정) 등 / 심장: 심장초음파·경동맥초음파·관상동맥칼슘CT 등 / 뇌정밀: 뇌 MRI+MRA·경동맥초음파 / 암정밀: 뇌·전신 PET-CT·위·대장내시경 등",
+     "note": ""
+    },
+    {
+     "name": "숙박·VIP 검진",
+     "price": "당일 숙박 프로그램 남 2,500,000원~3,100,000원 · 여 2,500,000원~3,200,000원",
+     "items": "정밀검진 + 동맥경화·심장초음파·경동맥초음파·복부골반CT·뇌 MRI+MRA·위·대장내시경(진정)·한의학 검사·VIP병동 특실 등",
+     "note": "세부 구성·가격은 공식 리플렛 참고"
+    }
+   ],
+   "notes": [
+    "공식 홈페이지(건진리플렛) 공개 가격이며, 실제 비용은 예약 상담으로 확인하세요.",
+    "국가검진(공단검진)을 운영해요.",
+    "진정내시경은 보호자 동반이 필요해요."
+   ],
+   "sources": [
+    [
+     "동국대 일산병원 건강증진센터",
+     "https://www.dumc.or.kr/health/"
+    ],
+    [
+     "기본검진 프로그램·비용",
+     "https://www.dumc.or.kr/health/conts/102001001000000.do"
+    ],
+    [
+     "검진 항목 안내",
+     "https://www.dumc.or.kr/health/conts/102002004000000.do"
+    ],
+    [
+     "국가검진(공단검진) 안내",
+     "https://www.dumc.or.kr/nhis/conts/103001000000000.do"
+    ]
+   ],
+   "ctaUrl": "https://www.dumc.or.kr/health/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://www.dumc.or.kr/health/conts/102001001000000.do",
+   "secondaryLabel": "기본검진 프로그램·비용",
+   "guideNote": "건강증진센터 031-961-7700~2, 4층. 기본검진 남 55만·여 60만.",
+   "searchExtra": "동국대 일산병원 고양 식사동 건강증진센터 뇌MRI PET-CT 대장내시경 숙박검진 공단검진 경기 건강검진",
+   "lat": 37.676435,
+   "lng": 126.805564
+  },
+  {
+   "id": "uijeongbu-st-marys",
+   "name": "가톨릭대학교 의정부성모병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "uijeongbu",
+   "gu": "의정부시",
+   "districtShort": "의정부",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 550000,
+   "max": 3200000,
+   "mid": 1,
+   "priceBig": "남 55만원~",
+   "priceSub": "여 60만원~",
+   "address": "경기 의정부시 천보로 271 (금오동) 신관 8층",
+   "phoneDisplay": "031-820-3330",
+   "tel": "0318203330",
+   "hours": "검진 상담·예약 평일 11:00~16:00 · 예약상담 031-820-3330 (콜센터 1661-7500)",
+   "hoursNote": "신관 8층 건강증진센터 · 검진은 오전 시작(약 3시간 소요)",
+   "features": "건강증진센터(신관 8층) · 플러스 종합검진·국가검진 연계 프로그램·추가 정밀검진 운영 · 국가검진 동시 진행 가능 · 대장내시경(수면 25만원)·뇌 MRI·뇌 MRA·폐CT·심장CT·PET-CT 등 추가검사 비용 공개 · 2026-12-24 제6기(2027~2029) 상급종합병원 신규 지정 발표",
+   "booking": "전화 031-820-3330(건강증진센터) 또는 1661-7500 · 신관 8층 방문 예약",
+   "bookingNote": "사전예약제. 방문·전화 상담 평일 11:00~16:00. 국가검진 대상자는 공단 검진표 지참.",
+   "packages": [
+    {
+     "name": "플러스 종합검진",
+     "price": "남 550,000원 · 여 600,000원",
+     "items": "신체계측·혈압·안과·청력·혈액·소변·흉부X선·심전도 등 기본검진 항목 포함",
+     "note": "세부 항목은 공식 홈페이지 참고"
+    },
+    {
+     "name": "국가검진+기본형",
+     "price": "단독 300,000원 · 국가검진 동시 280,000원",
+     "items": "국가(공단)건강검진 + 플러스 혈액검사(55종)·소변검사(10여종)·종양표지자·골밀도",
+     "note": ""
+    },
+    {
+     "name": "국가검진+정밀형",
+     "price": "단독 410,000원 · 국가검진 동시 380,000원",
+     "items": "국가검진 + 기본형 항목 + 복부초음파",
+     "note": ""
+    },
+    {
+     "name": "국가검진+종합형",
+     "price": "단독 560,000원 · 국가검진 동시 500,000원",
+     "items": "국가검진 + 정밀형 항목 + 저선량 폐CT",
+     "note": ""
+    }
+   ],
+   "notes": [
+    "공개된 가격은 공식 홈페이지 기준(플러스 종합검진·국가검진 연계 프로그램)이며, 추가검사 비용은 별도예요.",
+    "국민건강보험공단 일반건강검진·6대 암검진을 운영해요.",
+    "검진 결과는 약 4주 후 모바일 또는 우편으로 통보돼요."
+   ],
+   "sources": [
+    [
+     "의정부성모병원 종합건강검진안내",
+     "https://www.cmcujb.or.kr/hospitalguide.total_checkup.sp"
+    ],
+    [
+     "일반건강검진안내(공단검진)",
+     "https://cmcujb.or.kr/hospitalguide.normal_checkup.sp"
+    ]
+   ],
+   "ctaUrl": "https://www.cmcujb.or.kr/hospitalguide.total_checkup.sp",
+   "ctaLabel": "공식 종합건강검진 안내 ↗",
+   "secondaryUrl": "https://cmcujb.or.kr/hospitalguide.normal_checkup.sp",
+   "secondaryLabel": "일반건강검진(공단검진) 안내",
+   "guideNote": "건강증진센터 031-820-3330. 신관 8층. 사전예약제.",
+   "searchExtra": "의정부성모병원 가톨릭대 천보로 신관 8층 플러스 종합검진 뇌MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.758651,
+   "lng": 127.077951
+  },
+  {
+   "id": "eulji-uijeongbu",
+   "name": "의정부을지대학교병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "uijeongbu",
+   "gu": "의정부시",
+   "districtShort": "의정부",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "mri"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 의정부시 동일로 712",
+   "phoneDisplay": "1899-0001",
+   "tel": "18990001",
+   "hours": "국가검진 평일 08:00~12:00 · 예약·상담 평일 08:00~16:30",
+   "hoursNote": "종합검진 간편예약 · 국가/채용검진은 전화·방문 예약만 가능",
+   "features": "건강증진센터 운영 · 개인종합검진·기업종합검진·국가(공단)검진·채용검진·PET CT검진 안내 · 국가검진 및 암검진(위·대장·유방·자궁경부) 운영",
+   "booking": "전화 1899-0001 · 국가검진 예약은 전화 또는 방문(평일 08:00~16:30)",
+   "bookingNote": "국가검진은 평일 08:00~12:00 검진, 예약·상담 평일 08:00~16:30. 예약 변경·취소는 3일 전까지.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 종합검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가검진은 전화·방문 예약만 가능해요.",
+    "수면(진정)내시경은 당일 자가운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "의정부을지대학교병원 건강증진센터",
+     "https://health.uemc.ac.kr/"
+    ],
+    [
+     "국가(공단)검진 안내",
+     "https://health.uemc.ac.kr/exam/exam_pg01_01.jsp"
+    ],
+    [
+     "국가검진 예약",
+     "https://health.uemc.ac.kr/reservation/reservation_pg01.jsp"
+    ]
+   ],
+   "ctaUrl": "https://health.uemc.ac.kr/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://health.uemc.ac.kr/exam/exam_pg01_01.jsp",
+   "secondaryLabel": "국가(공단)검진 안내",
+   "guideNote": "국가검진 예약·문의 1899-0001 (전화·방문). 평일 08:00~16:30.",
+   "searchExtra": "의정부을지대학교병원 을지대 건강증진센터 PET CT 국가검진 공단검진 경기 건강검진",
+   "lat": 37.751829,
+   "lng": 127.050696
+  },
+  {
+   "id": "snubh",
+   "name": "분당서울대학교병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "seongnam",
+   "gu": "성남시",
+   "districtShort": "분당",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 520000,
+   "max": 4000000,
+   "mid": 1,
+   "priceBig": "남 64만원~",
+   "priceSub": "여 78만원~",
+   "address": "경기 성남시 분당구 구미로173번길 82 (구미동) 2동 4층",
+   "phoneDisplay": "031-787-2000",
+   "tel": "0317872000",
+   "hours": "상담·예약 평일 09:00~17:00 (건강증진센터 2동 4층)",
+   "hoursNote": "상담전화 031-787-2000 · 결과 상담은 검진일로부터 1~2주 후",
+   "features": "건강증진센터(2동 4층) · 베이직·베이직 핑크·스탠다드·프리미엄(뇌심장)·특화 패키지(주요암·뇌특화·뇌건강·전신암 등) 운영 · 뇌 MRI·MRA, PET, CT, 진정 위·대장내시경 항목 안내 · 국가(공단)검진 미운영",
+   "booking": "상담·예약 031-787-2000 (평일 09:00~17:00) · 홈페이지 검진 예약",
+   "bookingNote": "국민건강보험공단 지정병원이 아니어서 공단검진은 시행하지 않아요.",
+   "packages": [
+    {
+     "name": "베이직 패키지",
+     "price": "남 640,000원 · 여 780,000원",
+     "items": "신체계측·체지방·영양평가, 안과(시력), 소변·대변, 혈액검사, 흉부X선, 심전도, 복부초음파, 위내시경, 여성 유방X선·액상자궁세포진검사",
+     "note": ""
+    },
+    {
+     "name": "스탠다드 패키지",
+     "price": "남 1,650,000원 · 여 1,850,000원",
+     "items": "공통 기본검사 + 저선량 폐CT, 위내시경(진정), 대장내시경(진정), 갑상선초음파 등",
+     "note": ""
+    },
+    {
+     "name": "뇌건강특화",
+     "price": "남 3,650,000원 · 여 4,000,000원",
+     "items": "스탠다드 + 뇌 MRI·MRA, 인지기능 PET, 정신건강의학과 상담 등",
+     "note": ""
+    },
+    {
+     "name": "전신암특화",
+     "price": "남 3,250,000원 · 여 3,500,000원",
+     "items": "스탠다드 + PET(전신+뇌), 소변암세포검사, 유방초음파 등",
+     "note": ""
+    }
+   ],
+   "notes": [
+    "국가(공단)검진은 시행하지 않아요.",
+    "검진 프로그램·비용은 공식 홈페이지 기준이며, 진정·조직검사 등 추가 비용은 별도예요.",
+    "프리미엄(뇌심장) 패키지는 남 340만원·여 360만원이에요."
+   ],
+   "sources": [
+    [
+     "분당서울대학교병원 건강증진센터",
+     "https://hpc.snubh.org/"
+    ],
+    [
+     "베이직 패키지(P002)",
+     "https://hpc.snubh.org/program/health/packageInfo.do?pCode=P002"
+    ],
+    [
+     "스탠다드·특화 패키지(P004)",
+     "https://hpc.snubh.org/program/health/packageInfo.do?pCode=P004"
+    ],
+    [
+     "추가 주요검사 안내",
+     "https://hpc.snubh.org/program/health/addCheckup.do"
+    ]
+   ],
+   "ctaUrl": "https://hpc.snubh.org/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://hpc.snubh.org/program/health/packageInfo.do?pCode=P002",
+   "secondaryLabel": "베이직 패키지(P002)",
+   "guideNote": "상담·예약 031-787-2000. 2동 4층. 공단검진 미운영.",
+   "searchExtra": "분당서울대병원 서울대병원 건강증진센터 베이직 스탠다드 뇌특화 전신암 공단검진 미시행 경기 건강검진",
+   "lat": 37.352009,
+   "lng": 127.1245
+  },
+  {
+   "id": "bundang-cha",
+   "name": "분당차병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "seongnam",
+   "gu": "성남시",
+   "districtShort": "분당",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "stay"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 성남시 분당구 야탑로 59 (야탑동) 분당차병원 지하 1층",
+   "phoneDisplay": "031-780-5050",
+   "tel": "0317805050",
+   "hours": "상담 평일 07:30~17:30 · 토 07:30~11:30",
+   "hoursNote": "종합검진 031-780-5050 / 국가·채용검진 031-780-5700",
+   "features": "건강증진센터(지하 1층) · 명품검진·숙박검진·진단특화·라이프 특화검진·실속검진 운영 · PET-CT·CT·MRI 센터 내 보유 · 검진 결과 이상 시 분당차병원 전문센터 협진 안내 · 2026-12-24 제6기(2027~2029) 상급종합병원 신규 지정 발표",
+   "booking": "종합검진 031-780-5050 · 국가/채용검진 031-780-5700 · 홈페이지 개인검진 예약 신청(상담간호사 전화)",
+   "bookingNote": "상담 평일 07:30~17:30, 토 07:30~11:30. 숙박검진은 1인실 병실에서 진행해요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가·채용검진은 031-780-5700으로 별도 문의하세요.",
+    "2026-12-24 보건복지부 제6기(2027~2029) 상급종합병원 신규 지정 발표(2027년 적용)."
+   ],
+   "sources": [
+    [
+     "분당차병원 건강증진센터",
+     "https://bundang.chahealth.co.kr/"
+    ],
+    [
+     "센터 소개",
+     "https://bundang.chahealth.co.kr/introduce/introduction.cha"
+    ],
+    [
+     "개인검진 예약",
+     "https://bundang.chahealth.co.kr/personal/reservation.cha"
+    ]
+   ],
+   "ctaUrl": "https://bundang.chahealth.co.kr/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://bundang.chahealth.co.kr/personal/reservation.cha",
+   "secondaryLabel": "개인검진 예약 안내",
+   "guideNote": "종합검진 031-780-5050 / 국가·채용검진 031-780-5700. 지하 1층.",
+   "searchExtra": "분당차병원 차의과학대 건강증진센터 명품검진 숙박검진 PET-CT MRI 공단검진 경기 건강검진",
+   "lat": 37.410466,
+   "lng": 127.125837
+  },
+  {
+   "id": "bundang-jeil",
+   "name": "분당제생병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "seongnam",
+   "gu": "성남시",
+   "districtShort": "분당",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "value",
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": 473000,
+   "max": 1650000,
+   "mid": 1,
+   "priceBig": "남 47만 3천원~",
+   "priceSub": "여 50만 6천원~",
+   "address": "경기 성남시 분당구 서현로180번길 20 (서현동) 신관 3층",
+   "phoneDisplay": "031-779-0010~11",
+   "tel": "0317790010",
+   "hours": "예약·상담 평일 09:00~16:30 · 2·4주 토 08:30~11:00",
+   "hoursNote": "국가검진 031-779-0940~0941 / 기업검진 031-779-0942~0944·0946",
+   "features": "건강증진센터(신관 3층 리브웰 종합검진센터) · 기본검진·암정밀·프리미엄 검진·국가검진·기업종합검진 운영 · 뇌 MRI/MRA·심장초음파·수면내시경·초음파 등 특화선택검사 비용 공개",
+   "booking": "종합검진 031-779-0010~0011 · 국가검진 031-779-0940~0941 · 홈페이지 인터넷 예약",
+   "bookingNote": "예약·상담 평일 09:00~16:30, 2·4주 토 08:30~11:00. 수면내시경은 추가비용이 발생해요.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 473,000원 · 여 506,000원",
+     "items": "신체계측·체성분, 안과·청력, 소변·대변, 혈액검사, 흉부촬영·폐기능, 심전도, 복부초음파 또는 복부CT(무조영) 택1, 위내시경, 여성 유방촬영·자궁경부암 등",
+     "note": "수면내시경 90,000원·수면대장내시경 200,000원 추가"
+    },
+    {
+     "name": "암정밀검진",
+     "price": "남 1,190,000원 · 여 1,353,000원",
+     "items": "기본검진 구성 + 저선량 폐CT, 갑상선초음파, 수면 위·대장내시경, 복부골반CT 또는 간·췌장 MRI 택1, 여성 유방초음파·부인과초음파·HPV 등",
+     "note": "수면내시경 추가비용 없음(위·대장)"
+    },
+    {
+     "name": "프리미엄검진",
+     "price": "남 1,510,000원 · 여 1,650,000원",
+     "items": "암정밀 구성 + 심장초음파·경동맥초음파·동맥경화측정·골밀도·호모시스테인 등",
+     "note": ""
+    },
+    {
+     "name": "특화선택검사",
+     "price": "심장특화 300,000원 · 뇌특화 800,000원 · 갱년기특화 110,000원",
+     "items": "심장특화: 심장초음파·운동부하검사·동맥경화도·심장정밀혈액 / 뇌특화: 뇌 MRI/MRA·경동맥초음파·뇌정밀혈액 / 갱년기특화: 골밀도·여성호르몬·철결핍성빈혈혈액",
+     "note": "기본검진 또는 암정밀에 추가 가능"
+    }
+   ],
+   "notes": [
+    "공개 가격은 공식 홈페이지 기본검진·암정밀·프리미엄·특화선택검사 기준이에요.",
+    "국민건강보험공단 검진을 운영해요(031-779-0940~0941).",
+    "수면내시경 대상자는 자가운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "분당제생병원 건강증진센터",
+     "https://www.dmc.or.kr/health/"
+    ],
+    [
+     "기본검진 프로그램·비용",
+     "https://www.dmc.or.kr/health/program/001001000.do"
+    ],
+    [
+     "암정밀검진·특화선택검사",
+     "https://www.dmc.or.kr/health/program/001002000.do"
+    ],
+    [
+     "프리미엄검진",
+     "https://www.dmc.or.kr/health/program/001003000.do"
+    ]
+   ],
+   "ctaUrl": "https://www.dmc.or.kr/health/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://www.dmc.or.kr/health/program/001002000.do",
+   "secondaryLabel": "암정밀검진·특화검사",
+   "guideNote": "종합검진 031-779-0010~11 / 국가검진 031-779-0940~41. 신관 3층.",
+   "searchExtra": "분당제생병원 리브웰 종합검진센터 기본검진 암정밀 프리미엄 뇌특화 공단검진 경기 건강검진",
+   "lat": 37.388204,
+   "lng": 127.121778
+  },
+  {
+   "id": "hanyang-guri",
+   "name": "한양대학교구리병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "guri",
+   "gu": "구리시",
+   "districtShort": "구리",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 1430000,
+   "max": 1930000,
+   "mid": 1,
+   "priceBig": "143만원~",
+   "priceSub": null,
+   "address": "경기 구리시 경춘로 153 신관 1층",
+   "phoneDisplay": "031-560-2727",
+   "tel": "0315602727",
+   "hours": "개인종합검진 상담 월~금 13:00~16:00 · 공단검진 1644-9118(내선 3) 평일 13:00~16:30",
+   "hoursNote": "신관 1층 건강증진센터 · 무료주차 4시간(1대)",
+   "features": "건강증진센터(신관 1층) · 개인종합검진·국민건강보험 공단검진 운영 · 프리미엄 플러스·프리미엄 정밀 등 패키지 공개(CT·MRI·수면 대장내시경·뇌 MRI+MRA 포함) · 무료주차 4시간",
+   "booking": "개인종합검진 031-560-2727~9 (월~금 13:00~16:00) · 공단검진 1644-9118 (내선 3번, 평일 13:00~16:30)",
+   "bookingNote": "공단검진은 방문·전화 예약만 가능해요. 개인종합검진은 전화 또는 홈페이지 온라인 예약.",
+   "packages": [
+    {
+     "name": "프리미엄 플러스",
+     "price": "1,430,000원 (남성 기준 페이지)",
+     "items": "기본검진 + 폐(조영제)CT, 갑상선·전립선 초음파, 골밀도, 대장내시경(수면) 또는 얼리텍, 복부(조영제)CT 등",
+     "note": "여성 패키지는 공식 홈페이지 확인"
+    },
+    {
+     "name": "프리미엄 정밀",
+     "price": "1,930,000원 (남성 기준 페이지)",
+     "items": "프리미엄 플러스 항목 + 뇌 MRI+MRA 등",
+     "note": "여성 패키지는 공식 홈페이지 확인"
+    }
+   ],
+   "notes": [
+    "공개된 가격은 프리미엄 플러스·프리미엄 정밀 패키지(남성 기준 페이지) 기준이며, 다른 패키지는 홈페이지에서 확인하세요.",
+    "국민건강보험공단 검진은 방문·전화 예약만 가능해요.",
+    "수면내시경은 당일 운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "한양대학교구리병원 건강증진센터",
+     "https://guri.hyumc.com/gurihc/"
+    ],
+    [
+     "프리미엄 플러스 패키지",
+     "https://guri.hyumc.com/gurihc/program/001002002.do"
+    ],
+    [
+     "프리미엄 정밀 패키지",
+     "https://guri.hyumc.com/gurihc/program/001002003.do"
+    ]
+   ],
+   "ctaUrl": "https://guri.hyumc.com/gurihc/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://guri.hyumc.com/gurihc/program/001002002.do",
+   "secondaryLabel": "프리미엄 플러스 패키지",
+   "guideNote": "개인종합검진 031-560-2727 / 공단검진 1644-9118(내선 3). 신관 1층.",
+   "searchExtra": "한양대 구리병원 건강증진센터 프리미엄 플러스 정밀 뇌MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.601275,
+   "lng": 127.132507
+  },
+  {
+   "id": "ajou",
+   "name": "아주대학교병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "suwon",
+   "gu": "수원시",
+   "districtShort": "수원",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend",
+    "stay"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 수원시 영통구 월드컵로 164 웰빙센터 5층",
+   "phoneDisplay": "1688-2118",
+   "tel": "16882118",
+   "hours": "평일 07:30~16:30 · 토 07:30~11:30 (월 2회)",
+   "hoursNote": "종합검진 웰빙센터 5층 / 국가검진 웰빙센터 4층 / MRI 3층 / 숙박검진 6층",
+   "features": "건강증진센터(웰빙센터) 운영 · 종합검진·국가건강검진·특수건강검진 별도 창구 · 내시경검사실 8실·MRI실·CT 검사실·숙박검진(1박 2일) 공간 안내 · 검진 당일 결과 상담 및 외래 연계",
+   "booking": "대표번호 1688-2118 (ARS 1번 종합검진 / 2번 국가검진 / 3번 결과상담) · 아주대학교병원 앱 예약",
+   "bookingNote": "종합검진은 웰빙센터 5층, 국가검진은 4층에서 진행해요. 토요일 검진은 월 2회 운영해요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가건강검진은 웰빙센터 4층에서 진행해요.",
+    "숙박검진은 1박 2일로 웰빙센터 6층에서 진행해요."
+   ],
+   "sources": [
+    [
+     "아주대학교병원 건강증진센터",
+     "https://hosp.ajoumc.or.kr/health/"
+    ],
+    [
+     "종합건강검진",
+     "https://hosp.ajoumc.or.kr/health/conts/101003001000000.do"
+    ],
+    [
+     "국가건강검진",
+     "https://hosp.ajoumc.or.kr/health/conts/102002000000000.do"
+    ]
+   ],
+   "ctaUrl": "https://hosp.ajoumc.or.kr/health/",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://hosp.ajoumc.or.kr/health/conts/101003001000000.do",
+   "secondaryLabel": "종합건강검진 안내",
+   "guideNote": "1688-2118 (ARS 1 종합 / 2 국가 / 3 결과상담). 웰빙센터 5층.",
+   "searchExtra": "아주대병원 수원 영통 웰빙센터 숙박검진 내시경 MRI 공단검진 경기 건강검진",
+   "lat": 37.279439,
+   "lng": 127.047519
+  },
+  {
+   "id": "st-vincent",
+   "name": "가톨릭대학교 성빈센트병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "suwon",
+   "gu": "수원시",
+   "districtShort": "수원",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 580000,
+   "max": 4240000,
+   "mid": 1,
+   "priceBig": "남 58만원~",
+   "priceSub": "여 65만원~",
+   "address": "경기 수원시 팔달구 중부대로 93 (지동)",
+   "phoneDisplay": "1577-8588",
+   "tel": "15778588",
+   "hours": "일반검진 예약·운영 평일 07:30~16:30 · 종합검진 문의 1577-8588",
+   "hoursNote": "일반건강검진 예약 1577-8588 · 사전 예약제",
+   "features": "건강증진센터 운영 · 기본검진·연령별/성별·위험요소별·특화정밀검진·선택검사 구성 · 뇌 MRI·MRA, PET-CT, 대장내시경, 심장초음파·CT 가격 공개 · 국가건강검진 운영",
+   "booking": "전화 1577-8588 (평일 07:30~16:30 예약·문의) · 사전 예약제",
+   "bookingNote": "수면내시경은 보호자 동반·당일 자가운전 불가. 일반건강검진도 사전 예약 후 진행.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 580,000원 · 여 650,000원",
+     "items": "신장·체중·체성분, 시력·안압·안저, 청력, 혈압, 혈액·소변, 심전도, 흉부X선, 위내시경(수면비 별도), 복부초음파, 여성 유방촬영·자궁경부암·HPV",
+     "note": "수면비용 9만원 별도"
+    },
+    {
+     "name": "암정밀 검진",
+     "price": "남 2,580,000원 · 여 2,650,000원",
+     "items": "기본종합검진 + PET-CT, 복부골반CT, 저선량 흉부CT, 수면 위·대장내시경, 갑상선초음파 등",
+     "note": ""
+    },
+    {
+     "name": "VIP 프리미엄 검진",
+     "price": "남 4,050,000원 · 여 4,240,000원",
+     "items": "기본종합검진 + PET-CT, 뇌 MRI+MRA, 심혈관CT, 저선량 흉부CT, 수면 위·대장내시경, 심장·경동맥·갑상선 초음파 등",
+     "note": ""
+    }
+   ],
+   "notes": [
+    "공개 가격은 공식 홈페이지 기준이며, 선택검사·수면비 등 추가 비용이 발생할 수 있어요.",
+    "국민건강보험공단 건강검진을 운영해요(예약 1577-8588).",
+    "수면내시경 후 당일 자가운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "성빈센트병원 종합건강검진안내",
+     "https://www.cmcvincent.or.kr/hospitalguide.total_checkup.sp"
+    ],
+    [
+     "건강증진센터 안내",
+     "https://www.cmcvincent.or.kr/page/department/A/18/1"
+    ],
+    [
+     "일반건강검진안내",
+     "https://www.cmcvincent.or.kr/hospitalguide.normal_checkup.sp"
+    ]
+   ],
+   "ctaUrl": "https://www.cmcvincent.or.kr/hospitalguide.total_checkup.sp",
+   "ctaLabel": "공식 종합건강검진 안내 ↗",
+   "secondaryUrl": "https://www.cmcvincent.or.kr/hospitalguide.normal_checkup.sp",
+   "secondaryLabel": "일반건강검진 안내",
+   "guideNote": "예약·문의 1577-8588. 기본검진 남 58만·여 65만.",
+   "searchExtra": "성빈센트병원 가톨릭대 수원 지동 기본검진 암정밀 VIP 프리미엄 뇌MRI PET-CT 공단검진 경기 건강검진",
+   "lat": 37.277924,
+   "lng": 127.02745
+  },
+  {
+   "id": "kmi-suwon",
+   "name": "KMI 한국의학연구소 수원검진센터",
+   "sido": "gyeonggi",
+   "region": "suwon",
+   "gu": "수원시",
+   "districtShort": "수원",
+   "clinic": "전문기관",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 수원시 권선구 동수원로 232 (권선동, 1·2층)",
+   "phoneDisplay": "031-231-0114",
+   "tel": "0312310114",
+   "hours": "월·화·목·금 07:00~16:00 · 수·토 07:00~12:30 (일·공휴일 휴무)",
+   "hoursNote": "예약상담 내선 2번 / 재단 문의 1599-7070",
+   "features": "KMI 한국의학연구소 수원검진센터(1층 제1검진센터·2층 제2검진센터) · 개인·기업·국가(공단)·특수·글로벌 건강검진 운영 · 종합검진·국가검진 접수 마감 안내",
+   "booking": "전화 031-231-0114 (예약상담 내선 2번) 또는 홈페이지 검진예약",
+   "bookingNote": "국가(공단)검진 접수 마감: 월·화·목·금 13:30 / 수·토 09:00. 종합검진 접수 마감도 동일.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 수원검진센터 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국가(공단)검진을 운영해요(접수 마감 시간 확인).",
+    "검진 시간은 월·화·목·금 07:00~16:00, 수·토 07:00~12:30이에요."
+   ],
+   "sources": [
+    [
+     "KMI 수원검진센터",
+     "https://global.kmi.or.kr/center/suwon"
+    ],
+    [
+     "KMI 전국센터 안내",
+     "https://www.kmi.or.kr/CHKINFO/NATCENTER?tab=tab_05"
+    ],
+    [
+     "KMI 국가(공단)건강검진",
+     "https://www.kmi.or.kr/HLCHK/COUNTRY"
+    ]
+   ],
+   "ctaUrl": "https://global.kmi.or.kr/center/suwon",
+   "ctaLabel": "공식 수원검진센터 안내 ↗",
+   "secondaryUrl": "https://www.kmi.or.kr/CHKINFO/NATCENTER?tab=tab_05",
+   "secondaryLabel": "전국센터 안내(수원)",
+   "guideNote": "031-231-0114(내선 2). 국가검진 접수 마감 월·화·목·금 13:30 / 수·토 09:00.",
+   "searchExtra": "KMI 한국의학연구소 수원검진센터 권선동 국가검진 공단검진 경기 건강검진",
+   "lat": 37.25026,
+   "lng": 127.034691
+  },
+  {
+   "id": "kahp-gyeonggi",
+   "name": "한국건강관리협회 경기지부 (메디체크)",
+   "sido": "gyeonggi",
+   "region": "suwon",
+   "gu": "수원시",
+   "districtShort": "수원",
+   "clinic": "전문기관",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 수원시 장안구 경수대로 857 (조원동)",
+   "phoneDisplay": "031-250-5800",
+   "tel": "0312505800",
+   "hours": "월~금 07:30~16:00 · 토 07:30~11:00 (공휴일 휴진)",
+   "hoursNote": "대표번호 1670-4630",
+   "features": "한국건강관리협회(메디체크) 경기지부 · 종합건강검진(기본·플러스·정밀·프리미엄)·국가건강검진·국가 암검진 운영 · CT·내시경·초음파 검진 안내",
+   "booking": "전화 031-250-5800·1670-4630 또는 홈페이지 검진예약",
+   "bookingNote": "지부별로 프로그램 구성과 비용이 다를 수 있어 예약 시 031-250-5800으로 확인하세요.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지(경기지부)에 검진 프로그램별 가격이 표시되어 있지 않아 '가격 미공개'로 표시해요. 예약 시 031-250-5800으로 확인하세요.",
+    "국가건강검진·국가 암검진을 운영해요.",
+    "토요일은 07:30~11:00 운영해요."
+   ],
+   "sources": [
+    [
+     "한국건강관리협회 경기지부",
+     "https://gg.kahp.or.kr/ggMain.do"
+    ],
+    [
+     "종합건강검진 프로그램",
+     "https://gg.kahp.or.kr/ho/hlthChk/cprsvchk/cprsvchkList.do"
+    ]
+   ],
+   "ctaUrl": "https://gg.kahp.or.kr/ggMain.do",
+   "ctaLabel": "공식 경기지부 홈페이지 ↗",
+   "secondaryUrl": "https://gg.kahp.or.kr/ho/hlthChk/cprsvchk/cprsvchkList.do",
+   "secondaryLabel": "종합검진 프로그램 안내",
+   "guideNote": "031-250-5800. 수원 장안구. 토 07:30~11:00.",
+   "searchExtra": "한국건강관리협회 메디체크 경기지부 수원 장안구 조원동 국가건강검진 공단검진 경기 건강검진",
+   "lat": 37.29717,
+   "lng": 127.013594
+  },
+  {
+   "id": "yongin-severance",
+   "name": "용인세브란스병원 헬스체크업",
+   "sido": "gyeonggi",
+   "region": "yongin",
+   "gu": "용인시",
+   "districtShort": "기흥",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "stay"
+   ],
+   "min": 600000,
+   "max": 5070000,
+   "mid": 1,
+   "priceBig": "남 60만원~",
+   "priceSub": "여 65만원~",
+   "address": "경기 용인시 기흥구 동백죽전대로 363 (중동) 4층",
+   "phoneDisplay": "1899-1565",
+   "tel": "18991565",
+   "hours": "예약·상담 평일 08:30~17:30 · 검진 월~금 오전 (07:40 시작, 공휴일 제외)",
+   "hoursNote": "용인세브란스병원 4층 헬스체크업 · 검진 결과 1주일 후 전문의 상담",
+   "features": "용인세브란스 헬스체크업(4층) · 기본검진·특화정밀검진(암·소화기·심장·뇌혈관·호흡기·여성·남성 등)·VIP_GOLD·VIP_Prestige(1박 2일 숙박) 가격 공개 · 국가(공단)검진 미운영",
+   "booking": "전화 1899-1565 · 홈페이지 인터넷 예약 또는 4층 방문 예약",
+   "bookingNote": "국가(공단)검진은 운영하지 않아요. 검진은 월~금 오전만 실시해요.",
+   "packages": [
+    {
+     "name": "기본검진",
+     "price": "남 600,000원 · 여 650,000원",
+     "items": "체성분·혈압·안과·청력, 일반혈액·간·신장·갑상선·당뇨·면역·종양표지자, 소변·대변, 복부초음파, 흉부촬영·폐기능, 심전도, 위내시경(수면 추가비 별도), 여성 자궁경부암·유방X선",
+     "note": "위내시경 수면 추가 시 추가비용 별도"
+    },
+    {
+     "name": "암 정밀검진",
+     "price": "남 1,600,000원 · 여 1,900,000원",
+     "items": "기본검진 + 복부골반CT, 저선량 흉부CT, 대장내시경(수면), 갑상선초음파, 비타민D 등",
+     "note": ""
+    },
+    {
+     "name": "VIP_Prestige",
+     "price": "남 4,810,000원 · 여 5,070,000원",
+     "items": "기본검진 + 뇌 MRI·MRA, PET-CT, 심장혈관CT, 복부골반CT, 저선량 흉부CT, 심장·경동맥·갑상선 초음파, 대장내시경(수면) 등",
+     "note": "숙박료 별도(1박 2일)"
+    }
+   ],
+   "notes": [
+    "국가(공단)검진은 운영하지 않아요.",
+    "검진은 월~금 오전에만 실시해요.",
+    "숙박검진(VIP_Prestige)은 숙박료가 별도예요."
+   ],
+   "sources": [
+    [
+     "용인세브란스 헬스체크업 검진 안내(프로그램·비용)",
+     "http://yi.severance.healthcare/yi/patient-carer/appointment/checkup/health-guide.do"
+    ],
+    [
+     "헬스체크업 센터 안내",
+     "https://yi.severance.healthcare/yi/department/center-clinic/yi-checkup-health-promotion-center.do"
+    ],
+    [
+     "온라인 예약",
+     "https://yi.severance.healthcare/yi/patient-carer/checkup-online.do"
+    ]
+   ],
+   "ctaUrl": "http://yi.severance.healthcare/yi/patient-carer/appointment/checkup/health-guide.do",
+   "ctaLabel": "공식 검진 안내(프로그램·비용) ↗",
+   "secondaryUrl": "https://yi.severance.healthcare/yi/patient-carer/checkup-online.do",
+   "secondaryLabel": "온라인 예약",
+   "guideNote": "예약 1899-1565. 월~금 오전 검진, 공단검진 미운영.",
+   "searchExtra": "용인세브란스병원 연세대 헬스체크업 기흥 4층 VIP_Prestige 숙박검진 뇌MRI 대장내시경 공단검진 미운영 경기 건강검진",
+   "lat": 37.270775,
+   "lng": 127.148187
+  },
+  {
+   "id": "dongtan-sim",
+   "name": "한림대학교동탄성심병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "suwon",
+   "gu": "화성시",
+   "districtShort": "동탄",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend",
+    "stay"
+   ],
+   "min": 600000,
+   "max": 3000000,
+   "mid": 1,
+   "priceBig": "남 60만원~",
+   "priceSub": "여 65만원~",
+   "address": "경기 화성시 동탄구 큰재봉길 7 (석우동) 별관 3층",
+   "phoneDisplay": "031-8086-2230~1",
+   "tel": "03180862230",
+   "hours": "예약·접수 평일 07:30~17:00 · 토 08:00~12:00",
+   "hoursNote": "종합검진 031-8086-2230~1 / 공단검진 031-8086-2240~1 (별관 3층)",
+   "features": "건강증진센터(별관 3층) · 기본·2030·3040·4050·5060·6070·주요암·뇌혈관·심혈관·1일 집중·숙박검진 운영 · 뇌 MRI·CT·수면 위·대장내시경·PET-CT 항목·비용 공개 · 공단검진(일반·암) 운영",
+   "booking": "종합검진 031-8086-2230~1 · 공단검진 031-8086-2240~1 · 별관 3층 방문·전화 예약",
+   "bookingNote": "공단검진은 사전예약제(평일 08:30~17:00, 토 08:30~12:00). 종합검진 접수 평일 07:30~17:00, 토 08:00~12:00.",
+   "packages": [
+    {
+     "name": "기본종합검진",
+     "price": "남 600,000원 · 여 650,000원",
+     "items": "문진·신체측정·안과·청력·심폐기능·소변·혈액·위내시경 또는 위장조영 택1·상복부초음파·여성 유방X선·자궁세포진 등",
+     "note": "약 2~3시간 소요, 수면 위내시경 선택 시 수면비 별도"
+    },
+    {
+     "name": "프리미엄검진 1일 집중",
+     "price": "남 2,200,000원 · 여 2,300,000원",
+     "items": "기본종합건강진단, 수면 위·대장내시경, 뇌 MRI, 갑상선·경동맥 초음파, 흉부CT·심장CT, 골밀도 등",
+     "note": ""
+    },
+    {
+     "name": "숙박검진",
+     "price": "남·여 3,000,000원",
+     "items": "기본종합건강진단, 수면 위·대장내시경, 뇌 MRI+MRA, 갑상선·심장초음파, 복부골반CT, 흉부CT 등",
+     "note": "1박 2일"
+    },
+    {
+     "name": "추가선택검사",
+     "price": "수면 위·대장내시경 280,000원 · 두부 MRI 550,000원 · PET-CT 1,300,000원(뇌+몸통) / 900,000원(몸통)",
+     "items": "두부 MRI·MRA, 경추·요추 MRI, PET-CT, 유방·자궁·갑상선 초음파 등",
+     "note": "개별 선택 항목"
+    }
+   ],
+   "notes": [
+    "공개 가격은 공식 홈페이지 기준이며, 수면비·조직검사 등 추가 비용이 발생할 수 있어요.",
+    "공단검진은 별관 3층 일반검진센터(031-8086-2240~1)로 예약하세요.",
+    "수면내시경은 당일 자가운전이 불가능해요."
+   ],
+   "sources": [
+    [
+     "동탄성심병원 건강증진센터(기본검진)",
+     "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm620_0"
+    ],
+    [
+     "프리미엄·숙박검진",
+     "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm645"
+    ],
+    [
+     "추가선택검사",
+     "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm646"
+    ],
+    [
+     "공단검진예약",
+     "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm651_1"
+    ]
+   ],
+   "ctaUrl": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm620_0",
+   "ctaLabel": "공식 기본검진(프로그램·비용) ↗",
+   "secondaryUrl": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm645",
+   "secondaryLabel": "프리미엄·숙박검진 안내",
+   "guideNote": "종합 031-8086-2230~1 / 공단 031-8086-2240~1. 별관 3층.",
+   "searchExtra": "한림대 동탄성심병원 화성 동탄 별관 3층 기본검진 프리미엄 숙박검진 뇌MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.216497,
+   "lng": 127.079947
+  },
+  {
+   "id": "hallym-sacred",
+   "name": "한림대학교성심병원 웰니스건강증진센터",
+   "sido": "gyeonggi",
+   "region": "anyang-ansan",
+   "gu": "안양시",
+   "districtShort": "평촌",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri"
+   ],
+   "min": 600000,
+   "max": 1770000,
+   "mid": 1,
+   "priceBig": "남 60만원~",
+   "priceSub": "여 65만원~",
+   "address": "경기 안양시 동안구 관평로170번길 22 (평촌동) 제2별관 2층",
+   "phoneDisplay": "031-380-1780~1",
+   "tel": "0313801780",
+   "hours": "예약·접수 평일 08:00~17:00 · 토 08:30~12:00 (개인검진) / 국가검진 평일 08:30~16:30, 토 08:30~12:00",
+   "hoursNote": "종합검진 031-380-1780~1 / 국가·채용검진 031-380-1581~2",
+   "features": "웰니스건강증진센터(제2별관 2층) · 웰니스정밀검진·암정밀검진·소화기정밀검진·특화정밀검진 운영 · 가격표 공개(복부초음파/복부CT/췌장 MRI 선택) · 국가검진은 오후 검진만 실시",
+   "booking": "종합검진 031-380-1780~1 · 국가검진 031-380-1581~2 · 홈페이지 온라인 예약",
+   "bookingNote": "국가검진은 월~금 오후 검진으로만 운영해요. 구강검진·위장조영검사·자궁경부암검사는 실시하지 않아요.",
+   "packages": [
+    {
+     "name": "기본정밀검진",
+     "price": "남 600,000원 · 여 650,000원 (복부초음파 기준)",
+     "items": "복부초음파/복부CT/췌장 MRI 중 택1, 위내시경 등 포함",
+     "note": "복부CT 남 75만·여 80만원 / 췌장MRI 남 100만·여 105만원 · 수면 위내시경 8만원 추가"
+    },
+    {
+     "name": "암정밀검진",
+     "price": "남 1,220,000원 · 여 1,520,000원 (복부CT 기준)",
+     "items": "기본정밀검진 + 암 정밀 항목",
+     "note": "췌장MRI 선택 시 남 147만·여 177만원 · 수면 위·대장내시경 13만원 추가"
+    },
+    {
+     "name": "소화기정밀검진",
+     "price": "남 750,000원 · 여 800,000원 (복부초음파 기준)",
+     "items": "기본정밀검진 + 위·대장내시경",
+     "note": "복부CT 남 90만·여 95만원 / 췌장MRI 남 115만·여 120만원"
+    }
+   ],
+   "notes": [
+    "공개 가격은 웰니스정밀검진 페이지 기준이며, 선택검사·조직검사 비용은 별도예요.",
+    "국가검진은 031-380-1581~2로 예약하며 월~금 오후 검진만 운영해요.",
+    "구강검진·위장조영검사·자궁경부암검사는 실시하지 않아요."
+   ],
+   "sources": [
+    [
+     "한림대 성심병원 웰니스정밀검진(프로그램·비용)",
+     "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm620_0"
+    ],
+    [
+     "건강검진예약 안내",
+     "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm606"
+    ],
+    [
+     "국가검진 안내",
+     "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo2&screen=ptm673"
+    ]
+   ],
+   "ctaUrl": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm620_0",
+   "ctaLabel": "공식 웰니스정밀 검진(프로그램·비용) ↗",
+   "secondaryUrl": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_meinfo&screen=ptm606",
+   "secondaryLabel": "건강검진예약 안내",
+   "guideNote": "종합검진 031-380-1780~1 / 국가검진 031-380-1581~2. 제2별관 2층.",
+   "searchExtra": "한림대 성심병원 안양 평촌 웰니스 건강증진센터 제2별관 기본정밀 암정밀 소화기정밀 뇌MRI 대장내시경 공단검진 경기 건강검진",
+   "lat": 37.391651,
+   "lng": 126.961972
+  },
+  {
+   "id": "korea-ansan",
+   "name": "고려대학교 안산병원 건강증진센터",
+   "sido": "gyeonggi",
+   "region": "anyang-ansan",
+   "gu": "안산시",
+   "districtShort": "안산",
+   "clinic": "상급종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 안산시 단원구 적금로 123 (고잔동)",
+   "phoneDisplay": "031-412-5865",
+   "tel": "0314125865",
+   "hours": "평일 07:30~16:30 · 토 08:00~12:00 (셋째 주)",
+   "hoursNote": "종합검진 031-412-5865·5866 / 공단검진 031-8099-6458·6459",
+   "features": "건강증진센터 운영 · KU 건강플러스·생애주기·정밀·프리미엄·명품 프로그램 안내 · CT·MRI·초음파 검사 포함 프로그램 · 공단검진 100% 사전예약제(매월 1일부터 전화·방문 접수)",
+   "booking": "종합검진 031-412-5865·5866 · 공단검진 031-8099-6458·6459 (매월 1일부터 선착순 예약)",
+   "bookingNote": "공단검진은 100% 사전예약제로 매월 1일부터 전화 또는 방문 예약. 셋째 주 토요일 검진(일부 검사 제외).",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "공단검진은 100% 사전예약제로 운영해요.",
+    "토요일 검진은 셋째 주에 운영하며 일부 검사는 시행하지 않아요."
+   ],
+   "sources": [
+    [
+     "고려대 안산병원 건강증진센터",
+     "https://health.kumc.or.kr/main.do"
+    ],
+    [
+     "검진 프로그램 안내",
+     "https://health.kumc.or.kr/personal/personal0102.do"
+    ],
+    [
+     "검진 절차 안내",
+     "https://health.kumc.or.kr/personal/personal0101.do"
+    ]
+   ],
+   "ctaUrl": "https://health.kumc.or.kr/main.do",
+   "ctaLabel": "공식 건강증진센터 ↗",
+   "secondaryUrl": "https://health.kumc.or.kr/personal/personal0102.do",
+   "secondaryLabel": "검진 프로그램 안내",
+   "guideNote": "종합검진 031-412-5865~6 / 공단검진 031-8099-6458~9.",
+   "searchExtra": "고려대 안산병원 건강증진센터 KU 건강플러스 생애주기 명품 MRI 공단검진 경기 건강검진",
+   "lat": 37.318858,
+   "lng": 126.824999
+  },
+  {
+   "id": "pyeongtaek-st-marys",
+   "name": "평택성모병원 건강검진센터",
+   "sido": "gyeonggi",
+   "region": "pyeongtaek",
+   "gu": "평택시",
+   "districtShort": "평택",
+   "clinic": "병원·종합",
+   "types": [
+    "종합검진",
+    "국가검진",
+    "특화검진"
+   ],
+   "themes": [
+    "colon",
+    "mri",
+    "weekend"
+   ],
+   "min": null,
+   "max": null,
+   "priceBig": null,
+   "priceSub": null,
+   "address": "경기 평택시 평택로 284",
+   "phoneDisplay": "1800-8800",
+   "tel": "18008800",
+   "hours": "평일 08:00~16:30 · 토 08:00~12:00 (점심 12:30~13:30, 일·공휴일 휴진)",
+   "hoursNote": "건강검진센터 예약팀 1800-8800 연결 후 내선 2번",
+   "features": "건강검진센터 운영 · 베이직·실버·플래티넘 검진 프로그램 · MRI(1.5T)·CT·골밀도·유방촬영·RFID 검진 시스템 안내 · 국가건강검진(일반·6대 암검진·영유아) 운영",
+   "booking": "전화 1800-8800 (내선 2번) · 홈페이지 스마트문진·검진 예약",
+   "bookingNote": "검진 시간 평일 08:00~16:30, 토 08:00~12:00. 공단검진 접수 070-5012-3527·3450.",
+   "packages": [],
+   "notes": [
+    "공식 홈페이지에 검진 프로그램별 가격이 공개되어 있지 않아 '가격 미공개'로 표시해요.",
+    "국민건강보험공단 일반건강검진·6대 암검진·영유아 검진을 운영해요.",
+    "검진 당일 자가운전이 어려운 수면내시경은 보호자 동반을 권장해요."
+   ],
+   "sources": [
+    [
+     "평택성모병원 건강검진센터",
+     "https://www.ptsm.co.kr/sub03/sub01.php"
+    ],
+    [
+     "검진 프로그램 안내",
+     "https://www.ptsm.co.kr/sub03/sub01_2.php"
+    ],
+    [
+     "일반건강검진 안내",
+     "https://www.ptsm.co.kr/sub03/sub01_3.php"
+    ],
+    [
+     "평택성모병원 메인",
+     "https://www.ptsm.co.kr/main.php"
+    ]
+   ],
+   "ctaUrl": "https://www.ptsm.co.kr/sub03/sub01.php",
+   "ctaLabel": "공식 건강검진센터 ↗",
+   "secondaryUrl": "https://www.ptsm.co.kr/sub03/sub01_2.php",
+   "secondaryLabel": "검진 프로그램 안내",
+   "guideNote": "예약 1800-8800(내선 2). 평일 08:00~16:30, 토 08:00~12:00.",
+   "searchExtra": "평택성모병원 건강검진센터 베이직 실버 플래티넘 MRI CT 공단검진 경기 건강검진",
+   "lat": 37.008347,
+   "lng": 127.074293
+  }
+ ]
+}

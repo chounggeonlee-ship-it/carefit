@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>케어핏 - 서울 건강검진 41곳 비교</title>
+    <title>케어핏 - 수도권 건강검진 74곳 비교</title>
     <link>https://care-fithealth.com/</link>
     <atom:link href="https://care-fithealth.com/rss.xml" rel="self" type="application/rss+xml" />
-    <description>서울 건강검진 41곳 비교·국가검진 항목 조회 안내. 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했으며, 다른 지역은 순차 확대 예정입니다.</description>
+    <description>수도권 건강검진 74곳 비교·국가검진 항목 조회 안내. 서울·경기·인천 74개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했습니다.</description>
     <language>ko</language>
     <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://care-fithealth.com/og-image.png</url>
-      <title>케어핏 - 서울 건강검진 41곳 비교</title>
+      <title>케어핏 - 수도권 건강검진 74곳 비교</title>
       <link>https://care-fithealth.com/</link>
     </image>
     <item>
-      <title>케어핏 - 서울 건강검진 41곳 비교 · 가격·국가검진 항목</title>
+      <title>케어핏 - 수도권 건강검진 74곳 비교 · 가격·국가검진 항목</title>
       <link>https://care-fithealth.com/</link>
       <guid isPermaLink="true">https://care-fithealth.com/</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>서울 8개 권역 41개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 항목을 확인하세요.</description>
+      <description>수도권 21개 권역 74개 검진센터(서울 41·경기 25·인천 8)의 공개 가격·이벤트·운영시간·공식 예약 링크를 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 항목을 확인하세요.</description>
     </item>
     <item>
       <title>올해 국가검진(공단검진) 대상과 항목 확인</title>
@@ -27,14 +27,14 @@
       <description>일반건강검진 대상 차수(출생연도 짝·홀수)와 공통·성별·연령별 항목, 6대 국가암검진을 2026년·2027년 기준으로 확인하세요.</description>
     </item>
     <item>
-      <title>서울 8개 권역별 건강검진센터 안내</title>
+      <title>수도권 21개 권역별 건강검진센터 안내</title>
       <link>https://care-fithealth.com/#regions</link>
       <guid isPermaLink="true">https://care-fithealth.com/#regions</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>강서·마곡, 강남·서초, 송파·강동, 여의도·영등포, 도심, 마포·은평, 동북, 남부 8개 권역의 검진센터를 한눈에.</description>
+      <description>서울 8개 권역, 경기 9개 권역, 인천 4개 권역의 검진센터를 한눈에.</description>
     </item>
     <item>
-      <title>서울 건강검진 비교 자주 묻는 질문</title>
+      <title>수도권 건강검진 비교 자주 묻는 질문</title>
       <link>https://care-fithealth.com/#faq</link>
       <guid isPermaLink="true">https://care-fithealth.com/#faq</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
@@ -45,7 +45,7 @@
       <link>https://care-fithealth.com/?tab=events</link>
       <guid isPermaLink="true">https://care-fithealth.com/?tab=events</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>서울 전지역 검진센터의 공식 홈페이지 공개 이벤트·프로모션을 한곳에서 비교해 보세요.</description>
+      <description>수도권 검진센터의 공식 홈페이지 공개 이벤트·프로모션을 한곳에서 비교해 보세요.</description>
     </item>
   </channel>
 </rss>
