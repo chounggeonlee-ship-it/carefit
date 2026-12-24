@@ -1,12 +1,12 @@
 {
-  "name": "케어핏 - 수도권 건강검진 74곳 비교",
+  "name": "케어핏 - 수도권 건강검진 94곳 비교",
   "short_name": "케어핏",
-  "description": "수도권 건강검진 74곳 비교·국가검진 항목 조회 — 서울·경기·인천 74개 검진센터의 공개 가격·이벤트·공식 예약 링크를 비교하는 무료 안내 사이트",
+  "description": "수도권 건강검진 94곳 비교·국가검진 항목 조회 — 서울·경기·인천 94개 검진센터의 공개 가격·이벤트·공식 예약 링크를 비교하는 무료 안내 사이트",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F7F8F8",
+  "background_color": "#F5FAF9",
   "theme_color": "#0A6C6E",
   "icons": [
     {
