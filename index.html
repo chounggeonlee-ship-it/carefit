@@ -1553,6 +1553,9 @@
   }
 .sido-chips { margin-bottom: 4px; }
   .sido-chips .region-chip { font-weight: 800; }
+  @keyframes cfRegionBarIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  #regionBar.region-bar-open { animation: cfRegionBarIn .2s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { #regionBar.region-bar-open { animation: none; } }
   .chip-count { font-size: 11px; font-weight: 800; opacity: .65; margin-left: 3px; }
   .chip.active .chip-count { opacity: .85; }
   @media (min-width: 720px) {
@@ -3506,12 +3509,12 @@
         <input id="searchInput" class="search-input" type="search" placeholder="병원명 · 지역 · 검진 항목 검색" aria-label="검진센터 검색" />
       </div>
       <div class="region-chips sido-chips" id="sidoBar" role="group" aria-label="시·도">
-        <button type="button" class="chip region-chip active" data-sido="all" aria-pressed="true">전체 <span class="chip-count">74</span></button>
+        <button type="button" class="chip region-chip active" data-sido="all" aria-pressed="true">전체 <span class="chip-count">94</span></button>
         <button type="button" class="chip region-chip" data-sido="seoul" aria-pressed="false">서울 <span class="chip-count">52</span></button>
         <button type="button" class="chip region-chip" data-sido="gyeonggi" aria-pressed="false">경기 <span class="chip-count">34</span></button>
         <button type="button" class="chip region-chip" data-sido="incheon" aria-pressed="false">인천 <span class="chip-count">8</span></button>
       </div>
-      <div class="region-chips" id="regionBar" role="group" aria-label="권역">
+      <div class="region-chips" id="regionBar" role="group" aria-label="권역" hidden aria-hidden="true">
         <button type="button" class="chip region-chip active" data-r="all" aria-pressed="true">전체 권역</button>
         <button type="button" class="chip region-chip" data-r="gangseo" aria-pressed="false">강서·마곡</button><button type="button" class="chip region-chip" data-r="gangnam" aria-pressed="false">강남·서초</button><button type="button" class="chip region-chip" data-r="songpa" aria-pressed="false">송파·강동</button><button type="button" class="chip region-chip" data-r="yeouido" aria-pressed="false">여의도·영등포</button><button type="button" class="chip region-chip" data-r="downtown" aria-pressed="false">도심(종로·중구·용산)</button><button type="button" class="chip region-chip" data-r="mapo" aria-pressed="false">마포·서대문·은평</button><button type="button" class="chip region-chip" data-r="northeast" aria-pressed="false">동북(노원·성북·동대문·광진)</button><button type="button" class="chip region-chip" data-r="south" aria-pressed="false">남부(구로·금천·동작·관악)</button>
       </div>
@@ -14788,18 +14791,40 @@ function renderSidoChips() {
   });
 }
 
+function countForRegion(regKey) {
+  const prev = state.region;
+  state.region = regKey;
+  const n = exploreCards.filter(cardMatches).length;
+  state.region = prev;
+  return n;
+}
+
 function renderRegionChips() {
-  const list = REGIONS.filter(r => state.sido === "all" || r.sido === state.sido);
-  const allLabel = state.sido === "all" ? "전체 권역" : SIDO_LABELS[state.sido] + " 전체";
+  const collapsed = state.sido === "all";
+  const listForSido = REGIONS.filter(r => state.sido === "all" || r.sido === state.sido);
   ["regionBar", "regionChips"].forEach(id => {
     const wrap = document.getElementById(id);
     if (!wrap) return;
-    wrap.innerHTML = [`<button type="button" class="chip region-chip ${state.region === "all" ? "active" : ""}" data-r="all" aria-pressed="${state.region === "all" ? "true" : "false"}">${escapeHtml(allLabel)}</button>`]
-      .concat(list.map(r => `<button type="button" class="chip region-chip ${state.region === r.key ? "active" : ""}" data-r="${r.key}" aria-pressed="${state.region === r.key ? "true" : "false"}">${escapeHtml(r.label)}</button>`))
+    if (id === "regionBar") {
+      // 시·도가 '전체'면 상단 세부 권역 바는 접어 두고, 특정 시·도를 골랐을 때만 펼친다.
+      const wasHidden = wrap.hidden;
+      wrap.hidden = collapsed;
+      wrap.setAttribute("aria-hidden", collapsed ? "true" : "false");
+      wrap.classList.remove("region-bar-open");
+      if (collapsed) { wrap.innerHTML = ""; return; }
+      if (wasHidden) { void wrap.offsetWidth; wrap.classList.add("region-bar-open"); }
+    }
+    const list = listForSido;
+    const allLabel = state.sido === "all" ? "전체 권역" : SIDO_LABELS[state.sido] + " 전체";
+    const allCount = countForRegion("all");
+    wrap.innerHTML = [`<button type="button" class="chip region-chip ${state.region === "all" ? "active" : ""}" data-r="all" aria-pressed="${state.region === "all" ? "true" : "false"}">${escapeHtml(allLabel)} <span class="chip-count">${allCount}</span></button>`]
+      .concat(list.map(r => `<button type="button" class="chip region-chip ${state.region === r.key ? "active" : ""}" data-r="${r.key}" aria-pressed="${state.region === r.key ? "true" : "false"}">${escapeHtml(r.label)} <span class="chip-count">${countForRegion(r.key)}</span></button>`))
       .join("");
     wrap.querySelectorAll("[data-r]").forEach(btn => {
       btn.onclick = () => {
         state.region = btn.dataset.r;
+        const reg = REGIONS.find(r => r.key === state.region);
+        if (reg && state.sido === "all") state.sido = reg.sido;
         state.gu = "전체";
         shownCount = PAGE_SIZE;
         cfTrack("filter_use", { filter: "region", value: state.region });
