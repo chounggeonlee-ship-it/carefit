@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>서울 건강검진 비교 41곳 · 국가검진 항목·가격 한눈에 | 케어핏</title>
+<title>케어핏 - 전국 건강검진 비교</title>
 <style>
   :root {
     --bg: #F2F7F6;
@@ -586,30 +586,6 @@
     .clinic-special { color: #C9A8EA; background: #2B1E3A; }
   }
 
-  /* ── Partner banner slot (example) ──────────────────────── */
-  .ad-slot {
-    grid-column: 1 / -1;
-    border: 1.5px dashed var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: 18px 16px;
-    text-align: center;
-    color: var(--ink-2);
-  }
-  .ad-slot-label {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: var(--ink-3);
-    border: 1px solid var(--line);
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  .ad-slot-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-  .ad-slot-sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
-
   .empty { text-align: center; padding: 48px 20px; color: var(--ink-2); }
   .empty h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
   .empty p { margin: 0; font-size: 14px; }
@@ -1131,7 +1107,7 @@
   }
 
 
-  /* ── 2026-12-23 합의 반영: 고지·신뢰 메타·빠른 필터·B2B 데모·정렬 안내 ── */
+  /* ── 안내 시트·빠른 필터·정렬 안내 ── */
   .top-notice {
     max-width: 1088px;
     margin: 8px auto 0;
@@ -1271,20 +1247,6 @@
   }
   .b2b-form textarea, .b2b-result { min-height: 76px; resize: vertical; }
   .b2b-result { margin-top: 10px; font-size: 12.5px; line-height: 1.55; word-break: break-all; }
-  .ops-log, .ops-log[hidden] { display: none !important; margin: 0 16px 28px; font-size: 12.5px; color: var(--ink-2); }
-  .ops-log summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ink-3); }
-  .ops-log-preview {
-    margin: 10px 0 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    font-size: 11px;
-    line-height: 1.45;
-    max-height: 160px;
-    overflow: auto;
-    white-space: pre-wrap;
-    word-break: break-all;
-  }
   .sheet-foot-row .copy-btn { padding: 0 10px; font-size: 13px; }
 
 
@@ -1403,8 +1365,6 @@
   .bottom-theme-row .theme-tile .theme-icon svg { width: 16px; height: 16px; }
   .bottom-theme-row .theme-label { font-size: 13px; }
   .bottom-theme-row .theme-count { margin: 0; font-size: 11.5px; }
-  .explore-more .ad-slot { margin: 18px 0 0; padding: 14px 16px; }
-  .explore-more .notice-foot { margin: 16px 0 0; padding: 14px 16px; font-size: 11.5px; line-height: 1.65; }
   .explore-more .sort-note { margin: 12px 0 0; }
   .explore-more .util-row { margin: 10px 0 0; }
   .explore-more .share-note { margin-top: 8px; }
@@ -1501,31 +1461,39 @@
   .seo-guide .faq-item p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
   .seo-guide .faq-item summary { font-size: 13.5px; }
   @media (min-width: 720px) { .seo-region-list { grid-template-columns: 1fr 1fr; gap: 10px 18px; } }
+
+  /* ── 2026-12-24 소비자용 화면: 히어로 헤드라인 · 푸터 ── */
+  .hero-head { padding: 6px 0 14px; }
+  .hero-head .hero-title { margin: 0 0 7px; font-size: clamp(22px, 5.4vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.28; color: var(--ink); word-break: keep-all; }
+  .hero-head .hero-title em { font-style: normal; color: var(--brand); }
+  .hero-head .hero-sub { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+  .site-footer .footer-note { margin: 0 0 4px; }
+  .site-footer .footer-link { border: none; background: none; padding: 6px 4px; margin-top: 4px; color: var(--ink-3); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 </style>
 <!-- SEO 기본 메타 (커스텀 도메인 care-fithealth.com 기준 · GitHub Pages 호스팅) -->
-<meta name="description" content="서울 전지역 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 한눈에 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 받아야 할 검진 항목을 무료로 확인하세요. 강서·마곡·강남·송파 등 8개 권역 · 2026-12-24 공식 홈페이지 기준 · 광고·제휴 아님." />
-<meta name="keywords" content="서울건강검진, 서울 건강검진 비교, 건강검진 비교, 국가건강검진, 공단검진 항목, 국가건강검진 대상자 조회, 강서구 건강검진, 마곡 건강검진, 강남 건강검진, 서초 건강검진, 송파 건강검진, 여의도 건강검진, 종로 건강검진, 마포 건강검진, 은평 건강검진, 노원 건강검진, 구로 건강검진, 종합검진 가격, 건강검진 이벤트" />
+<meta name="description" content="케어핏 - 전국 건강검진 비교. 건강검진 비교와 국가검진 항목 조회를 한곳에서 — 현재 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 2026-12-24 공식 홈페이지 기준으로 정리했고, 서울건강검진 전 지역과 다른 지역까지 차례로 넓혀 가요. 광고·제휴 아님." />
+<meta name="keywords" content="건강검진, 건강검진 비교, 국가검진 항목 조회, 국가건강검진, 공단검진 항목, 국가건강검진 대상자 조회, 서울건강검진, 서울 건강검진 비교, 전국 건강검진, 강서구 건강검진, 마곡 건강검진, 강남 건강검진, 서초 건강검진, 송파 건강검진, 여의도 건강검진, 종로 건강검진, 마포 건강검진, 은평 건강검진, 노원 건강검진, 구로 건강검진, 종합검진 가격, 건강검진 이벤트" />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#0A6C6E" />
 <link rel="canonical" href="https://care-fithealth.com/" />
-<link rel="alternate" type="application/rss+xml" title="케어핏 · 서울 건강검진 비교 RSS" href="https://care-fithealth.com/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="케어핏 - 전국 건강검진 비교 RSS" href="https://care-fithealth.com/rss.xml" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="케어핏" />
-<meta property="og:title" content="서울 건강검진 비교 41곳 · 국가검진 항목·가격 한눈에 | 케어핏" />
-<meta property="og:description" content="서울 8개 권역 41개 검진센터 공개 가격·이벤트·공식 예약 링크 비교 + 올해 내 국가건강검진(공단검진) 대상·항목 확인. 2026-12-24 공식 홈페이지 기준 · 광고·제휴 아님." />
+<meta property="og:title" content="케어핏 - 전국 건강검진 비교" />
+<meta property="og:description" content="전국 건강검진 비교·국가검진 항목 조회를 한곳에서. 현재 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 정리했고 다른 지역도 차례로 확대 중이에요. 2026-12-24 공식 홈페이지 기준 · 광고·제휴 아님." />
 <meta property="og:url" content="https://care-fithealth.com/" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://care-fithealth.com/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="케어핏 · 서울 건강검진 비교 41곳" />
+<meta property="og:image:alt" content="케어핏 - 전국 건강검진 비교" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="서울 건강검진 비교 41곳 · 국가검진 항목·가격 한눈에 | 케어핏" />
-<meta name="twitter:description" content="서울 41개 검진센터 공개 가격·이벤트·공식 예약 링크 비교 · 국가건강검진 대상·항목 확인 · 2026-12-24 기준 · 광고·제휴 아님" />
+<meta name="twitter:title" content="케어핏 - 전국 건강검진 비교" />
+<meta name="twitter:description" content="전국 건강검진 비교·국가검진 항목 조회 — 현재 서울 41개 검진센터 공개 가격·이벤트·공식 예약 링크 · 2026-12-24 기준 · 광고·제휴 아님" />
 <meta name="twitter:image" content="https://care-fithealth.com/og-image.png" />
 <!-- [D0] 검색엔진 소유확인: 아래 두 값은 각 서비스에서 '발급받은 인증코드'여야 동작합니다. 임의 코드를 넣지 말고, 발급 후 주석을 풀어 content만 교체하세요.
      · 네이버 서치어드바이저 → 사이트 등록 → 소유확인 → HTML 태그 방식
@@ -1533,36 +1501,6 @@
 <meta name="naver-site-verification" content="NAVER_SEARCH_ADVISOR_소유확인_코드" />
 <meta name="google-site-verification" content="GOOGLE_SEARCH_CONSOLE_소유확인_코드" />
 -->
-<!--
-  [D0 체크리스트 · GA4 Measurement ID 삽입 가이드]
-  1) 아래 meta 태그의 content="" 안에 GA4 Measurement ID(G-XXXXXXXXXX)를 넣으면
-     이 페이지가 자동으로 gtag.js를 불러오고, cfTrack()이 window.dataLayer와 window.gtag('event', ...)로
-     같은 이벤트(filter_use, outbound_official_click, detail_open, compare_open, b2b_request_submit, correction_open 등)를 보냅니다.
-  2) 아래 주석을 해제하고 G-XXXXXXXXXX를 실제 ID로 바꿔 직접 삽입해도 동일하게 동작합니다.
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
--->
-<meta name="carefit-ga4-id" content="" />
-<script>
-(function () {
-  var meta = document.querySelector('meta[name="carefit-ga4-id"]');
-  var id = meta ? (meta.content || "").trim() : "";
-  if (!/^G-[A-Z0-9]{6,}$/.test(id)) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", id);
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-  document.head.appendChild(s);
-})();
-</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1570,10 +1508,10 @@
   {
    "@type": "WebSite",
    "@id": "https://care-fithealth.com/#website",
-   "name": "케어핏",
+   "name": "케어핏 - 전국 건강검진 비교",
    "alternateName": "케어핏 · 서울 건강검진 비교",
    "url": "https://care-fithealth.com/",
-   "description": "서울 전지역 41개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 2026-12-24 기준으로 비교하고, 국가건강검진(공단검진) 대상·항목을 안내하는 무료 사이트",
+   "description": "전국 건강검진 비교·국가검진 항목 조회 안내. 현재 서울 전지역 41개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 2026-12-24 기준으로 비교하며, 다른 지역도 차례로 확대 중인 무료 사이트",
    "inLanguage": "ko-KR",
    "potentialAction": {
     "@type": "SearchAction",
@@ -1588,8 +1526,8 @@
    "@type": "CollectionPage",
    "@id": "https://care-fithealth.com/#webpage",
    "url": "https://care-fithealth.com/",
-   "name": "서울 건강검진 비교 41곳 · 국가검진 항목·가격 한눈에 | 케어핏",
-   "description": "서울 전지역 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 한눈에 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 받아야 할 검진 항목을 무료로 확인하세요. 강서·마곡·강남·송파 등 8개 권역 · 2026-12-24 공식 홈페이지 기준 · 광고·제휴 아님.",
+   "name": "케어핏 - 전국 건강검진 비교 | 서울 건강검진 41곳 가격·국가검진 항목",
+   "description": "전국 건강검진 비교와 국가검진 항목 조회를 한곳에서. 현재 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 정리했고, 올해 내 국가건강검진(공단검진) 대상 여부와 받아야 할 검진 항목을 무료로 확인할 수 있어요. 강서·마곡·강남·송파 등 8개 권역 · 2026-12-24 공식 홈페이지 기준 · 광고·제휴 아님.",
    "isPartOf": {
     "@id": "https://care-fithealth.com/#website"
    },
@@ -1603,7 +1541,7 @@
    },
    "about": {
     "@type": "Thing",
-    "name": "서울 건강검진 비교"
+    "name": "건강검진 비교"
    },
    "mainEntity": {
     "@id": "https://care-fithealth.com/#centers"
@@ -2424,7 +2362,7 @@
         </div>
         <div>
           <div class="brand-name">케어핏</div>
-          <h1 class="brand-sub">서울 건강검진 비교 · 41곳</h1>
+          <div class="brand-sub">전국 건강검진 비교 · 서울 41곳</div>
         </div>
       </div>
       <nav class="top-nav" aria-label="주요 메뉴">
@@ -2440,6 +2378,10 @@
 <main id="mainContent">
   <section id="tab-explore">
     <div class="explore-top">
+      <div class="hero-head">
+        <h1 class="hero-title">올해 내 국가검진,<br/>서울 병원 41곳을 <em>한눈에</em></h1>
+        <p class="hero-sub">공식 홈페이지에 공개된 가격·이벤트·운영시간을 비교해요. 지금은 서울 41곳을 확인했고, 다른 지역도 차례로 넓혀 가요.</p>
+      </div>
       <button type="button" class="nhis-entry" id="nhisEntry" aria-haspopup="dialog" aria-controls="nhisBackdrop">
         <span class="nhis-entry-ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5a4 4 0 0 0 8 0V3"/><path d="M12 12v4a5 5 0 0 0 5 5 4 4 0 0 0 4-4v-2"/><circle cx="21" cy="13" r="2"/></svg></span>
         <span class="nhis-entry-txt"><strong>올해 국가검진(공단검진) 내 항목 확인</strong><span>출생연도·성별로 5초 만에 · 2026년 / 2027년</span></span>
@@ -3159,31 +3101,16 @@
         <button type="button" class="theme-tile" data-theme="stay" aria-pressed="false"><span class="theme-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg></span><span class="theme-label">숙박 검진</span><span class="theme-count" data-theme-count="stay">8곳</span></button>
         </div>
 
-        <aside class="ad-slot" id="adSlot" aria-label="광고·제휴 영역 예시">
-          <span class="ad-slot-label">광고·제휴 영역 (예시) · 현재 광고 아님</span>
-          <div class="ad-slot-title">서울 전지역 병원·검진 제휴 배너가 들어갈 자리예요</div>
-          <div class="ad-slot-sub">광고·제휴 콘텐츠는 이처럼 정보 카드와 분리된 영역에 ‘광고’ 배지와 함께 표시해요. 현재는 비어 있으며 광고비를 받지 않아요</div>
-        </aside>
-
-        <p class="sort-note" id="sortNote"><strong>정렬 안내</strong> · <strong>정보 공개순</strong>은 광고·제휴와 무관하게 공식 홈페이지에 가격·이벤트 정보가 많이 공개된 순(동률 시 가나다순)이에요. 가격·이벤트는 변동될 수 있어요.</p>
+        <p class="sort-note" id="sortNote"><strong>정렬 안내</strong> · <strong>정보 공개순</strong>은 광고·제휴와 무관하게 공식 홈페이지에 가격·이벤트 정보가 많이 공개된 순(동률 시 가나다순)이에요.</p>
         <div class="util-row">
-          <button type="button" class="util-btn" data-share-summary>공유용 요약 문구 복사</button>
-          <button type="button" class="util-btn" data-corr-open>정보 정정 제보 (데모)</button>
-          <button type="button" class="util-btn" data-b2b-open>기업 HR 검진 비교표 요청 (데모)</button>
+          <button type="button" class="util-btn" data-share-summary>이 목록 공유하기</button>
         </div>
         <div class="share-note hidden" id="shareNote" role="status"></div>
-        <div class="notice-foot">
-        <strong>법적·중립성 고지 및 무료 비교·안내 서비스 안내</strong><br/>
-        · 케어핏은 서울 전지역 각 병원 공식 홈페이지에 공개된 정보를 정리한 <strong>무료 비교·안내 서비스</strong>입니다. <strong>예약·결제는 각 병원 공식 페이지·전화에서 진행</strong>되며, 케어핏은 <strong>예약 대행·특정 병원 알선·할인 중개가 아닙니다</strong>.<br/>
-        · 케어핏은 현재 <strong>광고·제휴 비용을 받지 않으며</strong>, 정렬(정보 공개순)은 광고·제휴 여부와 무관합니다. 향후 제휴·광고가 시작되면 정보 카드와 분리된 영역에 <strong>‘광고·제휴’ 배지</strong>로 표시합니다.<br/>
-        · 표시된 기관명·주소·전화번호·운영시간·패키지·가격·이벤트·장비 정보는 2026-12-23 공식 홈페이지에서 확인한 내용이며, 기간·조건·금액은 변동될 수 있으니 방문 전 공식 홈페이지나 전화로 확인하세요. 공개되지 않은 가격·항목은 추정하지 않습니다.<br/>
-        · 의료법(제27조 알선·유인 금지, 제56조 의료광고 제한)과 표시광고법을 준수하며, 의학적 진단·치료나 의료광고 사전심의를 대체하지 않습니다.
-      </div>
       </div>
       <section class="seo-guide" id="guide-info" aria-labelledby="seoGuideTitle">
         <div class="seo-card">
-          <h2 id="seoGuideTitle">서울 건강검진 비교, 이렇게 활용하세요</h2>
-          <p>케어핏은 서울 전지역 41개 검진센터의 공식 홈페이지 공개 정보를 한곳에 정리한 무료 비교·안내 서비스예요. 강서·마곡부터 강남·서초, 송파·강동, 여의도·영등포, 도심, 마포·은평, 동북, 남부까지 8개 권역을 가격·이벤트·운영시간·공식 예약 링크 기준으로 비교해 볼 수 있어요.</p>
+          <h2 id="seoGuideTitle">건강검진 비교, 이렇게 활용하세요</h2>
+          <p>케어핏은 전국 건강검진 비교·국가검진 항목 조회를 돕는 무료 서비스예요. 지금은 서울 41개 검진센터의 공식 홈페이지 공개 정보를 정리했고, 다른 지역도 차례로 넓혀 가요. 강서·마곡부터 강남·서초, 송파·강동, 여의도·영등포, 도심, 마포·은평, 동북, 남부까지 8개 권역을 가격·이벤트·운영시간·공식 예약 링크 기준으로 비교해 볼 수 있어요.</p>
           <p>표시된 가격은 각 병원 공식 홈페이지에 공개된 패키지 기준(2026-12-23 확인)이고, 요금을 공개하지 않는 센터는 추정하지 않고 ‘홈페이지 문의’로 표시해요. 정렬은 광고·제휴와 무관한 ‘정보 공개순’이며, 예약과 결제는 각 병원 공식 페이지나 전화로 진행해요.</p>
           <p><strong>국가건강검진(공단검진)과 종합검진이 헷갈린다면?</strong> 국가건강검진은 국민건강보험공단이 비용을 부담하는 기본 검진으로 출생연도 홀·짝 차수와 연령에 따라 항목이 정해지고, 종합검진은 병원이 자체 구성한 유료 패키지예요.</p>
         </div>
@@ -4057,14 +3984,6 @@
         </ul>
         <div class="guide-note">※ 일반적인 안내예요. 검사별 세부 준비는 예약한 병원의 안내가 우선이에요.</div>
       </div>
-      <div class="info-panel">
-        <h2 class="guide-block-title">자주 묻는 질문</h2>
-        <details class="faq-item"><summary>국가건강검진 대상인지 어떻게 확인하나요?</summary><p>대상 여부와 주기는 국민건강보험공단(1577-1000)에서 확인할 수 있어요. 필터의 ‘국가검진’ 유형으로 국가검진을 운영하는 센터를 볼 수 있어요.</p></details>
-        <details class="faq-item"><summary>케어핏에서 바로 예약하나요?</summary><p>아니요. 케어핏은 무료 비교·안내 서비스이고, 예약·결제는 각 병원 공식 페이지나 전화로 진행돼요.</p></details>
-        <details class="faq-item"><summary>표시된 가격이 실제 결제 금액과 같나요?</summary><p>각 병원 공식 홈페이지에 공개된 최저가(2026-12-23 확인)예요. 선택검사·수면비 등에 따라 달라질 수 있으니 상세 시트와 공식 페이지에서 확인하세요.</p></details>
-        <details class="faq-item"><summary>수면내시경 추가비용은 병원마다 다른가요?</summary><p>병원마다 수면비 포함 여부가 달라요. 각 센터 상세 시트의 공개 패키지 내용과 ‘꼭 확인하세요’를 확인해 주세요.</p></details>
-        <details class="faq-item"><summary>가격이 공개되지 않은 센터는 왜 있나요?</summary><p>홈페이지에 요금을 공개하지 않는 센터는 가격을 추정하지 않고 ‘가격 미공개’로 표시해요. 전화나 홈페이지로 문의해 주세요.</p></details>
-      </div>
     </div>
     
     <div class="guide-list" id="guideList">
@@ -4684,7 +4603,7 @@
       · 표시된 가격·이벤트·운영시간은 각 병원 공식 홈페이지 공개 정보 기준(확인일 2026-12-23)이며, 예고 없이 변경·종료될 수 있어요.<br/>
       · 국가검진 대상 여부와 주기는 국민건강보험공단(1577-1000)에서 확인할 수 있어요.<br/>
       · 수면내시경은 보호자 동반·당일 운전 불가인 경우가 많아요(병원별 안내 확인).<br/>
-      · 케어핏은 예약을 대행하거나 수수료를 받지 않으며, 예약·결제는 각 병원과 진행돼요. 향후 제휴·광고가 시작되면 탐색 탭의 ‘광고·제휴 영역(예시)’처럼 정보 카드와 분리해 ‘광고·제휴’ 배지로 표시할 예정이에요.
+      · 케어핏은 예약을 대행하거나 수수료를 받지 않으며, 예약·결제는 각 병원 공식 페이지·전화로 진행돼요.
     </div>
 
     <div class="section-note">
@@ -4706,29 +4625,15 @@
     </div>
 
     <div class="section-note">
-      <strong style="color:var(--ink)">기업 HR 담당자용</strong> — 임직원 단체검진 비교표를 무료로 요청하는 데모 폼이에요(현재는 로컬 저장만, 외부 전송 없음).
-      <div class="sheet-foot-row" style="margin-top:8px">
-        <button type="button" class="secondary-btn" data-b2b-open>기업 임직원 검진 비교표 무료 요청 (데모)</button>
-        <button type="button" class="secondary-btn" data-corr-open>정보 정정 제보 (데모)</button>
-      </div>
+      <strong style="color:var(--ink)">기업·단체 검진 문의</strong> — 임직원 단체검진·기업 검진 상담은 각 병원 공식 홈페이지나 대표번호로 안내받을 수 있어요.
     </div>
-
-    <details class="ops-log" hidden>
-      <summary>운영자용 · 측정 준비 로그 (테스트)</summary>
-      <p class="detail-note">외부 네트워크가 차단된 미니앱에서는 GA4 스크립트가 로드되지 않아, 동일 이벤트를 <code>window.dataLayer</code>와 localStorage(<code>cf_ev_*</code>)에 기록해요. 공개 정적 URL 배포 시 GA4 태그만 붙이면 같은 이벤트명으로 수집돼요. (filter_use · outbound_official_click · b2b_request_submit · detail_open · compare_open · correction_open)</p>
-      <div class="sheet-foot-row" style="margin-top:8px">
-        <button type="button" class="secondary-btn" id="opsExportJson">JSON 내보내기</button>
-        <button type="button" class="secondary-btn" id="opsExportCsv">CSV 내보내기</button>
-        <button type="button" class="secondary-btn" id="opsClearLog">로그 비우기</button>
-      </div>
-      <pre id="opsLogPreview" class="ops-log-preview">아직 기록된 이벤트가 없어요.</pre>
-    </details>
   </section>
 </main>
 
     <footer class="site-footer">
-      <strong>케어핏</strong> · 서울 전지역 건강검진 무료 비교·안내 (광고·제휴 아님) · 검진 정보 확인일 2026-12-23 · 사이트 업데이트 2026-12-24<br/>
-      예약·결제는 각 병원 공식 페이지·전화에서 진행하며, 케어핏은 예약 대행·특정 병원 알선·할인 중개가 아닙니다. 의료법 제27조제3항·제56조·표시광고법을 준수합니다.
+      <p class="footer-note"><strong>케어핏</strong> · 전국 건강검진 비교 — 지금은 서울 41곳의 공개 정보를 확인했고, 다른 지역도 차례로 더해 가요. (확인일 2026-12-23)</p>
+      <p class="footer-note">안내: 공개된 각 의료기관 홈페이지 정보를 바탕으로 정리했으며, 정확한 검진 항목과 비용은 예약 시 해당 병원에서 확인해 주세요. 케어핏은 의료기관의 알선·중개를 하지 않습니다.</p>
+      <button type="button" class="footer-link" data-corr-open>정보 수정 요청</button>
     </footer>
   </div>
 
@@ -4840,28 +4745,19 @@
       <button type="button" class="sheet-close" id="infoClose" aria-label="닫기">×</button>
     </div>
     <div class="sheet-body">
-      <p class="info-lead">케어핏은 각 기관 공식 홈페이지 공개 정보를 정리한 비교 서비스입니다. 예약·결제·알선·할인 중개와 무관하며 현재 광고비를 받지 않습니다. 가격·이벤트는 기간과 조건에 따라 변동될 수 있으니 최종 비용·일정은 해당 기관 공식 안내에서 확인해 주세요.</p>
+      <p class="info-lead">케어핏은 각 의료기관 공식 홈페이지에 공개된 정보를 정리한 무료 비교 서비스예요. 예약·결제는 각 병원 공식 페이지·전화로 진행하며, 케어핏은 예약을 대행하거나 알선·중개하지 않아요. 가격·이벤트는 기간과 조건에 따라 달라질 수 있어요.</p>
       <div class="info-facts">
-        <span>서울 전지역 41개 검진센터</span>
+        <span>서울 41개 검진센터 · 전국 확대 중</span>
         <span>8개 권역 · 25개 자치구</span>
         <span>공개 이벤트 4건</span>
         <span>2026-12-23 공식 홈페이지 확인</span>
       </div>
-      <p class="sort-note"><strong>정렬 안내</strong> · <strong>정보 공개순</strong>은 광고·제휴와 무관하게 공식 홈페이지에 가격·이벤트 정보가 많이 공개된 순(동률 시 가나다순)이에요. 가격·이벤트는 변동될 수 있어요.</p>
+      <p class="sort-note"><strong>정렬 안내</strong> · <strong>정보 공개순</strong>은 광고·제휴와 무관하게 공식 홈페이지에 가격·이벤트 정보가 많이 공개된 순(동률 시 가나다순)이에요.</p>
       <div class="util-row">
-        <button type="button" class="util-btn" data-share-summary>공유용 요약 문구 복사</button>
-        <button type="button" class="util-btn" data-corr-open>정보 정정 제보 (데모)</button>
-        <button type="button" class="util-btn" data-b2b-open>기업 임직원 검진 비교표 요청 (데모)</button>
+        <button type="button" class="util-btn" data-share-summary>이 목록 공유하기</button>
         <button type="button" class="util-btn" data-nhis-open>국가검진 내 항목 확인</button>
       </div>
       <div class="share-note hidden" role="status"></div>
-      <div class="notice-foot">
-        <strong>법적·중립성 고지 및 무료 비교·안내 서비스 안내</strong><br/>
-        · 케어핏은 서울 전지역 각 병원 공식 홈페이지에 공개된 정보를 정리한 <strong>무료 비교·안내 서비스</strong>입니다. <strong>예약·결제는 각 병원 공식 페이지·전화에서 진행</strong>되며, 케어핏은 <strong>예약 대행·특정 병원 알선·할인 중개가 아닙니다</strong>.<br/>
-        · 케어핏은 현재 <strong>광고·제휴 비용을 받지 않으며</strong>, 정렬(정보 공개순)은 광고·제휴 여부와 무관합니다. 향후 제휴·광고가 시작되면 정보 카드와 분리된 영역에 <strong>‘광고·제휴’ 배지</strong>로 표시합니다.<br/>
-        · 표시된 기관명·주소·전화번호·운영시간·패키지·가격·이벤트·장비 정보는 2026-12-23 공식 홈페이지에서 확인한 내용이며, 기간·조건·금액은 변동될 수 있으니 방문 전 공식 홈페이지나 전화로 확인하세요. 공개되지 않은 가격·항목은 추정하지 않습니다.<br/>
-        · 의료법(제27조 알선·유인 금지, 제56조 의료광고 제한)과 표시광고법을 준수하며, 의학적 진단·치료나 의료광고 사전심의를 대체하지 않습니다.
-      </div>
     </div>
   </div>
 </div>
@@ -7586,77 +7482,32 @@
   </div>
 </div>
 
-<!-- HR B2B demo modal -->
-<div class="backdrop" id="b2bBackdrop" role="dialog" aria-modal="true" aria-label="기업 임직원 검진 비교표 무료 요청 데모">
+<!-- 정보 수정 요청 -->
+<div class="backdrop" id="corrBackdrop" role="dialog" aria-modal="true" aria-labelledby="corrTitle">
   <div class="sheet">
     <div class="sheet-head">
       <div>
-        <h2>기업 임직원 검진 비교표 무료 요청</h2>
-        <div class="sheet-sub">HR·총무 담당자용 · <strong>데모: 실제 접수 아님 · 외부 전송 없음</strong></div>
-      </div>
-      <button type="button" class="sheet-close" id="b2bClose" aria-label="닫기">×</button>
-    </div>
-    <div class="sheet-body">
-      <div class="notice-box">이 화면은 B2B 파일럿용 <strong>로컬 데모</strong>예요. 입력한 내용은 이 기기(미니앱 저장공간)에만 저장되며 외부로 전송되지 않아요. 공개 정적 URL 배포 시 이 폼은 실제 접수 폼·안내 메일로 교체돼요.</div>
-      <div class="b2b-form">
-        <label>회사명 (선택)
-          <input type="text" id="b2bCompany" placeholder="예: ○○바이오 (개인 실명·사번은 적지 마세요)" />
-        </label>
-        <label>임직원 수 구간
-          <select id="b2bSize">
-            <option>50명 미만</option>
-            <option>50~100명</option>
-            <option>100~300명</option>
-            <option>300명 이상</option>
-          </select>
-        </label>
-        <label>희망 지역
-          <select id="b2bArea">
-            <option>마곡</option>
-            <option>강서구 전체</option>
-            <option>서울 기타</option>
-          </select>
-        </label>
-        <label>관심 항목 (선택)
-          <input type="text" id="b2bNeeds" placeholder="예: 수면내시경 포함, 50만원대, 1~3월 일정" />
-        </label>
-      </div>
-      <div class="sheet-foot-row">
-        <button type="button" class="primary-btn" id="b2bSubmit">요청 요약 만들기 (로컬 저장)</button>
-        <button type="button" class="secondary-btn" id="b2bCopy" disabled>요약 문구 복사</button>
-      </div>
-      <textarea id="b2bResult" class="b2b-result" rows="5" readonly hidden aria-label="요청 요약"></textarea>
-      <div class="detail-note">※ 개인정보(성명·연락처·주민번호·사번)는 적지 마세요. 데모에서는 저장된 내용을 외부로 보내지 않아요.</div>
-    </div>
-  </div>
-</div>
-
-<!-- Correction demo modal -->
-<div class="backdrop" id="corrBackdrop" role="dialog" aria-modal="true" aria-label="정보 정정 제보 데모">
-  <div class="sheet">
-    <div class="sheet-head">
-      <div>
-        <h2>정보 정정 제보</h2>
-        <div class="sheet-sub">데모: 실제 접수 아님 · 외부 전송 없음</div>
+        <h2 id="corrTitle">정보 수정 요청</h2>
+        <div class="sheet-sub">바뀐 가격·운영시간·이벤트를 알려 주세요</div>
       </div>
       <button type="button" class="sheet-close" id="corrClose" aria-label="닫기">×</button>
     </div>
     <div class="sheet-body">
-      <div class="notice-box">가격·이벤트·운영시간이 바뀌었거나 잘못된 정보를 발견하셨나요? 아래에 내용을 적으면 제보 문구를 만들어 복사할 수 있어요. 공개 배포 후에는 이 버튼이 정식 제보 폼·메일로 바뀌어요.</div>
+      <div class="notice-box">안내된 가격·이벤트·운영시간이 실제와 다르거나 바뀌었다면 아래에 적어 주세요. 정리해 드리는 요청 문구를 복사해 케어핏에 알려 주시면 확인 후 반영할게요.</div>
       <div class="b2b-form">
         <label>기관명
           <input type="text" id="corrCenter" placeholder="예: ○○내과의원" />
         </label>
-        <label>정정 내용
-          <textarea id="corrText" rows="3" placeholder="예: 2027년 1월 이벤트 가격이 xx만원으로 변경됨 (기준일: 2026-12-23)"></textarea>
+        <label>변경된 내용
+          <textarea id="corrText" rows="3" placeholder="예: 2027년 1월 이벤트 가격이 변경됐어요"></textarea>
         </label>
       </div>
       <div class="sheet-foot-row">
-        <button type="button" class="primary-btn" id="corrSubmit">제보 요약 만들기 (로컬 저장)</button>
-        <button type="button" class="secondary-btn" id="corrCopy" disabled>제보 문구 복사</button>
+        <button type="button" class="primary-btn" id="corrSubmit">요청 내용 정리</button>
+        <button type="button" class="secondary-btn" id="corrCopy" disabled>복사</button>
       </div>
-      <textarea id="corrResult" class="b2b-result" rows="4" readonly hidden aria-label="제보 요약"></textarea>
-      <div class="detail-note">※ 개인정보(성명·연락처)는 적지 마세요.</div>
+      <textarea id="corrResult" class="b2b-result" rows="4" readonly hidden aria-label="요청 내용"></textarea>
+      <div class="detail-note">※ 이름·전화번호 같은 개인정보는 적지 마세요.</div>
     </div>
   </div>
 </div>
@@ -7764,53 +7615,16 @@ let shownCount = PAGE_SIZE;
 
 const exploreCards = Array.from(document.querySelectorAll("#centerGrid .card"));
 const savedCards = Array.from(document.querySelectorAll("#savedGrid .card"));
-const adSlot = document.getElementById("adSlot");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const filterBackdrop = document.getElementById("filterBackdrop");
 const infoBackdrop = document.getElementById("infoBackdrop");
 
-// ── 측정 준비: 외부 네트워크가 차단된 미니앱에서는 GA4 스크립트가 로드되지 않으므로
-//    동일 이벤트를 window.dataLayer와 localStorage(cf_ev_*)에 기록한다.
-//    공개 정적 URL 배포 시 GA4 태그만 붙이면 같은 이벤트명으로 수집된다.
-const CF_EVENTS_PREFIX = "cf_ev_";
+// ── 화면에는 보이지 않는 이벤트 훅 (연결된 분석 도구가 있을 때만 동작)
 function cfTrack(name, params) {
   try {
-    const evt = Object.assign({ event: name, ts: new Date().toISOString() }, params || {});
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(evt);
-    if (typeof window.gtag === "function") {
-      try { window.gtag("event", name, Object.assign({ event_ts: evt.ts }, params || {})); } catch (err) {}
-    }
-    const key = CF_EVENTS_PREFIX + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-    localStorage.setItem(key, JSON.stringify(evt));
-    const keys = Object.keys(localStorage).filter(k => k.indexOf(CF_EVENTS_PREFIX) === 0).sort();
-    while (keys.length > 300) localStorage.removeItem(keys.shift());
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
   } catch (err) {}
-}
-function cfLogRows() {
-  const rows = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.indexOf(CF_EVENTS_PREFIX) === 0) {
-        try { rows.push(Object.assign({ key: k }, JSON.parse(localStorage.getItem(k)))); } catch (err) {}
-      }
-    }
-  } catch (err) {}
-  rows.sort((a, b) => String(a.key).localeCompare(String(b.key)));
-  return rows;
-}
-function cfDownload(name, text, mime) {
-  const blob = new Blob([text], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function cfCopyText(text, onDone, onFail) {
   const fail = () => { if (typeof onFail === "function") onFail(); };
@@ -8037,7 +7851,6 @@ function renderExplore() {
     moreBtn.textContent = "더 보기 (남은 " + remain + "곳)";
   }
   document.getElementById("exploreEmpty").classList.toggle("hidden", visible.length > 0);
-  if (adSlot) adSlot.hidden = visible.length === 0;
   syncFilterUi();
 }
 
@@ -8157,7 +7970,6 @@ function switchTab(tab) {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.tabNav === tab));
   renderCompareBar();
-  if (tab === "guide") opsRefreshPreview();
   syncUrlState();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -8465,7 +8277,7 @@ document.querySelectorAll("[data-share-summary]").forEach(btn => btn.onclick = (
   const shown = exploreCards.filter(cardMatches).length;
   syncUrlState();
   const shareUrl = isHttpPage() ? location.href : "";
-  const text = "[케어핏] 서울 건강검진 비교 (공식 홈페이지 공개 정보, 확인일 2026-12-23)\n" +
+  const text = "[케어핏] 전국 건강검진 비교 · 서울 41곳 (공식 홈페이지 공개 정보, 확인일 2026-12-23)\n" +
     (state.region !== "all" ? "권역: " + REGION_LABELS[state.region] + (state.gu !== "전체" ? " · " + state.gu : "") + "\n" : "") +
     "현재 조건에 맞는 검진센터 " + shown + "곳 — 가격·이벤트·공식 예약 직행 링크를 한눈에 비교\n" +
     (shareUrl ? "링크: " + shareUrl + "\n" : "") +
@@ -8494,40 +8306,7 @@ document.querySelectorAll(".detail-panel").forEach(panel => {
   foot.appendChild(fb);
 });
 
-// ── HR B2B 로컬 데모 모달 ────────────────────────────────
-const b2bBackdrop = document.getElementById("b2bBackdrop");
-function openB2b() {
-  b2bBackdrop.classList.add("open");
-  cfTrack("b2b_open");
-}
-document.querySelectorAll("[data-b2b-open]").forEach(b => { b.onclick = openB2b; });
-document.getElementById("b2bClose").onclick = () => b2bBackdrop.classList.remove("open");
-b2bBackdrop.addEventListener("click", (e) => { if (e.target.id === "b2bBackdrop") b2bBackdrop.classList.remove("open"); });
-document.getElementById("b2bSubmit").onclick = () => {
-  const company = (document.getElementById("b2bCompany").value || "").trim() || "(미입력)";
-  const size = document.getElementById("b2bSize").value;
-  const area = document.getElementById("b2bArea").value;
-  const needs = (document.getElementById("b2bNeeds").value || "").trim() || "(미입력)";
-  const text = "[케어핏 HR 데모 요청 요약] (데모: 실제 접수 아님)\n회사: " + company + "\n임직원 수: " + size +
-    "\n희망 지역: " + area + "\n관심 항목: " + needs + "\n요청: 기업 임직원 검진 비교표 무료 요청\n기준일: 2026-12-23 · 공개 정보 비교표 · 광고·제휴 아님";
-  try { localStorage.setItem("cf_b2b_request", text); } catch (err) {}
-  const out = document.getElementById("b2bResult");
-  out.value = text;
-  out.hidden = false;
-  document.getElementById("b2bCopy").disabled = false;
-  cfTrack("b2b_request_submit", { size: size, area: area });
-};
-document.getElementById("b2bCopy").onclick = () => {
-  const out = document.getElementById("b2bResult");
-  const btn = document.getElementById("b2bCopy");
-  cfCopyText(out.value, () => {
-    const prev = btn.textContent;
-    btn.textContent = "복사됨!";
-    setTimeout(() => { btn.textContent = prev; }, 1500);
-  }, () => { btn.textContent = "위 요약을 길게 눌러 복사"; });
-};
-
-// ── 정보 정정 제보 로컬 데모 모달 ─────────────────────────
+// ── 정보 수정 요청
 const corrBackdrop = document.getElementById("corrBackdrop");
 function openCorr() {
   corrBackdrop.classList.add("open");
@@ -8540,8 +8319,7 @@ document.getElementById("corrSubmit").onclick = () => {
   const center = (document.getElementById("corrCenter").value || "").trim() || "(미입력)";
   const detail = (document.getElementById("corrText").value || "").trim();
   if (!detail) { document.getElementById("corrText").focus(); return; }
-  const text = "[케어핏 정보 정정 제보] (데모: 실제 접수 아님)\n기관명: " + center + "\n정정 내용: " + detail + "\n기준: 2026-12-23 확인 정보";
-  try { localStorage.setItem("cf_correction_request", text); } catch (err) {}
+  const text = "[케어핏 정보 수정 요청]\n기관명: " + center + "\n변경 내용: " + detail + "\n기준: 2026-12-23 확인 정보";
   const out = document.getElementById("corrResult");
   out.value = text;
   out.hidden = false;
@@ -8555,40 +8333,7 @@ document.getElementById("corrCopy").onclick = () => {
     const prev = btn.textContent;
     btn.textContent = "복사됨!";
     setTimeout(() => { btn.textContent = prev; }, 1500);
-  }, () => { btn.textContent = "위 요약을 길게 눌러 복사"; });
-};
-
-// ── 운영자용 측정 준비 로그(숨김) ─────────────────────────
-function opsRefreshPreview() {
-  const el = document.getElementById("opsLogPreview");
-  if (!el) return;
-  const rows = cfLogRows();
-  el.textContent = rows.length
-    ? rows.slice(-12).map(r => String(r.event || "?") + " · " + JSON.stringify(r).slice(0, 150)).join("\n")
-    : "아직 기록된 이벤트가 없어요.";
-}
-const opsJsonBtn = document.getElementById("opsExportJson");
-if (opsJsonBtn) opsJsonBtn.onclick = () => {
-  const stamp = new Date().toISOString().slice(0, 10);
-  cfDownload("carefit_events_" + stamp + ".json", JSON.stringify(cfLogRows(), null, 2), "application/json");
-  opsRefreshPreview();
-};
-const opsCsvBtn = document.getElementById("opsExportCsv");
-if (opsCsvBtn) opsCsvBtn.onclick = () => {
-  const rows = cfLogRows();
-  const cols = ["event", "ts", "filter", "value", "center", "href", "size", "area", "scope", "centers"];
-  const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const csv = [cols.join(",")].concat(rows.map(r => cols.map(c => esc(r[c])).join(","))).join("\n");
-  const stamp = new Date().toISOString().slice(0, 10);
-  cfDownload("carefit_events_" + stamp + ".csv", "\ufeff" + csv, "text/csv;charset=utf-8");
-  opsRefreshPreview();
-};
-const opsClearBtn = document.getElementById("opsClearLog");
-if (opsClearBtn) opsClearBtn.onclick = () => {
-  try {
-    Object.keys(localStorage).filter(k => k.indexOf(CF_EVENTS_PREFIX) === 0).forEach(k => localStorage.removeItem(k));
-  } catch (err) {}
-  opsRefreshPreview();
+  }, () => { btn.textContent = "위 내용을 길게 눌러 복사"; });
 };
 
 // ── 외부(공식) 링크 클릭 추적 (캡처 단계) ───────────────────
@@ -8782,7 +8527,6 @@ readUrlState();
 renderThemeCounts();
 if (state.tab && state.tab !== "explore") switchTab(state.tab);
 renderAll();
-opsRefreshPreview();
 
 </script>
 </body>
