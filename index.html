@@ -1472,7 +1472,7 @@
   .site-footer .footer-link { border: none; background: none; padding: 6px 4px; margin-top: 4px; color: var(--ink-3); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 
   /* ══════════════════════════════════════════════════════════════
-     2026-12-24 추가: 실제 좌표 인터랙티브 지도 (Leaflet 1.9.4 + CartoDB Positron)
+     2026-12-24 추가: 실제 좌표 인터랙티브 지도 (Leaflet 1.9.4 + Esri World Light Gray 타일)
      · 데스크톱(>=1024px): 좌측 카드 목록 + 우측 고정 지도(스플릿)
      · 모바일(<1024px): 상단 미리보기 지도 + 전체 화면 지도 보기/목록 보기
      · 핀 색: 케어핏 딥틸 #0A6C6E (활성/호버 시 확대 + 링)
@@ -8678,7 +8678,7 @@ document.querySelectorAll("[data-region-jump]").forEach(btn => {
 
 
 // ─────────────────────────────────────────────────────────────
-//  지도 (Leaflet 1.9.4 로컬 번들 · CartoDB Positron → OSM 폴백 · API 키 없음)
+//  지도 (Leaflet 1.9.4 로컬 번들 · Esri World Light Gray → Street → OSM 폴백 · API 키 없음)
 //  · 좌표: coords_verified.json (2026-12-24 · maps 장소검색 + 주소 지오코딩/역지오코딩 교차검증)
 //  · 데스크톱(>=1024px): 좌측 카드 목록 + 우측 고정 지도
 //  · 모바일(<1024px): 상단 미리보기 지도 + 전체 화면 '지도 보기 ↔ 목록 보기'
@@ -8726,25 +8726,37 @@ const CF_COORDS = {
   "boramae": [37.492176, 126.924271],
   "ewha-mokdong": [37.536379, 126.886432]
 };
+//  타일: Esri World Light Gray(밝은 회색 베이스 + 라벨, 키 불필요 · CartoDB Positron 대체)
+//        → 오류 시 Esri World Street Map → OpenStreetMap 순으로 자동 폴백
 const CF_TILES = {
-  carto: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  esriBase: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  esriRef: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+  esriStreet: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
   osm: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-  attr: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+  attrEsri: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
+  attrOsm: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
 };
 const cfMapState = { main: null, preview: null, mainEl: null, prevEl: null, markers: {}, previewMarkers: {}, activeId: null, hoverId: null, visibleIds: [], fitTimer: null, panTimer: null, skipFit: false, resizeTimer: null };
 
 function cfMapAddTiles(map) {
-  const layer = L.tileLayer(CF_TILES.carto, { subdomains: "abcd", maxZoom: 19, attribution: CF_TILES.attr });
-  let switched = false;
-  layer.on("tileerror", () => {
-    if (switched) return;
-    switched = true;
-    try { map.removeLayer(layer); } catch (err) {}
-    const osm = L.tileLayer(CF_TILES.osm, { maxZoom: 19, attribution: CF_TILES.attr });
-    osm.addTo(map);
+  const base = L.tileLayer(CF_TILES.esriBase, { maxZoom: 16, maxNativeZoom: 16, attribution: CF_TILES.attrEsri });
+  const ref = L.tileLayer(CF_TILES.esriRef, { maxZoom: 16, maxNativeZoom: 16 });
+  const group = L.layerGroup([base, ref]).addTo(map);
+  let level = 0;
+  base.on("tileerror", () => {
+    if (level >= 1) return;
+    level = 1;
+    try { map.removeLayer(group); } catch (err) {}
+    const street = L.tileLayer(CF_TILES.esriStreet, { maxZoom: 18, attribution: CF_TILES.attrEsri });
+    const g2 = L.layerGroup([street]).addTo(map);
+    street.on("tileerror", () => {
+      if (level >= 2) return;
+      level = 2;
+      try { map.removeLayer(g2); } catch (err) {}
+      L.tileLayer(CF_TILES.osm, { maxZoom: 19, attribution: CF_TILES.attrOsm }).addTo(map);
+    });
   });
-  layer.addTo(map);
-  return layer;
+  return group;
 }
 
 function cfMapPinIcon(num) {
@@ -8781,7 +8793,7 @@ function cfMapInit() {
     const num = String(Number(card.dataset.index) + 1);
     if (mainEl) {
       if (!cfMapState.main) {
-        const map = L.map(mainEl, { center: [37.555, 126.97], zoom: 11, minZoom: 9, maxZoom: 18, zoomControl: true, scrollWheelZoom: true, attributionControl: true });
+        const map = L.map(mainEl, { center: [37.555, 126.97], zoom: 11, minZoom: 9, maxZoom: 16, zoomControl: true, scrollWheelZoom: true, attributionControl: true });
         map.zoomControl.setPosition("topright");
         cfMapAddTiles(map);
         map.on("zoomend", () => cfMapZoomClass(map, mainEl));
