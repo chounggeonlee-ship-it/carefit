@@ -15961,7 +15961,7 @@ function cfMapFit(ids, animate) {
   }
   const pm = cfMapState.preview;
   if (pm && pm._container && pm._container.offsetWidth > 0) {
-    pm.fitBounds(bounds, { padding: [14, 14], maxZoom: 14, animate: false });
+    pm.fitBounds(bounds, { paddingTopLeft: [16, 36], paddingBottomRight: [16, 68], maxZoom: 14, animate: false });
   }
 }
 
