@@ -10,5 +10,5 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# GitHub Pages 공개 주소 기준 (커스텀 도메인 연결 시 변경)
-Sitemap: https://chounggeonlee-ship-it.github.io/carefit/sitemap.xml
+# 커스텀 도메인 care-fithealth.com 기준 (GitHub Pages 호스팅)
+Sitemap: https://care-fithealth.com/sitemap.xml

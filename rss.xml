@@ -2,48 +2,48 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>케어핏 · 서울 건강검진 비교</title>
-    <link>https://chounggeonlee-ship-it.github.io/carefit/</link>
-    <atom:link href="https://chounggeonlee-ship-it.github.io/carefit/rss.xml" rel="self" type="application/rss+xml" />
+    <link>https://care-fithealth.com/</link>
+    <atom:link href="https://care-fithealth.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>서울 전지역 41개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목 안내</description>
     <language>ko</language>
     <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
-      <url>https://chounggeonlee-ship-it.github.io/carefit/og-image.png</url>
+      <url>https://care-fithealth.com/og-image.png</url>
       <title>케어핏 · 서울 건강검진 비교</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/</link>
+      <link>https://care-fithealth.com/</link>
     </image>
     <item>
       <title>서울 건강검진 비교 41곳 · 국가검진 항목·가격 한눈에</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/</link>
-      <guid isPermaLink="true">https://chounggeonlee-ship-it.github.io/carefit/</guid>
+      <link>https://care-fithealth.com/</link>
+      <guid isPermaLink="true">https://care-fithealth.com/</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>서울 8개 권역 41개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 항목을 확인하세요.</description>
     </item>
     <item>
       <title>올해 국가검진(공단검진) 대상과 항목 확인</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/#nhis-guide</link>
-      <guid isPermaLink="true">https://chounggeonlee-ship-it.github.io/carefit/#nhis-guide</guid>
+      <link>https://care-fithealth.com/#nhis-guide</link>
+      <guid isPermaLink="true">https://care-fithealth.com/#nhis-guide</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>일반건강검진 대상 차수(출생연도 짝·홀수)와 공통·성별·연령별 항목, 6대 국가암검진을 2026년·2027년 기준으로 확인하세요.</description>
     </item>
     <item>
       <title>서울 8개 권역별 건강검진센터 안내</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/#regions</link>
-      <guid isPermaLink="true">https://chounggeonlee-ship-it.github.io/carefit/#regions</guid>
+      <link>https://care-fithealth.com/#regions</link>
+      <guid isPermaLink="true">https://care-fithealth.com/#regions</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>강서·마곡, 강남·서초, 송파·강동, 여의도·영등포, 도심, 마포·은평, 동북, 남부 8개 권역의 검진센터를 한눈에.</description>
     </item>
     <item>
       <title>서울 건강검진 비교 자주 묻는 질문</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/#faq</link>
-      <guid isPermaLink="true">https://chounggeonlee-ship-it.github.io/carefit/#faq</guid>
+      <link>https://care-fithealth.com/#faq</link>
+      <guid isPermaLink="true">https://care-fithealth.com/#faq</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>국가건강검진과 종합검진 차이, 수면내시경 비용, 주말 검진, 가격 미공개 기준 등 자주 묻는 질문을 정리했습니다.</description>
     </item>
     <item>
       <title>공개 이벤트·프로모션 모아보기</title>
-      <link>https://chounggeonlee-ship-it.github.io/carefit/?tab=events</link>
-      <guid isPermaLink="true">https://chounggeonlee-ship-it.github.io/carefit/?tab=events</guid>
+      <link>https://care-fithealth.com/?tab=events</link>
+      <guid isPermaLink="true">https://care-fithealth.com/?tab=events</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>서울 전지역 검진센터의 공식 홈페이지 공개 이벤트·프로모션을 한곳에서 비교해 보세요.</description>
     </item>

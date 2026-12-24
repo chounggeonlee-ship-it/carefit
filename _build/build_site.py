@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[3]          # /workspace
 SITE_DIR = Path(__file__).resolve().parents[1]      # websites/carefit
 BUILD_DIR = SITE_DIR / "_build"
 MINI_SRC = ROOT / "mini-apps" / "carefit-seoul" / "index.html"
-PLACEHOLDER_BASE = "https://chounggeonlee-ship-it.github.io/carefit/"
+PLACEHOLDER_BASE = "https://care-fithealth.com/"
 CHECK_DATE = "2026-12-23"
 
 REGIONS = [
@@ -1617,7 +1617,7 @@ def render_page(mode, centers, parts):
         title = f"케어핏 · 서울 건강검진 비교 | 강서·마곡·강남·송파·여의도·도심 {total}곳"
         jsonld_str = json.dumps(build_jsonld(centers, parts), ensure_ascii=False, indent=1).replace("</", "<\\/")
         head_extra = f'''
-<!-- SEO 기본 메타 (GitHub Pages 공개 주소 기준 · 커스텀 도메인 연결 시 canonical·og:url·og:image도 함께 변경) -->
+<!-- SEO 기본 메타 (커스텀 도메인 care-fithealth.com 기준 · GitHub Pages 호스팅) -->
 <meta name="description" content="서울 전지역 {total}개 검진센터를 {CHECK_DATE} 공식 홈페이지 공개 정보 기준으로 비교합니다. 강서·마곡, 강남·서초, 송파·강동, 여의도·영등포, 도심, 마포·은평, 동북, 남부의 가격·이벤트·운영시간·공식 예약 링크를 한눈에. 광고·제휴 아님, 예약·결제는 각 병원 공식 페이지에서." />
 <meta name="keywords" content="서울 건강검진, 강서 마곡 건강검진, 강남 건강검진, 서초 건강검진, 송파 건강검진, 강동 건강검진, 여의도 건강검진, 종로 건강검진, 마포 건강검진, 은평 건강검진, 노원 건강검진, 구로 건강검진, 종합검진 가격, 건강검진 이벤트, 건강검진 비교, 케어핏" />
 <meta name="robots" content="index,follow" />
@@ -1913,14 +1913,14 @@ GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌�
    - Source: **Deploy from a branch**
    - Branch: **main** / **(root)**
    - **Save**
-4. 1~2분 뒤 `https://chounggeonlee-ship-it.github.io/carefit/` 에서 공개됩니다.
+4. 1~2분 뒤 `https://care-fithealth.com/` 에서 공개됩니다.
 
 ## 3. D0 체크리스트 (공개 URL 오픈 당일)
 
 - [ ] **GA4 Measurement ID 넣기**: `index.html`의 `<meta name="carefit-ga4-id" content="" />`의 `content`에 `G-XXXXXXXXXX` 값을 넣습니다.
       → 자동으로 gtag.js가 로드되고 `cfTrack()`이 `window.dataLayer` + `window.gtag('event', ...)`로 같은 이벤트를 전송합니다.
       (`filter_use`, `outbound_official_click`, `detail_open`, `compare_open`, `b2b_request_submit`, `correction_open`, `share_copy`, `more_click`, `info_open`, `save_toggle` 등 — 기존 `localStorage cf_ev_*` 기록·JSON/CSV 내보내기는 그대로 유지)
-- [x] **실제 URL로 치환(완료)**: `https://chounggeonlee-ship-it.github.io/carefit/` 기준으로 `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`·`JSON-LD(@id·url·target)`, `robots.txt`의 `Sitemap`, `sitemap.xml`의 `loc`를 반영했습니다. 커스텀 도메인 연결 시 같은 위치를 함께 바꿉니다.
+- [x] **실제 URL로 치환(완료)**: `https://care-fithealth.com/` 기준으로 `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`·`JSON-LD(@id·url·target)`, `robots.txt`의 `Sitemap`, `sitemap.xml`의 `loc`를 반영했습니다. 커스텀 도메인 연결 시 같은 위치를 함께 바꿉니다.
 - [ ] **Google Search Console** 등록 → 사이트 소유 확인 → `sitemap.xml` 제출
 - [ ] (선택) **커스텀 도메인 연결**:
       1. 저장소 Settings → Pages → Custom domain에 도메인 입력(예: `carefit.kr`) → 저장
@@ -1993,10 +1993,10 @@ def main():
         (SITE_DIR / "index.html").write_text(web_html, encoding="utf-8")
 
         (SITE_DIR / "robots.txt").write_text(
-            "User-agent: *\nAllow: /\n\n# GitHub Pages 공개 주소 기준 (커스텀 도메인 연결 시 변경)\n"
+            "User-agent: *\nAllow: /\n\n# 커스텀 도메인 care-fithealth.com 기준 (GitHub Pages 호스팅)\n"
             f"Sitemap: {PLACEHOLDER_BASE}sitemap.xml\n", encoding="utf-8")
         (SITE_DIR / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
-<!-- GitHub Pages 공개 주소 기준 (커스텀 도메인 연결 시 변경) -->
+<!-- 커스텀 도메인 care-fithealth.com 기준 (GitHub Pages 호스팅) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{PLACEHOLDER_BASE}</loc>

@@ -4,7 +4,7 @@
 GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌드 의존성 없이 완성된 정적 파일로 구성되어 있습니다.
 
 - 기준 확인일: **2026-12-23**
-- 공개 주소: **https://chounggeonlee-ship-it.github.io/carefit/** (GitHub Pages · https://github.com/chounggeonlee-ship-it/carefit)
+- 공개 주소: **https://care-fithealth.com/** (GitHub Pages · https://github.com/chounggeonlee-ship-it/carefit)
 - 원칙: 공식 홈페이지에 공개된 정보만 수록 · 가격 미공개 기관은 추정하지 않고 `홈페이지 문의`로 표시 · 광고·제휴 아님 · 예약·결제는 각 병원 공식 페이지/전화에서 진행(알선·중개 아님)
 
 ## 1. 파일 구성
@@ -20,6 +20,7 @@ GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌�
 | `icons/` | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` |
 | `og-image.png` | Open Graph/Twitter 공유 미리보기 이미지 (1200×630) |
 | `.nojekyll` | GitHub Pages Jekyll 처리 비활성화 |
+| `CNAME` | GitHub Pages 커스텀 도메인 지정 (`care-fithealth.com`) |
 | `_build/` | 재생성·검증용 소스(`build_site.py`, `verify.py`, `centers_all.json`, `static_parts.json`, `extract_centers.py`, `centers_new.json`) — 배포에는 포함되어도 무방하며 사이트에서 링크하지 않습니다. |
 
 ## 2. GitHub Pages 배포 절차 (무료)
@@ -37,25 +38,25 @@ GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌�
    - Source: **Deploy from a branch**
    - Branch: **main** / **(root)**
    - **Save**
-4. 1~2분 뒤 `https://chounggeonlee-ship-it.github.io/carefit/` 에서 공개됩니다.
+4. 1~2분 뒤 `https://care-fithealth.com/` 에서 공개됩니다. (저장소 루트 `CNAME` 파일로 커스텀 도메인 `care-fithealth.com`이 지정되어 있고, 도메인 DNS 레코드 연결 후 HTTPS가 활성화됩니다.)
 
 ## 3. D0 체크리스트 (공개 URL 오픈 당일)
 
 - [ ] **GA4 Measurement ID 넣기**: `index.html`의 `<meta name="carefit-ga4-id" content="" />`의 `content`에 `G-XXXXXXXXXX` 값을 넣습니다.
       → 자동으로 gtag.js가 로드되고 `cfTrack()`이 `window.dataLayer` + `window.gtag('event', ...)`로 같은 이벤트를 전송합니다.
       (`filter_use`, `outbound_official_click`, `detail_open`, `compare_open`, `b2b_request_submit`, `correction_open`, `share_copy`, `more_click`, `info_open`, `save_toggle` 등 — 기존 `localStorage cf_ev_*` 기록·JSON/CSV 내보내기는 그대로 유지)
-- [x] **실제 URL로 치환(완료)**: `https://chounggeonlee-ship-it.github.io/carefit/` 기준으로 `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`·`JSON-LD(@id·url·target)`, `robots.txt`의 `Sitemap`, `sitemap.xml`의 `loc`를 반영했습니다. 커스텀 도메인 연결 시 같은 위치를 함께 바꿉니다.
-- [ ] **Google Search Console** 등록 → 속성 추가(URL 접두어: `https://chounggeonlee-ship-it.github.io/carefit/`) → 소유확인(HTML 태그) → `sitemap.xml`·`rss.xml` 제출
+- [x] **실제 URL로 치환(완료)**: 커스텀 도메인 `https://care-fithealth.com/` 기준으로 `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`·`JSON-LD(@id·url·target)`·`rel="alternate"` RSS, `robots.txt`의 `Sitemap`, `sitemap.xml`의 `loc`, `rss.xml`의 채널·아이템 링크·이미지 주소를 반영했습니다. (사이트 내부 링크는 모두 상대 경로 `./`라 루트(`/`) 제공 시에도 그대로 동작합니다.)
+- [ ] **Google Search Console** 등록 → 속성 추가(URL 접두어: `https://care-fithealth.com/`) → 소유확인(HTML 태그) → `sitemap.xml`·`rss.xml` 제출
       → 발급받은 코드를 `index.html`의 `<!-- [D0] 검색엔진 소유확인 ... -->` 주석 안 `<meta name="google-site-verification" ...>`에 넣고 주석을 풉니다(임의 코드 금지).
 - [ ] **네이버 서치어드바이저** 등록 → 사이트 소유확인(HTML 태그) → `sitemap.xml`·`rss.xml` 제출 → 수집 요청
       → 발급받은 코드를 같은 주석 안 `<meta name="naver-site-verification" ...>`에 넣고 주석을 풉니다. `robots.txt`에 `Yeti`·`Googlebot` 허용과 `Sitemap:`이 이미 들어 있습니다.
-- [ ] (선택) **커스텀 도메인 연결**:
-      1. 저장소 Settings → Pages → Custom domain에 도메인 입력(예: `carefit.kr`) → 저장
-      2. 도메인 DNS 관리에서 GitHub Pages 레코드 설정
-         - `www` 서브도메인: `CNAME → chounggeonlee-ship-it.github.io`
-         - 루트 도메인: `A → 185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (또는 GitHub Pages 공식 안내 최신 IP 사용)
-      3. 저장소 루트에 `CNAME` 파일(내용: 도메인 한 줄)이 생기면 HTTPS(Enforce HTTPS)를 켭니다.
-      4. `canonical`·`og:url`·`sitemap.xml`·`robots.txt` 주소도 커스텀 도메인으로 맞춥니다.
+- [x] **커스텀 도메인 연결(`care-fithealth.com`)**:
+      1. 저장소 루트 `CNAME` 파일(`care-fithealth.com` 한 줄)로 GitHub Pages 커스텀 도메인을 지정했습니다(저장소 Settings → Pages → Custom domain에도 반영됨).
+      2. 도메인 DNS(Cloudflare)에 아래 5개 레코드를 추가해야 실제 접속·HTTPS가 활성화됩니다.
+         - 루트 도메인 `A` 레코드 4개: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+         - `www` 서브도메인 `CNAME` 레코드 1개: `chounggeonlee-ship-it.github.io`
+      3. DNS 반영 후 저장소 Settings → Pages에서 HTTPS(Enforce HTTPS)를 켭니다.
+      4. `canonical`·`og:url`·`sitemap.xml`·`robots.txt`·`rss.xml` 주소는 이미 `https://care-fithealth.com/` 기준으로 맞췄습니다.
 - [ ] (선택) 공개 전 보건의료·표시광고 전문 변호사 검토
 
 ## 4. 데이터 수정·갱신 방법
