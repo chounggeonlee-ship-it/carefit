@@ -3465,8 +3465,91 @@
  ]
 }
 </script>
+
+  /* ══════════════════ 케어핏 DNA 이중나선 인트로 오버레이 (본문은 그대로 렌더 — SEO·CLS 0) ══════════════════ */
+  .cf-dna-intro {
+    position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+    background:
+      radial-gradient(1000px 620px at 50% 42%, #FFFFFF 0%, rgba(255, 255, 255, 0) 62%),
+      radial-gradient(900px 600px at 10% 6%, rgba(37, 99, 235, 0.075), transparent 60%),
+      radial-gradient(900px 620px at 90% 94%, rgba(45, 212, 191, 0.11), transparent 62%),
+      #F5FAF9;
+    will-change: opacity;
+  }
+  .cf-dna-intro::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(10, 108, 110, 0.10) 1px, transparent 1.3px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
+    mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
+  }
+  #cf-dna-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .cf-dna-tagline {
+    position: absolute; left: 0; right: 0; top: 63.5%; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    text-align: center; pointer-events: none; padding: 0 16px;
+  }
+  .cf-dna-tag-line1 {
+    font-size: clamp(18px, 2.05vw, 30px); font-weight: 600; color: #2E5659;
+    letter-spacing: -0.015em; line-height: 1.35; opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .cf-dna-tag-line2 { opacity: 0; line-height: 1; will-change: transform, opacity, filter; }
+  .cf-dna-tag-brand {
+    display: inline-block;
+    font-size: clamp(56px, 7.4vw, 108px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.08;
+    padding: 0 8px 8px;
+    background: linear-gradient(118deg, #07595B 0%, #0A6C6E 30%, #14B8A6 70%, #2DD4BF 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 12px 26px rgba(10, 108, 110, 0.18));
+  }
+  .cf-dna-skip {
+    position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 30px); z-index: 5;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid rgba(10, 108, 110, 0.22); background: rgba(255, 255, 255, 0.74);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #0A6C6E; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    font-family: inherit; -webkit-appearance: none; appearance: none;
+    cursor: pointer; box-shadow: 0 6px 18px rgba(10, 42, 46, 0.08); opacity: 0;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .cf-dna-skip:hover { background: #fff; transform: translateY(-1px); }
+  @media (max-width: 560px) {
+    .cf-dna-tagline { top: 64%; }
+  }
 </head>
 <body>
+<!-- ═══════════ 케어핏 DNA 인트로 오버레이 (본문 .app 은 숨기지 않고 그대로 렌더 · 탭 세션당 1회 · ?intro=1 강제 재생) ═══════════ -->
+<div class="cf-dna-intro" id="cf-dna-intro" role="dialog" aria-label="케어핏 인트로 애니메이션" aria-live="off" hidden>
+  <canvas id="cf-dna-canvas" aria-hidden="true"></canvas>
+  <div class="cf-dna-tagline" aria-hidden="true">
+    <div class="cf-dna-tag-line1" id="cf-dna-tag1">당신의 건강을 위한 합리적인 비교</div>
+    <div class="cf-dna-tag-line2" id="cf-dna-tag2"><span class="cf-dna-tag-brand">케어핏</span></div>
+  </div>
+  <button class="cf-dna-skip" id="cf-dna-skip" type="button">건너뛰기 →</button>
+</div>
+<script>
+/* 인트로 게이트: 탭 세션당 1회(sessionStorage) · ?intro=1 강제 재생 · prefers-reduced-motion 이면 띄우지 않음
+   (본문 스크립트가 URL 의 intro=1 을 정리하기 전에 먼저 판단하도록 오버레이 바로 뒤에서 실행) */
+(function () {
+  'use strict';
+  try {
+    var el = document.getElementById('cf-dna-intro');
+    if (!el) return;
+    var force = false;
+    try { force = new URLSearchParams(window.location.search).get('intro') === '1'; } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var seen = false;
+    try { seen = window.sessionStorage.getItem('carefit_dna_intro_seen') === '1'; } catch (e) { seen = false; }
+    if (!force && seen) return;
+    try { window.sessionStorage.setItem('carefit_dna_intro_seen', '1'); } catch (e) {}
+    el.hidden = false;
+    window.__cfDnaIntroPending = true;
+  } catch (e) {}
+})();
+</script>
 <div class="app">
   <header class="topbar">
     <div class="topbar-inner">
@@ -16100,6 +16183,503 @@ document.body.classList.toggle("tab-explore-on", state.tab === "explore");
 if (state.tab && state.tab !== "explore") switchTab(state.tab);
 renderAll();
 
+</script>
+<script>
+/* ══════════════ 케어핏 DNA 이중나선 인트로 (5.8초 · 캔버스 2D · 외부 의존성 0) ══════════════
+   타임라인(ms): P1 분자 비행 0–950 · P2 나선 고정 820–1350 · P3 브랜드 모프 1320–2080
+                 P4 태그라인 1860–2380 · P4.5 3.0초 홀드 2380–5380 · P5 페이드아웃 5380–5800
+   본문 .app 은 처음부터 그대로 렌더되고, 이 오버레이만 위(z-index 9999)에 덮었다가
+   종료 또는 건너뛰기(버튼 · Esc · Space) 시 부드럽게 사라진 뒤 DOM에서 제거된다. ══════════════ */
+(function () {
+  'use strict';
+
+  var introEl = document.getElementById('cf-dna-intro');
+  if (!introEl || introEl.hidden || !window.__cfDnaIntroPending) return;
+  var canvas = document.getElementById('cf-dna-canvas');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  if (!ctx) { if (introEl.parentNode) introEl.parentNode.removeChild(introEl); window.__cfDnaIntroPending = false; return; }
+
+  /* ───────────── 타임라인 (ms) ───────────── */
+  var DUR = 5800;
+  var TL = {
+    rungIn: 820, rungDur: 480,
+    morph: [1320, 2080],
+    tag1: [1860, 2260],
+    tag2: [1980, 2380],
+    hold: [2380, 5380],
+    out: [5380, 5800]
+  };
+
+  /* ───────────── 수학 유틸 ───────────── */
+  function clamp(v, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return v < a ? a : (v > b ? b : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+  function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeOutQuart(t) { t = clamp(t); return 1 - Math.pow(1 - t, 4); }
+
+  /* ───────────── 색상 ───────────── */
+  var C = {
+    blue: [37, 99, 235],    // #2563EB
+    red: [239, 68, 68],     // #EF4444
+    teal: [10, 108, 110],   // #0A6C6E  (브랜드 딥틸)
+    mint: [45, 212, 191],   // #2DD4BF  (브랜드 민트)
+    white: [255, 255, 255],
+    black: [0, 0, 0]
+  };
+  function mix(a, b, t) {
+    return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
+  }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
+  /* ───────────── 시드 PRNG (프레임 재현 가능) ───────────── */
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ───────────── DOM ───────────── */
+  var tag1El = document.getElementById('cf-dna-tag1');
+  var tag2El = document.getElementById('cf-dna-tag2');
+  var skipBtn = document.getElementById('cf-dna-skip');
+
+  /* ───────────── 지오메트리 / 씬 ───────────── */
+  var N = 26;            // 염기쌍 26개
+  var TWIST = 0.55;      // 염기쌍당 비틀림(rad)
+  var SEG_PER = 3;       // 염기쌍당 백본(당-인산 골격) 곡선 샘플 수
+  var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, A = 0, helixH = 560, baseR = 7;
+  var dots = [];
+  var ambient = [];
+
+  function buildGeometry() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    cx = W / 2;
+    cy = H * 0.44;
+    A = Math.min(W * 0.105, 140);
+    helixH = Math.min(H * 0.60, 560);
+    baseR = clamp(Math.min(W, H) / 900 * 7.6, 4.8, 8.8);
+  }
+
+  function helixState(t) {
+    var tp = smooth((t - TL.tag1[0]) / (TL.tag2[1] - TL.tag1[0]));
+    /* 홀드 구간: 아주 느린 호흡(약 2.4초 주기)으로 크기·높이·투명도를 미세하게 흔들어 정지 화면처럼 굳지 않게 */
+    var breathe = 0;
+    if (t > TL.hold[0]) {
+      var hb = smooth((t - TL.hold[0]) / 600);
+      breathe = hb * Math.sin((t - TL.hold[0]) / 1000 * Math.PI * 2 / 2.4);
+    }
+    return {
+      scale: lerp(1, 0.82, tp) * (1 + 0.012 * breathe),
+      yOff: lerp(0, -H * 0.105, tp) - 3 * breathe,
+      alpha: lerp(1, 0.70, tp) + 0.05 * breathe
+    };
+  }
+
+  function helixRotation(t) {
+    var holdStart = TL.hold[0];
+    if (t <= holdStart) return 0.4 + 0.9 * (t / 1000);
+    var base = 0.4 + 0.9 * (holdStart / 1000);
+    var dt = (t - holdStart) / 1000;
+    var slow = 0.38, tau = 0.8;
+    /* 홀드 구간: 0.9 rad/s → 0.38 rad/s 로 부드럽게 감속하며 계속 회전 (3초간 약 88°) */
+    return base + slow * dt + (0.9 - slow) * tau * (1 - Math.exp(-dt / tau));
+  }
+
+  function helixPosAt(u, s, t) {
+    var st = helixState(t);
+    var rot = helixRotation(t);
+    var theta = u * (N - 1) * TWIST + rot + s * Math.PI;
+    var depth = Math.cos(theta);
+    var near = (depth + 1) / 2;
+    var persp = 0.70 + 0.50 * near;                    // 원근: 뒤 0.70 ~ 앞 1.20
+    return {
+      x: cx + A * Math.sin(theta) * persp * st.scale,
+      y: cy + (u - 0.5) * helixH * st.scale + depth * 6 * st.scale + st.yOff,
+      depth: depth,
+      st: st
+    };
+  }
+
+  function initScene() {
+    var r = mulberry32(88421);
+    dots.length = 0;
+    for (var i = 0; i < N; i++) {
+      var u = i / (N - 1);
+      for (var s = 0; s < 2; s++) {
+        var target = helixPosAt(u, s, 700);
+        var ang = Math.atan2(target.y - cy, target.x - cx) + (r() - 0.5) * 1.15;
+        var R = Math.hypot(W, H) * (0.62 + r() * 0.16);
+        var sx = cx + Math.cos(ang) * R;
+        var sy = cy + Math.sin(ang) * R;
+        var dx = target.x - sx, dy = target.y - sy;
+        var len = Math.hypot(dx, dy) || 1;
+        var bend = (0.12 + r() * 0.20) * len * (r() < 0.5 ? -1 : 1);
+        dots.push({
+          i: i, u: u, strand: s,
+          sx: sx, sy: sy,
+          qx: (sx + target.x) / 2 + (-dy / len) * bend,
+          qy: (sy + target.y) / 2 + (dx / len) * bend,
+          delay: r() * 240,
+          dur: 640 + r() * 180,
+          base: s === 0 ? C.blue : C.red,
+          targetCol: s === 0 ? C.teal : C.mint
+        });
+      }
+    }
+    ambient.length = 0;
+    for (var k = 0; k < 36; k++) {
+      ambient.push({
+        x: r(), y: r(),
+        r: 1.2 + r() * 2.2,
+        ph: r() * Math.PI * 2,
+        sp: 0.4 + r() * 0.9,
+        amp: 14 + r() * 34,
+        col: k % 2 === 0 ? C.blue : C.red
+      });
+    }
+  }
+
+  /* ───────────── 분자 위치 (비행 궤적 + 나선 안착) ───────────── */
+  function dotPos(dot, t) {
+    var p = clamp((t - dot.delay) / dot.dur);
+    var T = helixPosAt(dot.u, dot.strand, t);
+    if (p <= 0) return { x: dot.sx, y: dot.sy, p: p, T: T };
+    if (p >= 1) return { x: T.x, y: T.y, p: p, T: T };
+    var e = easeOutExpo(p);
+    var k = 1 - e;
+    return {
+      x: k * k * dot.sx + 2 * k * e * dot.qx + e * e * T.x,
+      y: k * k * dot.sy + 2 * k * e * dot.qy + e * e * T.y,
+      p: p, T: T
+    };
+  }
+
+  /* ───────────── 구체(글로우 + 유리알 하이라이트) ───────────── */
+  function drawOrb(c, x, y, rad, col, alpha, boost) {
+    boost = boost || 0;
+    var gr = rad * (3.1 + boost * 0.9);
+    var g = c.createRadialGradient(x, y, 0, x, y, gr);
+    g.addColorStop(0, rgba(col, Math.min(1, 0.46 + boost * 0.22) * alpha));
+    g.addColorStop(0.42, rgba(col, (0.13 + boost * 0.10) * alpha));
+    g.addColorStop(1, rgba(col, 0));
+    c.fillStyle = g;
+    c.beginPath(); c.arc(x, y, gr, 0, 6.283185307); c.fill();
+
+    var b = c.createRadialGradient(x - rad * 0.34, y - rad * 0.38, rad * 0.08, x, y, rad * 1.02);
+    b.addColorStop(0, rgba(mix(col, C.white, 0.68), 1));
+    b.addColorStop(0.5, rgba(mix(col, C.white, 0.14), 1));
+    b.addColorStop(1, rgba(mix(col, C.black, 0.10), 1));
+    c.globalAlpha = alpha;
+    c.fillStyle = b;
+    c.beginPath(); c.arc(x, y, rad, 0, 6.283185307); c.fill();
+
+    c.globalAlpha = alpha * 0.85;
+    c.fillStyle = '#fff';
+    c.beginPath(); c.ellipse(x - rad * 0.30, y - rad * 0.36, rad * 0.28, rad * 0.17, -0.65, 0, 6.283185307); c.fill();
+    c.globalAlpha = 1;
+  }
+
+  /* ───────────── 프레임 렌더 ───────────── */
+  function drawFrame(t, outP) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var zoom = 1 + outP * 0.035;
+    ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
+
+    var st = helixState(t);
+    var mp = easeInOutCubic(clamp((t - TL.morph[0]) / (TL.morph[1] - TL.morph[0])));
+    var front = -0.18 + 1.38 * mp;
+    var morphActive = t >= TL.morph[0] && t <= TL.morph[1] + 60;
+    var fadeOut = 1 - smooth((t - TL.out[0]) / (TL.out[1] - TL.out[0]));
+
+    /* 1) 아주 옅은 오라 (밝은 배경 위 프리미엄 깊이) */
+    var auraCol = mix(C.blue, C.mint, smooth((t - TL.morph[0]) / (TL.morph[1] - TL.morph[0])));
+    var auraR = A * 3.4;
+    var ag = ctx.createRadialGradient(cx, cy + st.yOff, 0, cx, cy + st.yOff, auraR);
+    ag.addColorStop(0, rgba(auraCol, 0.075 * fadeOut));
+    ag.addColorStop(0.55, rgba(auraCol, 0.03 * fadeOut));
+    ag.addColorStop(1, rgba(auraCol, 0));
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(cx, cy + st.yOff, auraR, 0, 6.283185307); ctx.fill();
+
+    /* 2) 부유 미세 입자 36개 */
+    var drift = t * 0.001;
+    for (var k = 0; k < ambient.length; k++) {
+      var a = ambient[k];
+      var ax = (a.x * W + Math.sin(drift * a.sp + a.ph) * a.amp * 1.4 + W * 4) % W;
+      var ay = (a.y * H + Math.cos(drift * a.sp * 0.8 + a.ph) * a.amp + H * 4) % H;
+      var am = smooth((t - TL.morph[0] - 650) / 750);
+      var acol = mix(a.col, C.mint, am);
+      var aal = 0.22 * fadeOut * (0.62 + 0.38 * Math.sin(drift * 2 + a.ph));
+      ctx.beginPath(); ctx.arc(ax, ay, a.r, 0, 6.283185307);
+      ctx.fillStyle = rgba(acol, Math.max(0, aal)); ctx.fill();
+    }
+
+    /* 3) 안착 순간의 은은한 링 펄스 */
+    var ringP = clamp((t - 860) / 420);
+    if (ringP > 0 && ringP < 1) {
+      var ringR = lerp(40, Math.min(W, H) * 0.30, easeOutExpo(ringP));
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, ringR * 0.9, ringR * 0.78, 0, 0, 6.283185307);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = rgba(C.teal, (1 - ringP) * 0.35 * fadeOut);
+      ctx.stroke();
+    }
+
+    /* 4) 브랜드 모프 웨이브 (민트빛 광폭이 위→아래로 훑고 지나감) */
+    if (morphActive && mp > 0 && mp < 1) {
+      var bandA = Math.sin(Math.PI * mp);
+      var uF = clamp(front, 0, 1);
+      var yF = cy + (uF - 0.5) * helixH * st.scale + st.yOff;
+      var RX = A * 2.5;
+      ctx.save();
+      ctx.translate(cx, yF); ctx.scale(1, 0.30);
+      var wg = ctx.createRadialGradient(0, 0, 0, 0, 0, RX);
+      wg.addColorStop(0, rgba(C.mint, 0.30 * bandA * fadeOut));
+      wg.addColorStop(0.55, rgba(C.mint, 0.12 * bandA * fadeOut));
+      wg.addColorStop(1, rgba(C.mint, 0));
+      ctx.fillStyle = wg;
+      ctx.beginPath(); ctx.arc(0, 0, RX, 0, 6.283185307); ctx.fill();
+      ctx.restore();
+    }
+
+    /* 5) 나선 본체 — 백본(당-인산 골격) 곡선 · 염기쌍 연결선(rung) · 분자 구체를 깊이순으로 정렬해 그림 */
+    var i, u, appear, m, pa, pb, ca, cb, al, grad;
+    var drawList = [];
+    ctx.lineCap = 'round';
+
+    /* 5a) 백본 곡선 세그먼트 (염기쌍당 SEG_PER개) — 가운데에서 바깥으로 순차 등장 */
+    var SUB = (N - 1) * SEG_PER;
+    for (var sIdx = 0; sIdx < 2; sIdx++) {
+      var prevSeg = helixPosAt(0, sIdx, t);
+      for (var j = 1; j <= SUB; j++) {
+        var uu = j / SUB;
+        var curSeg = helixPosAt(uu, sIdx, t);
+        var uMid = (uu + (j - 1) / SUB) / 2;
+        drawList.push({
+          type: 'seg', a: prevSeg, b: curSeg, strand: sIdx, u: uMid,
+          depth: (prevSeg.depth + curSeg.depth) / 2 - 0.012
+        });
+        prevSeg = curSeg;
+      }
+    }
+
+    /* 5b) 염기쌍 연결선 */
+    for (i = 0; i < N; i++) {
+      u = i / (N - 1);
+      pa = helixPosAt(u, 0, t);
+      pb = helixPosAt(u, 1, t);
+      drawList.push({ type: 'rung', a: pa, b: pb, u: u, depth: -0.03 });
+    }
+
+    /* 5c) 분자 구체 */
+    for (i = 0; i < dots.length; i++) {
+      var P = dotPos(dots[i], t);
+      drawList.push({ type: 'dot', d: dots[i], P: P, depth: P.T.depth });
+    }
+
+    drawList.sort(function (x, y) { return x.depth - y.depth; });
+
+    for (i = 0; i < drawList.length; i++) {
+      var it = drawList[i];
+
+      if (it.type === 'seg') {
+        appear = smooth((t - (TL.rungIn + Math.abs(it.u - 0.5) * 360)) / 420);
+        if (appear <= 0) continue;
+        m = smooth(clamp((front - it.u) / 0.22));
+        ca = it.strand === 0 ? mix(C.blue, C.teal, m) : mix(C.red, C.mint, m);
+        var nSeg = (it.depth + 0.012 + 1) / 2;
+        al = appear * st.alpha * fadeOut * (0.20 + 0.62 * nSeg);
+        ctx.strokeStyle = rgba(ca, al * 0.22);
+        ctx.lineWidth = st.scale * (3.0 + 3.4 * nSeg);
+        ctx.beginPath(); ctx.moveTo(it.a.x, it.a.y); ctx.lineTo(it.b.x, it.b.y); ctx.stroke();
+        ctx.strokeStyle = rgba(ca, al);
+        ctx.lineWidth = st.scale * (1.3 + 1.9 * nSeg);
+        ctx.beginPath(); ctx.moveTo(it.a.x, it.a.y); ctx.lineTo(it.b.x, it.b.y); ctx.stroke();
+        continue;
+      }
+
+      if (it.type === 'rung') {
+        appear = smooth((t - (TL.rungIn + Math.abs(it.u - 0.5) * 360)) / 420);
+        if (appear <= 0) continue;
+        m = smooth(clamp((front - it.u) / 0.22));
+        ca = mix(C.blue, C.teal, m);
+        cb = mix(C.red, C.mint, m);
+        al = appear * st.alpha * (0.24 + 0.10 * (1 - Math.abs(it.a.depth))) * fadeOut;
+        grad = ctx.createLinearGradient(it.a.x, it.a.y, it.b.x, it.b.y);
+        grad.addColorStop(0, rgba(ca, al));
+        grad.addColorStop(0.5, rgba(mix(ca, cb, 0.5), al * 0.72));
+        grad.addColorStop(1, rgba(cb, al));
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6 * st.scale * (0.8 + 0.35 * (1 - Math.abs(it.a.depth)));
+        ctx.beginPath(); ctx.moveTo(it.a.x, it.a.y); ctx.lineTo(it.b.x, it.b.y); ctx.stroke();
+        continue;
+      }
+
+      /* 분자 구체 */
+      var d = it.d, Pp = it.P, T = Pp.T, p = Pp.p;
+
+      /* 비행 궤적 잔상 (시간차 샘플링 — 정지 프레임에서도 동일하게 재현) */
+      if (p > 0.02 && p < 1) {
+        var trailA = Math.pow(1 - p, 1.4) * 0.55 * fadeOut;
+        var prev = null;
+        for (var s2 = 0; s2 <= 4; s2++) {
+          var q = dotPos(d, Math.max(0, t - s2 * 16));
+          if (s2 === 0) { prev = q; continue; }
+          ctx.beginPath();
+          ctx.moveTo(prev.x, prev.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = rgba(d.base, trailA * (1 - s2 * 0.19));
+          ctx.lineWidth = Math.max(0.5, baseR * 0.75 * (1 - s2 * 0.18));
+          ctx.stroke();
+          prev = q;
+        }
+      }
+
+      var mm = smooth(clamp((front - d.u) / 0.22));
+      var col = mix(d.base, d.targetCol, mm);
+      var near = (T.depth + 1) / 2;                    // 0(뒤) ~ 1(앞)
+      var depthA = 0.30 + 0.70 * near;                 // 뒤 alpha .30
+      var alpha = lerp(1, depthA, smooth(p)) * st.alpha * fadeOut;
+      var sizeF = lerp(1.05, 0.58 + 0.62 * near, smooth(p));
+      var rad = baseR * sizeF * st.scale * lerp(1.0, 1.08, mm);
+      var waveGlow = morphActive ? Math.exp(-Math.pow((d.u - front) / 0.07, 2)) : 0;
+      drawOrb(ctx, Pp.x, Pp.y, rad, col, alpha, waveGlow * 1.6);
+    }
+  }
+
+  /* ───────────── 재생 제어 ───────────── */
+  var t = 0, playing = false, lastTs = 0, rafId = 0, removed = false;
+
+  function teardown() {
+    if (removed) return;
+    removed = true;
+    playing = false;
+    cancelAnimationFrame(rafId);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('resize', onResize);
+    if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+    window.__cfDnaIntroPending = false;
+  }
+
+  /* ───────────── DOM 상태 + 프레임 ───────────── */
+  function render(t) {
+    if (removed) return;
+    var outP = easeInOutCubic(clamp((t - TL.out[0]) / (TL.out[1] - TL.out[0])));
+
+    if (t >= TL.out[1] - 0.5) {
+      introEl.style.opacity = '0';
+      introEl.style.pointerEvents = 'none';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      teardown();
+      return;
+    }
+    introEl.style.pointerEvents = 'auto';
+    introEl.style.opacity = String(1 - outP);
+
+    var p1 = easeOutQuart(clamp((t - TL.tag1[0]) / (TL.tag1[1] - TL.tag1[0])));
+    var p2 = easeOutQuart(clamp((t - TL.tag2[0]) / (TL.tag2[1] - TL.tag2[0])));
+    tag1El.style.opacity = String(p1);
+    tag1El.style.transform = 'translateY(' + ((1 - p1) * 14).toFixed(2) + 'px)';
+    tag1El.style.letterSpacing = lerp(0.06, -0.015, p1).toFixed(4) + 'em';
+    tag1El.style.filter = p1 < 0.995 ? 'blur(' + ((1 - p1) * 6).toFixed(2) + 'px)' : 'none';
+    tag2El.style.opacity = String(p2);
+    tag2El.style.transform = 'translateY(' + ((1 - p2) * 22).toFixed(2) + 'px) scale(' + lerp(0.94, 1, p2).toFixed(4) + ')';
+    tag2El.style.filter = p2 < 0.995 ? 'blur(' + ((1 - p2) * 8).toFixed(2) + 'px)' : 'none';
+
+    var skipA = clamp((t - 160) / 320) * (1 - clamp((t - TL.out[0]) / 250));
+    skipBtn.style.opacity = String(skipA);
+    skipBtn.style.pointerEvents = skipA > 0.1 ? 'auto' : 'none';
+    skipBtn.disabled = skipA <= 0.1;
+
+    drawFrame(t, outP);
+  }
+
+  function tick(ts) {
+    if (!playing || removed) return;
+    if (!lastTs) lastTs = ts;
+    t += Math.min(60, ts - lastTs);
+    lastTs = ts;
+    if (t >= DUR) {
+      t = DUR;
+      playing = false;
+      render(t);
+      return;
+    }
+    render(t);
+    if (!removed) rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (removed) return;
+    if (t >= DUR) t = 0;
+    playing = true;
+    lastTs = 0;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* 건너뛰기: 페이드아웃 구간으로 바로 이동 → 약 0.4초 부드럽게 사라진 뒤 DOM에서 제거 */
+  function skip() {
+    if (removed) return;
+    if (t < TL.out[0]) {
+      t = TL.out[0];
+      lastTs = 0;
+      if (!playing) play();
+    }
+  }
+
+  function onKeyDown(e) {
+    if (removed) return;
+    if (e.key === 'Escape' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      skip();
+    }
+  }
+
+  function onResize() {
+    if (removed) return;
+    buildGeometry();
+    initScene();
+    render(t);
+  }
+
+  window.__carefitIntro = {
+    duration: DUR,
+    timeline: TL,
+    skip: skip,
+    get time() { return t; },
+    get active() { return !removed; }
+  };
+
+  skipBtn.addEventListener('click', function () { skip(); });
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('resize', onResize);
+
+  /* ───────────── 부트 ───────────── */
+  try {
+    buildGeometry();
+    initScene();
+    render(0);
+    play();
+  } catch (err) {
+    teardown();
+  }
+})();
 </script>
 </body>
 </html>
