@@ -1583,6 +1583,9 @@
   .cf-pin.tier-clinic::after { border-top-color: #D97706; }
   .cf-pin.tier-special .cf-pin-bubble { background: #7C3AED; box-shadow: 0 3px 10px rgba(124, 58, 237, .42), 0 1px 2px rgba(0, 0, 0, .22); }
   .cf-pin.tier-special::after { border-top-color: #7C3AED; }
+
+  .map-preview .map-legend { top: 38px; left: auto; right: 8px; max-width: 64%; padding: 4px 6px; font-size: 9px; gap: 2px 6px; border-radius: 8px; background: rgba(255, 255, 255, .94); }
+  .map-preview .map-legend .tier-dot { width: 6px; height: 6px; }
 </style>
 <!-- SEO 기본 메타 (커스텀 도메인 care-fithealth.com 기준 · GitHub Pages 호스팅) -->
 <meta name="description" content="케어핏 - 수도권 건강검진 94곳 비교·국가검진 항목 조회. 서울·경기·인천 94개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 2026-12-24 공식 홈페이지 기준으로 정리했어요. 광고·제휴가 아닙니다." />
@@ -3557,6 +3560,13 @@
       <div class="map-preview" id="mapPreview" role="button" tabindex="0" aria-label="지도에서 검진센터 보기">
         <div class="map-preview-canvas" id="mapPreviewMap" aria-hidden="true"></div>
         <span class="map-preview-count" id="mapPreviewCount">94곳</span>
+        <div class="map-legend map-legend-preview" role="note" aria-label="기관 등급별 지도 핀 색상 안내">
+          <span class="map-legend-item"><i class="tier-dot" style="background:#1D4ED8"></i>대학병원급</span>
+          <span class="map-legend-item"><i class="tier-dot" style="background:#0A6C6E"></i>종합병원급</span>
+          <span class="map-legend-item"><i class="tier-dot" style="background:#059669"></i>병원급</span>
+          <span class="map-legend-item"><i class="tier-dot" style="background:#D97706"></i>의원급</span>
+          <span class="map-legend-item"><i class="tier-dot" style="background:#7C3AED"></i>전문기관</span>
+        </div>
         <span class="map-preview-pill">🗺️ 지도로 보기</span>
       </div>
       <div class="results-layout">
