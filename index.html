@@ -1477,6 +1477,8 @@
      · 모바일(<1024px): 상단 미리보기 지도 + 전체 화면 지도 보기/목록 보기
      · 핀 색: 케어핏 딥틸 #0A6C6E (활성/호버 시 확대 + 링)
      ══════════════════════════════════════════════════════════════ */
+  /* body의 overflow-x: hidden은 position: sticky를 무력화하므로 clip으로 대체(가로 넘침만 잘라냄) */
+  body { overflow-x: clip; }
   .map-preview { display: none; position: relative; isolation: isolate; height: 168px; margin: 12px 0 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft); background: #E8EEEE; box-shadow: var(--shadow-sm); cursor: pointer; }
   .map-preview-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .map-preview-count { position: absolute; top: 10px; left: 10px; z-index: 5; height: 24px; padding: 0 9px; border-radius: 999px; background: #0A6C6E; color: #FFFFFF; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: -.01em; box-shadow: 0 2px 8px rgba(10,108,110,.35); }
