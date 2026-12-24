@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>케어핏 - 전국 건강검진 비교</title>
+    <title>케어핏 - 서울 건강검진 41곳 비교</title>
     <link>https://care-fithealth.com/</link>
     <atom:link href="https://care-fithealth.com/rss.xml" rel="self" type="application/rss+xml" />
-    <description>전국 건강검진 비교·국가검진 항목 조회 안내. 현재 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했고, 다른 지역도 차례로 확대 중입니다.</description>
+    <description>서울 건강검진 41곳 비교·국가검진 항목 조회 안내. 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했으며, 다른 지역은 순차 확대 예정입니다.</description>
     <language>ko</language>
     <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://care-fithealth.com/og-image.png</url>
-      <title>케어핏 - 전국 건강검진 비교</title>
+      <title>케어핏 - 서울 건강검진 41곳 비교</title>
       <link>https://care-fithealth.com/</link>
     </image>
     <item>
-      <title>케어핏 - 전국 건강검진 비교 · 서울 41곳 가격·국가검진 항목</title>
+      <title>케어핏 - 서울 건강검진 41곳 비교 · 가격·국가검진 항목</title>
       <link>https://care-fithealth.com/</link>
       <guid isPermaLink="true">https://care-fithealth.com/</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
