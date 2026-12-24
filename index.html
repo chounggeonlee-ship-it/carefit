@@ -96,9 +96,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
     gap: 12px;
+    min-width: 0;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; border: none; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-width: 0; border-radius: 12px; }
+  .brand-text { min-width: 0; text-align: left; }
   .brand-mark {
     width: 36px;
     height: 36px;
@@ -1285,16 +1288,29 @@
 
   /* ── 컴팩트 헤더 ─────────────────────────────── */
   .topbar { background: var(--surface); border-bottom: 1px solid var(--line-soft); padding: calc(9px + var(--safe-t)) 16px 9px; }
-  .topbar-inner { gap: 10px; }
-  .brand { gap: 9px; min-width: 0; }
+  .topbar-inner { gap: 10px; flex-wrap: nowrap; min-width: 0; }
+  .brand { gap: 9px; min-width: 0; flex: 0 1 auto; }
+  .brand:hover .brand-name { color: var(--brand); }
+  .brand:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
   .brand-name { font-size: 18px; }
   .brand-sub { font-size: 12px; color: var(--ink-3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .info-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .info-badge { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; overflow: hidden; }
+  .info-badge-short { display: none; }
+  @media (max-width: 1279px) {
+    .info-badge-full { display: none; }
+    .info-badge-short { display: inline; }
+  }
+  @media (max-width: 520px) {
+    .info-badge-full, .info-badge-short { display: none; }
+    .info-badge { padding: 0 9px; }
+  }
   .info-badge:active { transform: scale(.97); }
   .info-badge svg { color: var(--brand); flex-shrink: 0; }
-  .top-nav { display: none; align-items: center; gap: 2px; margin-left: auto; }
-  .top-nav .nav-link { border: none; background: none; padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; color: var(--ink-2); cursor: pointer; }
+  .top-nav { display: none; align-items: center; gap: 0; margin-left: auto; flex: 0 0 auto; }
+  .top-nav .nav-link { border: none; background: none; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+  @media (min-width: 1280px) { .top-nav .nav-link { padding: 10px 14px; font-size: 14px; } }
+  @media (max-width: 1100px) and (min-width: 960px) { .top-nav .nav-link { padding: 10px 8px; font-size: 13px; } }
   .top-nav .nav-link:hover { background: var(--surface-2); color: var(--ink); }
   .top-nav .nav-link.active { background: var(--brand-soft); color: var(--brand); }
 
@@ -1477,6 +1493,20 @@
   .site-footer .footer-link { border: none; background: none; padding: 6px 4px; margin-top: 4px; color: var(--ink-3); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .site-footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; margin-top: 8px; }
   .site-footer a.footer-link { display: inline-block; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ── B2B 문의 탭 (2026-12-24) ─────────────────────────── */
+  #tab-b2b { max-width: 1240px; margin: 0 auto; }
+  .b2b-wrap { max-width: 900px; margin: 0 auto; padding: 8px 16px 28px; }
+  .b2b-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .b2b-card-head { display: flex; flex-direction: column; gap: 4px; }
+  .b2b-card-head strong { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+  .b2b-lead { margin: 0; font-size: 13px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+  .b2b-frame-wrap { border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .b2b-frame { display: block; width: 100%; border: 0; height: 1180px; background: var(--surface); }
+  @media (max-width: 640px) { .b2b-frame { height: 1360px; } }
+  .b2b-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .b2b-note { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.6; word-break: keep-all; }
+  .b2b-inline-link { border: none; background: none; padding: 0 2px; color: var(--brand); font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
   /* ══════════════════════════════════════════════════════════════
      2026-12-24 추가: 실제 좌표 인터랙티브 지도 (Leaflet 1.9.4 + Esri World Light Gray 타일)
@@ -3092,24 +3122,25 @@
 <div class="app">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <button type="button" class="brand" id="brandHome" aria-label="케어핏 홈으로 이동 (검색·필터 초기화)" title="처음 화면으로">
         <div class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5v14M5 12h14"/>
           </svg>
         </div>
-        <div>
+        <div class="brand-text">
           <div class="brand-name">케어핏</div>
           <div class="brand-sub">수도권 건강검진 비교 · 74곳</div>
         </div>
-      </div>
+      </button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <button type="button" class="nav-link active" data-tab-nav="explore">건강검진 찾기</button>
         <button type="button" class="nav-link" data-tab-nav="events">이벤트</button>
         <button type="button" class="nav-link" data-tab-nav="saved">관심</button>
         <button type="button" class="nav-link" data-tab-nav="guide">예약안내</button>
+        <button type="button" class="nav-link" data-tab-nav="b2b">B2B 문의</button>
       </nav>
-      <button type="button" class="info-badge" id="infoBadge" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>공식 정보 기준 · 광고 아님</span></button>
+      <button type="button" class="info-badge" id="infoBadge" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="info-badge-full">공식 정보 기준 · 광고 아님</span><span class="info-badge-short">공식 정보 기준</span></button>
     </div>
   </header>
 
@@ -6993,7 +7024,29 @@
     </div>
 
     <div class="section-note">
-      <strong style="color:var(--ink)">기업·단체 검진 문의</strong> — 임직원 단체검진·기업 검진 상담은 각 병원 공식 홈페이지나 대표번호로 안내받을 수 있어요.
+      <strong style="color:var(--ink)">기업·단체 검진 문의</strong> — 임직원 단체검진·기업 검진 상담은 각 병원 공식 홈페이지나 대표번호로 안내받을 수 있어요. <button type="button" class="b2b-inline-link" data-tab-nav="b2b">B2B 문의서 작성하기 →</button>
+    </div>
+  </section>
+
+  <section id="tab-b2b" class="hidden">
+    <div class="tab-panel-head">
+      <h1>기업·단체 건강검진(B2B) 문의</h1>
+      <p>기업·단체 건강검진 비교·도입 관련 문의를 남겨주시면 검토 후 기재하신 연락처로 답변드립니다.<br/>입력하신 내용은 외부에 공개되지 않으며 관리자에게만 전달됩니다.</p>
+    </div>
+    <div class="b2b-wrap">
+      <div class="b2b-card">
+        <div class="b2b-card-head">
+          <strong>B2B 문의서</strong>
+          <p class="b2b-lead">아래 문의서를 작성해 제출해 주세요. 회사·단체명, 담당자, 회신받을 연락처, 예상 검진 인원은 필수 항목입니다.</p>
+        </div>
+        <div class="b2b-frame-wrap">
+          <iframe class="b2b-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSejv6rAJ5MkQzcMUJb9dJZ6Oy5xODR7mqy1yj_3uGbiJJVJEw/viewform?embedded=true" title="케어핏 기업·단체 건강검진(B2B) 문의서" loading="lazy" width="100%" height="1180" frameborder="0" marginheight="0" marginwidth="0">문의서를 불러오는 중입니다…</iframe>
+        </div>
+        <div class="b2b-actions">
+          <a class="primary-btn link-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSejv6rAJ5MkQzcMUJb9dJZ6Oy5xODR7mqy1yj_3uGbiJJVJEw/viewform" target="_blank" rel="noopener noreferrer">새 창에서 문의서 열기 ↗</a>
+        </div>
+        <p class="b2b-note">※ 작성하신 내용은 문의 접수 및 회신 목적으로만 이용하며, 회신 완료 후 1년 내 파기합니다.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -7006,6 +7059,7 @@
         <a class="footer-link" href="./privacy.html">개인정보처리방침</a>
         <a class="footer-link" href="./terms.html">이용약관</a>
         <button type="button" class="footer-link" data-corr-open>정보 수정 요청</button>
+        <button type="button" class="footer-link" data-tab-nav="b2b">B2B 문의</button>
       </nav>
     </footer>
   </div>
@@ -12485,19 +12539,20 @@ function renderEvents() {
   applyEventFilters();
 }
 
-function switchTab(tab) {
+function switchTab(tab, opts) {
   state.tab = tab;
   document.getElementById("tab-explore").classList.toggle("hidden", tab !== "explore");
   document.getElementById("tab-events").classList.toggle("hidden", tab !== "events");
   document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
   document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
+  document.getElementById("tab-b2b").classList.toggle("hidden", tab !== "b2b");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.tabNav === tab));
+  document.querySelectorAll(".top-nav .nav-link").forEach(b => b.classList.toggle("active", b.dataset.tabNav === tab));
   renderCompareBar();
   syncUrlState();
   document.body.classList.toggle("tab-explore-on", tab === "explore");
   if (tab === "explore") cfMapRefresh();
-  window.scrollTo({ top: 0, behavior: "instant" });
+  if (!opts || opts.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // ── URL 쿼리스트링 공유 (?region=gangnam&gu=강남구&type=종합검진&price=u50&theme=colon&sort=info&tab=explore&cmp=id1,id2) ──
@@ -12556,7 +12611,7 @@ function readUrlState() {
     const q = p.get("q");
     if (q) { state.query = q; if (searchInput) searchInput.value = q; }
     const tab = p.get("tab");
-    if (tab && ["explore", "events", "saved", "guide"].indexOf(tab) !== -1) state.tab = tab;
+    if (tab && ["explore", "events", "saved", "guide", "b2b"].indexOf(tab) !== -1) state.tab = tab;
     const cmp = p.get("cmp");
     if (cmp) {
       const valid = exploreCards.map(c => c.dataset.center);
@@ -12790,7 +12845,28 @@ document.getElementById("resetFilters").onclick = () => {
   cfTrack("filter_use", { filter: "reset", value: "1" });
   renderAll();
 };
-document.querySelectorAll(".nav-btn, .nav-link").forEach(b => b.onclick = () => switchTab(b.dataset.tab || b.dataset.tabNav));
+document.querySelectorAll(".nav-btn, .nav-link, [data-tab-nav]").forEach(b => b.onclick = () => switchTab(b.dataset.tab || b.dataset.tabNav));
+
+// ── 좌측 상단 로고 클릭 → 검색·필터 초기화 후 처음 화면(건강검진 찾기)으로 ──
+const brandHomeEl = document.getElementById("brandHome");
+if (brandHomeEl) brandHomeEl.onclick = () => {
+  state.sido = "all";
+  state.region = "all";
+  state.gu = "전체";
+  state.clinic = FILTER_DEFAULTS.clinic;
+  state.type = FILTER_DEFAULTS.type;
+  state.price = FILTER_DEFAULTS.price;
+  state.theme = null;
+  state.sort = "info";
+  state.query = "";
+  shownCount = PAGE_SIZE;
+  if (searchInput) searchInput.value = "";
+  if (sortSelect) sortSelect.value = "info";
+  cfTrack("brand_home", { from: state.tab });
+  renderAll();
+  switchTab("explore", { scroll: false });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 document.getElementById("detailBackdrop").addEventListener("click", (e) => {
   if (e.target.id === "detailBackdrop") closeDetail();
 });
