@@ -15793,8 +15793,8 @@ const CF_TILES = {
 const cfMapState = { main: null, preview: null, mainEl: null, prevEl: null, markers: {}, previewMarkers: {}, activeId: null, hoverId: null, visibleIds: [], fitTimer: null, panTimer: null, skipFit: false, resizeTimer: null };
 
 function cfMapAddTiles(map) {
-  const base = L.tileLayer(CF_TILES.esriBase, { maxZoom: 16, maxNativeZoom: 16, attribution: CF_TILES.attrEsri });
-  const ref = L.tileLayer(CF_TILES.esriRef, { maxZoom: 16, maxNativeZoom: 16 });
+  const base = L.tileLayer(CF_TILES.esriBase, { maxZoom: 16, maxNativeZoom: 13, attribution: CF_TILES.attrEsri });
+  const ref = L.tileLayer(CF_TILES.esriRef, { maxZoom: 16, maxNativeZoom: 13 });
   const group = L.layerGroup([base, ref]).addTo(map);
   let level = 0;
   base.on("tileerror", () => {
