@@ -1590,6 +1590,60 @@
   .map-preview .map-legend { top: 8px; left: auto; right: 8px; max-width: calc(100% - 74px); flex-wrap: nowrap; overflow: hidden; padding: 3px 6px; font-size: 8.5px; gap: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .95); }
   .map-preview .map-legend .tier-dot { width: 5px; height: 5px; }
   .map-preview .map-legend-item { gap: 2px; }
+
+  /* ══════════════════ 케어핏 DNA 이중나선 인트로 오버레이 (본문은 그대로 렌더 — SEO·CLS 0) ══════════════════ */
+  .cf-dna-intro {
+    position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+    background:
+      radial-gradient(1000px 620px at 50% 42%, #FFFFFF 0%, rgba(255, 255, 255, 0) 62%),
+      radial-gradient(900px 600px at 10% 6%, rgba(37, 99, 235, 0.075), transparent 60%),
+      radial-gradient(900px 620px at 90% 94%, rgba(45, 212, 191, 0.11), transparent 62%),
+      #F5FAF9;
+    will-change: opacity;
+  }
+  .cf-dna-intro::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(10, 108, 110, 0.10) 1px, transparent 1.3px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
+    mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
+  }
+  #cf-dna-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .cf-dna-tagline {
+    position: absolute; left: 0; right: 0; top: 63.5%; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    text-align: center; pointer-events: none; padding: 0 16px;
+  }
+  .cf-dna-tag-line1 {
+    font-size: clamp(18px, 2.05vw, 30px); font-weight: 600; color: #2E5659;
+    letter-spacing: -0.015em; line-height: 1.35; opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .cf-dna-tag-line2 { opacity: 0; line-height: 1; will-change: transform, opacity, filter; }
+  .cf-dna-tag-brand {
+    display: inline-block;
+    font-size: clamp(56px, 7.4vw, 108px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.08;
+    padding: 0 8px 8px;
+    background: linear-gradient(118deg, #07595B 0%, #0A6C6E 30%, #14B8A6 70%, #2DD4BF 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 12px 26px rgba(10, 108, 110, 0.18));
+  }
+  .cf-dna-skip {
+    position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 30px); z-index: 5;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid rgba(10, 108, 110, 0.22); background: rgba(255, 255, 255, 0.74);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #0A6C6E; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    font-family: inherit; -webkit-appearance: none; appearance: none;
+    cursor: pointer; box-shadow: 0 6px 18px rgba(10, 42, 46, 0.08); opacity: 0;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .cf-dna-skip:hover { background: #fff; transform: translateY(-1px); }
+  @media (max-width: 560px) {
+    .cf-dna-tagline { top: 64%; }
+  }
 </style>
 <!-- SEO 기본 메타 (커스텀 도메인 care-fithealth.com 기준 · GitHub Pages 호스팅) -->
 <meta name="description" content="케어핏 - 수도권 건강검진 94곳 비교·국가검진 항목 조회. 서울·경기·인천 94개 검진센터의 공개 가격·이벤트·운영시간·공식 예약 링크를 2026-12-24 공식 홈페이지 기준으로 정리했어요. 광고·제휴가 아닙니다." />
@@ -3465,60 +3519,6 @@
  ]
 }
 </script>
-
-  /* ══════════════════ 케어핏 DNA 이중나선 인트로 오버레이 (본문은 그대로 렌더 — SEO·CLS 0) ══════════════════ */
-  .cf-dna-intro {
-    position: fixed; inset: 0; z-index: 9999; overflow: hidden;
-    background:
-      radial-gradient(1000px 620px at 50% 42%, #FFFFFF 0%, rgba(255, 255, 255, 0) 62%),
-      radial-gradient(900px 600px at 10% 6%, rgba(37, 99, 235, 0.075), transparent 60%),
-      radial-gradient(900px 620px at 90% 94%, rgba(45, 212, 191, 0.11), transparent 62%),
-      #F5FAF9;
-    will-change: opacity;
-  }
-  .cf-dna-intro::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(10, 108, 110, 0.10) 1px, transparent 1.3px);
-    background-size: 30px 30px;
-    -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
-    mask-image: radial-gradient(circle at 50% 44%, #000 0%, transparent 76%);
-  }
-  #cf-dna-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-  .cf-dna-tagline {
-    position: absolute; left: 0; right: 0; top: 63.5%; z-index: 2;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    text-align: center; pointer-events: none; padding: 0 16px;
-  }
-  .cf-dna-tag-line1 {
-    font-size: clamp(18px, 2.05vw, 30px); font-weight: 600; color: #2E5659;
-    letter-spacing: -0.015em; line-height: 1.35; opacity: 0;
-    will-change: transform, opacity, filter;
-  }
-  .cf-dna-tag-line2 { opacity: 0; line-height: 1; will-change: transform, opacity, filter; }
-  .cf-dna-tag-brand {
-    display: inline-block;
-    font-size: clamp(56px, 7.4vw, 108px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.08;
-    padding: 0 8px 8px;
-    background: linear-gradient(118deg, #07595B 0%, #0A6C6E 30%, #14B8A6 70%, #2DD4BF 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    filter: drop-shadow(0 12px 26px rgba(10, 108, 110, 0.18));
-  }
-  .cf-dna-skip {
-    position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 30px); z-index: 5;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 16px; border-radius: 999px;
-    border: 1px solid rgba(10, 108, 110, 0.22); background: rgba(255, 255, 255, 0.74);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    color: #0A6C6E; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
-    font-family: inherit; -webkit-appearance: none; appearance: none;
-    cursor: pointer; box-shadow: 0 6px 18px rgba(10, 42, 46, 0.08); opacity: 0;
-    transition: background 0.15s, transform 0.15s;
-  }
-  .cf-dna-skip:hover { background: #fff; transform: translateY(-1px); }
-  @media (max-width: 560px) {
-    .cf-dna-tagline { top: 64%; }
-  }
 </head>
 <body>
 <!-- ═══════════ 케어핏 DNA 인트로 오버레이 (본문 .app 은 숨기지 않고 그대로 렌더 · 탭 세션당 1회 · ?intro=1 강제 재생) ═══════════ -->
