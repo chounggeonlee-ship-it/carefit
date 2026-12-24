@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>케어핏 - 전국 건강검진 비교</title>
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
 <style>
   :root {
     --bg: #F2F7F6;
@@ -1469,6 +1470,92 @@
   .hero-head .hero-sub { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
   .site-footer .footer-note { margin: 0 0 4px; }
   .site-footer .footer-link { border: none; background: none; padding: 6px 4px; margin-top: 4px; color: var(--ink-3); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-24 추가: 실제 좌표 인터랙티브 지도 (Leaflet 1.9.4 + CartoDB Positron)
+     · 데스크톱(>=1024px): 좌측 카드 목록 + 우측 고정 지도(스플릿)
+     · 모바일(<1024px): 상단 미리보기 지도 + 전체 화면 지도 보기/목록 보기
+     · 핀 색: 케어핏 딥틸 #0A6C6E (활성/호버 시 확대 + 링)
+     ══════════════════════════════════════════════════════════════ */
+  .map-preview { display: none; position: relative; isolation: isolate; height: 168px; margin: 12px 0 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft); background: #E8EEEE; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .map-preview-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .map-preview-count { position: absolute; top: 10px; left: 10px; z-index: 5; height: 24px; padding: 0 9px; border-radius: 999px; background: #0A6C6E; color: #FFFFFF; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: -.01em; box-shadow: 0 2px 8px rgba(10,108,110,.35); }
+  .map-preview-pill { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--surface); color: #0A6C6E; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.24); white-space: nowrap; }
+  .map-preview.is-empty { display: none; }
+
+  .map-panel { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .map-panel-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); }
+  .map-panel-head strong { font-size: 14px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+  .map-panel-count { font-size: 12px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .map-canvas { position: relative; z-index: 0; flex: 1 1 auto; width: 100%; min-height: 240px; background: #E8EEEE; }
+  .map-preview-canvas .leaflet-control-attribution { font-size: 9px; line-height: 1.3; padding: 0 4px; background: rgba(255,255,255,.72); }
+  .map-canvas.leaflet-container, .map-preview-canvas.leaflet-container { font-family: inherit; background: #E8EEEE; }
+
+  /* 핀: 딥틸 #0A6C6E 티어드롭 + 번호 */
+  .cf-pin-wrap { background: transparent !important; border: none !important; }
+  .cf-pin { position: relative; display: block; width: 30px; height: 38px; transform-origin: 50% 100%; transition: transform .16s ease; }
+  .cf-pin-bubble { position: absolute; left: 0; top: 0; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #0A6C6E; border: 2.5px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: -.02em; box-shadow: 0 3px 10px rgba(10,108,110,.42), 0 1px 2px rgba(0,0,0,.22); transition: background .16s ease, box-shadow .16s ease; }
+  .cf-pin::after { content: ""; position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); width: 0; height: 0; border-left: 5.5px solid transparent; border-right: 5.5px solid transparent; border-top: 9px solid #0A6C6E; }
+  .cf-pin-wrap.is-hover .cf-pin, .cf-pin-wrap.is-active .cf-pin { transform: scale(1.24); }
+  .cf-pin-wrap.is-hover .cf-pin-bubble, .cf-pin-wrap.is-active .cf-pin-bubble { background: #064F51; box-shadow: 0 0 0 5px rgba(10,108,110,.26), 0 8px 20px rgba(10,108,110,.5); }
+  .cf-pin-wrap.is-hover .cf-pin::after, .cf-pin-wrap.is-active .cf-pin::after { border-top-color: #064F51; }
+  #careMap.cf-map-far .cf-pin { transform: scale(.62); }
+  #careMap.cf-map-far .cf-pin-num { display: none; }
+  #careMap.cf-map-far .cf-pin-wrap.is-hover .cf-pin, #careMap.cf-map-far .cf-pin-wrap.is-active .cf-pin { transform: scale(.88); }
+  .map-preview .cf-pin { transform: scale(.55); }
+  .map-preview .cf-pin-num { display: none; }
+  .map-preview .cf-pin-wrap.is-hover .cf-pin, .map-preview .cf-pin-wrap.is-active .cf-pin { transform: scale(.8); }
+
+  /* 팝업 카드 */
+  .cf-popup .leaflet-popup-content-wrapper { border-radius: 16px; padding: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line-soft); box-shadow: 0 18px 44px rgba(7,30,32,.26); }
+  .cf-popup .leaflet-popup-content { margin: 0; width: auto !important; min-width: 216px; }
+  .cf-popup .leaflet-popup-tip { background: var(--surface); box-shadow: none; }
+  .cf-popup .leaflet-popup-close-button { top: 8px; right: 8px; width: 26px; height: 26px; font-size: 18px; line-height: 24px; color: var(--ink-3); border-radius: 8px; }
+  .cf-pop { padding: 13px 14px 12px; }
+  .cf-pop-name { margin: 0 0 3px; padding-right: 18px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+  .cf-pop-meta { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .cf-pop-price { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+  .cf-pop-price span { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-left: 4px; }
+  .cf-pop-price.none { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+  .cf-pop-actions { display: flex; gap: 6px; }
+  .cf-pop-open { flex: 1 1 auto; height: 38px; padding: 0 12px; border: none; border-radius: 10px; background: #0A6C6E; color: #FFFFFF; font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer; }
+  .cf-pop-open:active { transform: scale(.97); }
+  .cf-pop-dir { flex: 0 0 auto; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) !important; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; text-decoration: none !important; white-space: nowrap; }
+  .cf-pop-dir:hover { border-color: #0A6C6E; color: #0A6C6E !important; }
+
+  .card.map-active { border-color: #0A6C6E; box-shadow: 0 0 0 2px #0A6C6E, var(--shadow-md); }
+
+  /* 모바일 하단 플로팅 토글 (🗺️ 지도 보기 ↔ 📋 목록 보기) */
+  .map-toggle-pill { display: none; position: fixed; left: 50%; bottom: calc(82px + var(--safe-b)); transform: translateX(-50%); z-index: 35; height: 44px; padding: 0 18px; border: none; border-radius: 999px; background: #0A6C6E; color: #FFFFFF; font-size: 13.5px; font-weight: 800; font-family: inherit; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 10px 26px rgba(10,108,110,.42); cursor: pointer; }
+  .map-toggle-pill:active { transform: translateX(-50%) scale(.97); }
+  body.has-compare .map-toggle-pill { bottom: calc(140px + var(--safe-b)); }
+  body.map-open .map-toggle-pill { display: inline-flex !important; z-index: 1300; bottom: calc(22px + var(--safe-b)); }
+
+  @media (max-width: 1023px) {
+    body.tab-explore-on .map-toggle-pill { display: inline-flex; }
+    .map-preview { display: block; }
+    .map-panel { display: none; }
+    body.map-open { overflow: hidden; }
+    body.map-open .map-panel { display: flex; position: fixed; inset: 0; z-index: 1200; border: none; border-radius: 0; box-shadow: none; }
+    body.map-open .map-panel-head { padding: calc(10px + var(--safe-t)) 16px 10px; }
+    body.map-open .map-canvas { min-height: 0; }
+  }
+  @media (min-width: 1024px) {
+    .results-layout { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .results-list { min-width: 0; }
+    .results-list .grid { grid-template-columns: 1fr; }
+    .map-panel { position: sticky; top: 66px; height: calc(100vh - 86px); min-height: 480px; }
+    .map-panel .map-canvas { min-height: 0; }
+    .map-preview { display: none !important; }
+    .map-toggle-pill { display: none !important; }
+  }
+  @media (min-width: 1200px) {
+    .results-layout { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 18px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .map-canvas, .map-preview, .map-canvas.leaflet-container, .map-preview-canvas.leaflet-container { background: #182426; }
+    .map-canvas .leaflet-tile-pane, .map-preview-canvas .leaflet-tile-pane { filter: brightness(.84) saturate(.88); }
+  }
 </style>
 <!-- SEO 기본 메타 (커스텀 도메인 care-fithealth.com 기준 · GitHub Pages 호스팅) -->
 <meta name="description" content="케어핏 - 전국 건강검진 비교. 건강검진 비교와 국가검진 항목 조회를 한곳에서 — 현재 서울 41개 검진센터의 공개 가격·이벤트·공식 예약 링크를 2026-12-24 공식 홈페이지 기준으로 정리했고, 서울건강검진 전 지역과 다른 지역까지 차례로 넓혀 가요. 광고·제휴 아님." />
@@ -2409,7 +2496,7 @@
         <button type="button" class="reset-text hidden" id="resetFilters">초기화</button>
       </div>
       <div class="list-meta">
-        <div class="list-count"><strong>총 <span id="resultCount">41</span>곳</strong><span class="meta-sep" aria-hidden="true">·</span><span class="meta-src">2026-12-23 공식 홈페이지 기준</span></div>
+        <div class="list-count"><strong><span id="resultCount">41</span>곳 표시 중</strong><span class="meta-sep" aria-hidden="true">·</span><span class="meta-src">2026-12-23 공식 홈페이지 기준</span></div>
         <select id="sortSelect" class="sort-select" aria-label="정렬">
           <option value="info">정보 공개순</option>
           <option value="low">가격 낮은순</option>
@@ -2419,6 +2506,13 @@
     </div>
 
     <div class="content">
+      <div class="map-preview" id="mapPreview" role="button" tabindex="0" aria-label="지도에서 검진센터 보기">
+        <div class="map-preview-canvas" id="mapPreviewMap" aria-hidden="true"></div>
+        <span class="map-preview-count" id="mapPreviewCount">41곳</span>
+        <span class="map-preview-pill">🗺️ 지도로 보기</span>
+      </div>
+      <div class="results-layout">
+      <div class="results-list">
       <div class="grid" id="centerGrid">
 <article class="card" data-center="bumin-magok" data-index="0" data-region="gangseo" data-gu="강서구" data-district="마곡" data-clinic="의원" data-types="종합검진|특화검진" data-min="650000" data-max="7000000" data-mid="1" data-themes="colon,mri,weekend,stay" data-name="부민 프레스티지 라이프케어센터 마곡" data-search="부민 프레스티지 라이프케어센터 마곡 부민 프레스티지 마곡 마곡 의원 서울 강서구 공항대로 165 원그로브 d동 4층 마곡 · 공항대로 165 원그로브 d동 4층 2,670평 규모 원그로브 d동 4층 단일 층 · mri·ct 등 영상장비 총 10대(스마트 스피드 mri) · 내시경 검사실 12개·회복 병상 32개 · 로슈 tla 자동화 검체 분석 · ai 채혈·당일 결과 상담 · 프라이빗 개인 룸(프레스티지) · vip 숙박 공간(침대·샤워실·사우나) · 검진 일부로 식사 제공 종합검진 특화검진 2,700평 단일층 당일 결과 상담 프라이빗 룸 숙박 검진 남 65만원~ · 여 75만원~ 베이직 흉부 x선·안압/안저·골밀도·심전도, 갑상선·상복부·하복부 초음파, 기본 혈액·소변, 여성 자궁경부암·유방촬영 + 선택검사 1개(가스트로패널, 위내시경, 경동맥 초음파, 뇌/폐/경추/요추 ct, 복부비만 ct 등) 수면 내시경 진행 시 수면 비용 별도 프리미엄 기본 검사 + 호르몬·호모시스테인·nk세포활성도·경동맥 초음파, 여성 자궁경부암·유방촬영·hpv·유방 초음파 + 선택검사 3개 그룹(가스트로패널/위내시경, 자가혈 줄기세포/m2-pk/수면 대장내시경/영양수액, ct·심장 칼슘 스코어링 등 택1)  플래티넘 mri·ct 등 고사양 장비를 활용한 고급형 · 개인 전용 플래티넘 룸 · 자가혈 줄기세포·호르몬·nk세포활성도·경동맥 초음파·여성 검사 + 선택검사 4개 그룹(내시경, mri/mra, ct 등)  프레스티지 프라이빗 개인 룸에서 검사·상담(ct·mri 제외), 침실·샤워실·어메니티·럭셔리 다이닝, 공항 픽업(요청 시 추가부담금) · 선택검사 6개 그룹(위내시경, 수면 대장내시경, 뇌·경추·요추·췌장 mri·뇌혈관·경동맥 mra, 심장 칼슘 스코어링·폐 ct, mast 알레르기·고압산소, 자가혈 줄기세포·전장 유전체 검사) 숙박검진 시 남 420만원 / 여 440만원 시그니처 전담 의료진 패스트 트랙 · 전장 유전체 검사(이노크라스) · 자가혈 줄기세포 주사 · 뇌 mri+mra · 경동맥 mra · 폐 ct · 췌장 mri · 경추·요추 mri · 수면 위·대장내시경 · mast 알레르기 검사 · 프라이빗 룸·럭셔리 다이닝 자가혈 줄기세포 검사 mct 진행 시 30만원 추가" data-open="bumin-magok">
       <div class="card-row1">
@@ -3041,6 +3135,57 @@
         <h3>조건에 맞는 검진센터가 없어요</h3>
         <p>필터를 초기화하거나 검색어를 바꿔 보세요.</p>
       </div>
+      </div><!-- /.results-list -->
+
+      <aside class="map-panel" id="mapPanel" aria-label="서울 검진센터 지도">
+        <div class="map-panel-head">
+          <strong>지도에서 찾기</strong>
+          <span class="map-panel-count" id="mapCount">41곳</span>
+        </div>
+        <div class="map-canvas" id="careMap"></div>
+        <template class="cf-pop-tpl" data-pop="bumin-magok"><div class="cf-pop"><p class="cf-pop-name">부민 프레스티지 라이프케어센터 마곡</p><p class="cf-pop-meta">강서구 마곡 · 의원</p><p class="cf-pop-price">남 65만원~<span>여 75만원~</span></p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="bumin-magok">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%B6%80%EB%AF%BC%20%ED%94%84%EB%A0%88%EC%8A%A4%ED%8B%B0%EC%A7%80%20%EB%9D%BC%EC%9D%B4%ED%94%84%EC%BC%80%EC%96%B4%EC%84%BC%ED%84%B0%20%EB%A7%88%EA%B3%A1%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20165%20%EC%9B%90%EA%B7%B8%EB%A1%9C%EB%B8%8C%20D%EB%8F%99%204%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="ewha-seoul"><div class="cf-pop"><p class="cf-pop-name">이대서울병원 웰니스 건강증진센터</p><p class="cf-pop-meta">강서구 마곡 · 병원·종합</p><p class="cf-pop-price">63만원~</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="ewha-seoul">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%9D%B4%EB%8C%80%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90%20%EC%9B%B0%EB%8B%88%EC%8A%A4%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20260%20C%EA%B4%80%203%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="wellton"><div class="cf-pop"><p class="cf-pop-name">웰튼병원 내과·건강검진센터</p><p class="cf-pop-meta">강서구 마곡 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="wellton">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%9B%B0%ED%8A%BC%EB%B3%91%EC%9B%90%20%EB%82%B4%EA%B3%BC%C2%B7%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%995%EB%A1%9C%2022" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="bumin-seoul"><div class="cf-pop"><p class="cf-pop-name">서울부민병원 부민 라이프케어센터 서울</p><p class="cf-pop-meta">강서구 등촌 · 병원·종합</p><p class="cf-pop-price">25만원~</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="bumin-seoul">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%B6%80%EB%AF%BC%EB%B3%91%EC%9B%90%20%EB%B6%80%EB%AF%BC%20%EB%9D%BC%EC%9D%B4%ED%94%84%EC%BC%80%EC%96%B4%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20389" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="songdo"><div class="cf-pop"><p class="cf-pop-name">강서송도병원 종합건강검진센터</p><p class="cf-pop-meta">강서구 등촌 · 병원·종합</p><p class="cf-pop-price">남 30만원~<span>여 35만원~</span></p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="songdo">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%95%EC%84%9C%EC%86%A1%EB%8F%84%EB%B3%91%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20315%20%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%8B%88%EC%96%B4%EA%B0%95%EC%84%9C%ED%83%80%EC%9B%8C%20%28%EB%93%B1%EC%B4%8C%EB%8F%99%20669-1%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kahp-seoulwest"><div class="cf-pop"><p class="cf-pop-name">한국건강관리협회 서울서부지부 (메디체크)</p><p class="cf-pop-meta">강서구 화곡 · 전문기관</p><p class="cf-pop-price">남 38만원대~<span>여 43만원대~</span></p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kahp-seoulwest">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EA%B4%80%EB%A6%AC%ED%98%91%ED%9A%8C%20%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B6%80%20%28%EB%A9%94%EB%94%94%EC%B2%B4%ED%81%AC%29%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%ED%99%94%EA%B3%A1%EB%A1%9C%20335%20%28%ED%99%94%EA%B3%A16%EB%8F%99%201097%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="mizmedi"><div class="cf-pop"><p class="cf-pop-name">미즈메디병원 국민건강검진센터</p><p class="cf-pop-meta">강서구 내발산 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="mizmedi">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%AF%B8%EC%A6%88%EB%A9%94%EB%94%94%EB%B3%91%EC%9B%90%20%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B0%95%EC%84%9C%EB%A1%9C%20295" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="centralmedicare"><div class="cf-pop"><p class="cf-pop-name">서울센트럴메디케어의원 건강검진센터</p><p class="cf-pop-meta">강서구 마곡 · 의원</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="centralmedicare">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%84%BC%ED%8A%B8%EB%9F%B4%EB%A9%94%EB%94%94%EC%BC%80%EC%96%B4%EC%9D%98%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%998%EB%A1%9C5%EA%B8%B8%2011%2C%203%EC%B8%B5%20%EC%A0%84%EC%B8%B5%20%28%EB%A7%88%EA%B3%A1%EB%8F%99%2C%20%EB%A7%88%EA%B3%A1%ED%8C%8C%EC%9D%B8%EC%8A%A4%ED%80%98%EC%96%B4%20%E2%85%A2%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="magoksky"><div class="cf-pop"><p class="cf-pop-name">마곡스카이내과의원</p><p class="cf-pop-meta">강서구 마곡 · 의원</p><p class="cf-pop-price">15만원~</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="magoksky">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%A7%88%EA%B3%A1%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%96%91%EC%B2%9C%EB%A1%9C30%EA%B8%B8%20123-28%2C%203%EC%B8%B5%20301%ED%98%B8%20%28%EB%A7%88%EA%B3%A1%EB%8F%99%2C%20%EB%A7%88%EA%B3%A1NH%ED%83%80%EC%9B%8C%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="vita-internal"><div class="cf-pop"><p class="cf-pop-name">비타내과의원 종합검진센터</p><p class="cf-pop-meta">강서구 마곡 · 의원</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="vita-internal">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%B9%84%ED%83%80%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%996%EB%A1%9C%2069%2C%204%EC%B8%B5%20%28%EB%A7%88%EA%B3%A1%EB%8F%99%2C%20%EC%84%B8%EC%9B%80%EB%B9%8C%EB%94%A9%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="seoulhim"><div class="cf-pop"><p class="cf-pop-name">서울힘내과의원 건강검진센터</p><p class="cf-pop-meta">강서구 가양 · 의원</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="seoulhim">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%9E%98%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%96%91%EC%B2%9C%EB%A1%9C%20461%2C%20%EC%A3%BC%EC%98%81%EB%B9%8C%EB%94%A9%202%EC%B8%B5%20201%ED%98%B8%20%28%EA%B0%80%EC%96%91%EB%8F%99%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="seran"><div class="cf-pop"><p class="cf-pop-name">세란내과의원</p><p class="cf-pop-meta">강서구 화곡 · 의원</p><p class="cf-pop-price">20만원~</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="seran">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%B8%EB%9E%80%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%ED%99%94%EA%B3%A1%EB%A1%9C%20346%2C%20%EA%B7%80%EB%9A%9C%EB%9D%BC%EB%AF%B8%ED%99%88%EC%8B%9C%EC%8A%A4%ED%85%94%203%EC%B8%B5%20%28%EA%B0%95%EC%84%9C%EA%B5%AC%EC%B2%AD%EC%82%AC%EA%B1%B0%EB%A6%AC%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="samsung-seoul"><div class="cf-pop"><p class="cf-pop-name">삼성서울병원 건강의학센터</p><p class="cf-pop-meta">강남구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="samsung-seoul">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%82%BC%EC%84%B1%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%9D%98%ED%95%99%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%9D%BC%EC%9B%90%EB%A1%9C%2081%20%EC%82%BC%EC%84%B1%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90%20%EC%95%94%EB%B3%91%EC%9B%90%204%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="seoulst-marys"><div class="cf-pop"><p class="cf-pop-name">가톨릭대학교 서울성모병원 평생건강증진센터</p><p class="cf-pop-meta">서초구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="seoulst-marys">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%ED%8F%89%EC%83%9D%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8C%80%EB%A1%9C%20222%20%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%EB%B3%B8%EA%B4%80%204%EC%B8%B5%20%ED%8F%89%EC%83%9D%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="gangnam-severance"><div class="cf-pop"><p class="cf-pop-name">강남세브란스병원 헬스체크업</p><p class="cf-pop-meta">강남구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="gangnam-severance">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%95%EB%82%A8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90%20%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC%EC%97%85%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%96%B8%EC%A3%BC%EB%A1%9C%20211%20%EA%B0%95%EB%82%A8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90%201%EB%8F%99%204%EC%B8%B5%20%EA%B0%95%EB%82%A8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC%EC%97%85" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="asan-seoul"><div class="cf-pop"><p class="cf-pop-name">서울아산병원 건강증진센터</p><p class="cf-pop-meta">송파구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="asan-seoul">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%95%84%EC%82%B0%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C43%EA%B8%B8%2088%20%EC%84%9C%EC%9A%B8%EC%95%84%EC%82%B0%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="gangdong-khmc"><div class="cf-pop"><p class="cf-pop-name">강동경희대학교병원 건강증진센터</p><p class="cf-pop-meta">강동구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="gangdong-khmc">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%95%EB%8F%99%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EB%8F%99%EB%82%A8%EB%A1%9C%20892%20%EA%B0%95%EB%8F%99%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EB%B3%84%EA%B4%80%20%EC%A7%80%ED%95%98%201%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kangdong-sacred"><div class="cf-pop"><p class="cf-pop-name">강동성심병원 종합건강증진센터</p><p class="cf-pop-meta">강동구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kangdong-sacred">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%95%EB%8F%99%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%95%88%EB%A1%9C%20150%20%EA%B0%95%EB%8F%99%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EC%9B%B0%EB%B9%99%EC%84%BC%ED%84%B0%28%EB%91%90%EA%B2%BD%EB%B6%80%EC%95%94%EC%84%BC%ED%84%B0%20%EC%8B%A0%EA%B4%80%29%205%EC%B8%B5%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kahp-gangnam"><div class="cf-pop"><p class="cf-pop-name">한국건강관리협회 서울강남지부 (메디체크)</p><p class="cf-pop-meta">송파구 · 전문기관</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kahp-gangnam">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EA%B4%80%EB%A6%AC%ED%98%91%ED%9A%8C%20%EC%84%9C%EC%9A%B8%EA%B0%95%EB%82%A8%EC%A7%80%EB%B6%80%20%28%EB%A9%94%EB%94%94%EC%B2%B4%ED%81%AC%29%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20269%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%ED%94%84%EB%9D%BC%EC%9E%90%203%EC%B8%B5%20%28%EC%8B%A0%EC%B2%9C%EB%8F%99%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="yeouido-st-marys"><div class="cf-pop"><p class="cf-pop-name">가톨릭대학교 여의도성모병원 건강검진센터</p><p class="cf-pop-meta">영등포구 여의도 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="yeouido-st-marys">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%97%AC%EC%9D%98%EB%8F%84%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%2063%EB%A1%9C%2010%20%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%97%AC%EC%9D%98%EB%8F%84%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%EB%B3%B8%EA%B4%80%203%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="hallym-gangnam"><div class="cf-pop"><p class="cf-pop-name">한림대학교 강남성심병원 종합건강증진센터</p><p class="cf-pop-meta">영등포구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="hallym-gangnam">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%8B%A0%EA%B8%B8%EB%A1%9C%201%20%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EC%8B%A0%EA%B4%802%EB%8F%99%204%EC%B8%B5%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kmi-yeouido"><div class="cf-pop"><p class="cf-pop-name">KMI 한국의학연구소 여의도검진센터</p><p class="cf-pop-meta">영등포구 여의도 · 전문기관</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kmi-yeouido">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/KMI%20%ED%95%9C%EA%B5%AD%EC%9D%98%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C%20%EC%97%AC%EC%9D%98%EB%8F%84%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EA%B5%AD%EC%A0%9C%EA%B8%88%EC%9C%B5%EB%A1%9C2%EA%B8%B8%2024%20BNK%EA%B8%88%EC%9C%B5%ED%83%80%EC%9B%8C%2013~15%2C%2017%2C%2018%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="snuh-hpc"><div class="cf-pop"><p class="cf-pop-name">서울대학교병원 건강증진센터</p><p class="cf-pop-meta">종로구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="snuh-hpc">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%8C%80%ED%95%99%EB%A1%9C%20101%20%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kangbuk-samsung"><div class="cf-pop"><p class="cf-pop-name">강북삼성병원 건강의학부 예방건진센터</p><p class="cf-pop-meta">종로구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kangbuk-samsung">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%95%EB%B6%81%EC%82%BC%EC%84%B1%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%9D%98%ED%95%99%EB%B6%80%20%EC%98%88%EB%B0%A9%EA%B1%B4%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%83%88%EB%AC%B8%EC%95%88%EB%A1%9C%2029%20%EA%B0%95%EB%B6%81%EC%82%BC%EC%84%B1%EB%B3%91%EC%9B%90%20B%EA%B4%80%202%EC%B8%B5%20%EC%98%88%EB%B0%A9%EA%B1%B4%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="severance-hc"><div class="cf-pop"><p class="cf-pop-name">세브란스 헬스체크업</p><p class="cf-pop-meta">중구 서울역 · 상급종합</p><p class="cf-pop-price">남 75만원~<span>여 80만원~</span></p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="severance-hc">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%20%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC%EC%97%85%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%86%B5%EC%9D%BC%EB%A1%9C%2010%20%EC%97%B0%EC%84%B8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B9%8C%EB%94%A9%204%EC%B8%B5%20%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC%EC%97%85" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="schmc-seoul"><div class="cf-pop"><p class="cf-pop-name">순천향대학교 서울병원 건강증진센터</p><p class="cf-pop-meta">용산구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="schmc-seoul">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90%20%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%8C%80%EC%82%AC%EA%B4%80%EB%A1%9C%2059%20%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90%20%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90%20%EC%8B%A0%EA%B4%80%205%C2%B76%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kmi-gwanghwamun"><div class="cf-pop"><p class="cf-pop-name">KMI 한국의학연구소 광화문검진센터</p><p class="cf-pop-meta">종로구 광화문 · 전문기관</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kmi-gwanghwamun">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/KMI%20%ED%95%9C%EA%B5%AD%EC%9D%98%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C%20%EA%B4%91%ED%99%94%EB%AC%B8%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%B8%EC%A2%85%EB%8C%80%EB%A1%9C%20149%20%EB%8F%99%ED%99%94%EB%A9%B4%EC%84%B8%EC%A0%90%20B1%EC%B8%B5%2C%203%2C%204%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="seoulmedicare"><div class="cf-pop"><p class="cf-pop-name">서울메디케어 건강검진센터</p><p class="cf-pop-meta">마포구 공덕 · 의원</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="seoulmedicare">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%A9%94%EB%94%94%EC%BC%80%EC%96%B4%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%A7%88%ED%8F%AC%EB%8C%80%EB%A1%9C%20156%20%EA%B3%B5%EB%8D%95%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8B%9C%ED%8B%B0%20B1" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="seoul-dmc"><div class="cf-pop"><p class="cf-pop-name">서울DMC건강의원 종합검진센터</p><p class="cf-pop-meta">마포구 상암 · 의원</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="seoul-dmc">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8DMC%EA%B1%B4%EA%B0%95%EC%9D%98%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%B1%EC%95%94%EB%A1%9C%20179%20%ED%95%9C%EC%83%98%EC%83%81%EC%95%94%2015%EC%B8%B5%20%28%EC%83%81%EC%95%94%EB%8F%99%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="dongsin"><div class="cf-pop"><p class="cf-pop-name">동신병원 건강검진센터</p><p class="cf-pop-meta">서대문구 홍은 · 병원·종합</p><p class="cf-pop-price">남 50만원~<span>여 80만원~</span></p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="dongsin">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%8F%99%EC%8B%A0%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%97%B0%ED%9D%AC%EB%A1%9C%20272%20%EB%8F%99%EC%8B%A0%EB%B3%91%EC%9B%90%20%EC%8B%A0%EA%B4%80%204%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%28%ED%99%8D%EC%9D%80%EB%8F%99%20430%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="eunpyeong-st-marys"><div class="cf-pop"><p class="cf-pop-name">가톨릭대학교 은평성모병원 건강증진센터</p><p class="cf-pop-meta">은평구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="eunpyeong-st-marys">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9D%80%ED%8F%89%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%ED%86%B5%EC%9D%BC%EB%A1%9C%201021%20%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9D%80%ED%8F%89%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%20%EB%B3%B8%EA%B4%80%203%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="korea-anam"><div class="cf-pop"><p class="cf-pop-name">고려대학교 안암병원 건강증진센터</p><p class="cf-pop-meta">성북구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="korea-anam">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EC%95%88%EC%95%94%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EA%B3%A0%EB%A0%A4%EB%8C%80%EB%A1%9C%2073%20%28%EC%95%88%EC%95%94%EB%8F%995%EA%B0%80%29%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EC%95%88%EC%95%94%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="kyunghee"><div class="cf-pop"><p class="cf-pop-name">경희대학교병원 동서건강증진센터</p><p class="cf-pop-meta">동대문구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="kyunghee">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EB%8F%99%EC%84%9C%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B2%BD%ED%9D%AC%EB%8C%80%EB%A1%9C%2023%20%EA%B2%BD%ED%9D%AC%EC%9D%98%EB%A3%8C%EC%9B%90%20%EB%B3%B8%EA%B4%80%202%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="konkuk"><div class="cf-pop"><p class="cf-pop-name">건국대학교병원 헬스케어센터</p><p class="cf-pop-meta">광진구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="konkuk">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20120-1%20%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4%EC%84%BC%ED%84%B0%20%EC%A7%80%ED%95%98%201%EC%B8%B5" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="nowon-eulji"><div class="cf-pop"><p class="cf-pop-name">노원을지대학교병원 건강증진센터</p><p class="cf-pop-meta">노원구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="nowon-eulji">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EB%85%B8%EC%9B%90%EC%9D%84%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%ED%95%9C%EA%B8%80%EB%B9%84%EC%84%9D%EB%A1%9C%2068%20%EB%85%B8%EC%9B%90%EC%9D%84%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="hanyang"><div class="cf-pop"><p class="cf-pop-name">한양대학교병원 종합검진센터</p><p class="cf-pop-meta">성동구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="hanyang">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%20222-1%20%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EC%84%9C%EA%B4%80%203%EC%B8%B5%20%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="korea-guro"><div class="cf-pop"><p class="cf-pop-name">고려대학교 구로병원 건강증진센터</p><p class="cf-pop-meta">구로구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="korea-guro">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B5%AC%EB%A1%9C%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B5%AC%EB%A1%9C%EB%8F%99%EB%A1%9C%20148%20%28%EA%B5%AC%EB%A1%9C%EB%8F%99%29%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B5%AC%EB%A1%9C%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="guro-sungsim"><div class="cf-pop"><p class="cf-pop-name">구로성심병원 건강검진센터</p><p class="cf-pop-meta">구로구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="guro-sungsim">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C%2010-15%20%EA%B5%AC%EB%A1%9C%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%28%EB%B3%B8%EA%B4%80%3A%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20427%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="chungang"><div class="cf-pop"><p class="cf-pop-name">중앙대학교병원 건강증진센터</p><p class="cf-pop-meta">동작구 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="chungang">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%A4%91%EC%95%99%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%A1%9C%20102%20%28%ED%9D%91%EC%84%9D%EB%8F%99%20224-1%29%20%EC%A4%91%EC%95%99%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EB%8B%A4%EC%A0%95%EA%B4%80%28%EB%B3%84%EA%B4%80%29%203%EC%B8%B5%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="boramae"><div class="cf-pop"><p class="cf-pop-name">서울특별시보라매병원 종합건강진단센터</p><p class="cf-pop-meta">동작구 · 병원·종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="boramae">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%B3%91%EC%9B%90%20%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EC%A7%84%EB%8B%A8%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%A1%9C5%EA%B8%B8%2015%20%EC%A0%84%EB%AC%B8%EA%B1%B4%EC%84%A4%ED%9A%8C%EA%B4%80%2015%EC%B8%B5%20%28%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90%20%EB%8F%99%EB%AC%B8%2C%20%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%B3%91%EC%9B%90%20%EC%95%9E%29" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+        <template class="cf-pop-tpl" data-pop="ewha-mokdong"><div class="cf-pop"><p class="cf-pop-name">이대목동병원 이화건강검진센터</p><p class="cf-pop-meta">양천구 목동 · 상급종합</p><p class="cf-pop-price none">홈페이지 문의</p><div class="cf-pop-actions"><button type="button" class="cf-pop-open" data-open="ewha-mokdong">상세 보기</button><a class="cf-pop-dir" href="https://map.naver.com/p/search/%EC%9D%B4%EB%8C%80%EB%AA%A9%EB%8F%99%EB%B3%91%EC%9B%90%20%EC%9D%B4%ED%99%94%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%96%91%EC%B2%9C%EA%B5%AC%20%EC%95%88%EC%96%91%EC%B2%9C%EB%A1%9C%201071%20%EC%9D%B4%EB%8C%80%EB%AA%A9%EB%8F%99%EB%B3%91%EC%9B%90%20%EB%B3%B8%EA%B4%80%202%EC%B8%B5%20%EC%9D%B4%ED%99%94%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0" target="_blank" rel="noopener noreferrer">길찾기</a></div></div></template>
+      </aside>
+      </div><!-- /.results-layout -->
 
       <div class="explore-more">
         <div class="section-head">
@@ -4638,6 +4783,7 @@
   </div>
 
 <!-- Bottom nav -->
+<button type="button" class="map-toggle-pill" id="mapTogglePill" aria-pressed="false">🗺️ 지도 보기</button>
 <nav class="bottom-nav" aria-label="하단 메뉴">
   <div class="bottom-nav-inner">
     <button type="button" class="nav-btn active" data-tab="explore">
@@ -7551,6 +7697,7 @@
   </div>
 </div>
 
+<script src="./vendor/leaflet/leaflet.js"></script>
 <script>
 
 // ─────────────────────────────────────────────────────────────
@@ -7836,7 +7983,8 @@ function renderExplore() {
   }
 
   // 검색·필터가 없을 때만 초기 10곳 + '더 보기' 접기. 검색·필터 시에는 결과 전체를 즉시 표시.
-  const limit = hasActiveFilter() ? visible.length : Math.min(shownCount, visible.length);
+  const desktopWide = window.matchMedia("(min-width: 1024px)").matches;
+  const limit = (hasActiveFilter() || desktopWide) ? visible.length : Math.min(shownCount, visible.length);
   exploreCards.forEach(card => { card.hidden = true; });
   visible.forEach((card, i) => {
     card.hidden = i >= limit;
@@ -7851,6 +7999,7 @@ function renderExplore() {
     moreBtn.textContent = "더 보기 (남은 " + remain + "곳)";
   }
   document.getElementById("exploreEmpty").classList.toggle("hidden", visible.length > 0);
+  cfMapApply(visible);
   syncFilterUi();
 }
 
@@ -7874,12 +8023,14 @@ function renderCompareBar() {
   const bar = document.getElementById("compareBar");
   const show = state.compare.length > 0 && (state.tab === "explore" || state.tab === "saved");
   bar.classList.toggle("show", show);
+  document.body.classList.toggle("has-compare", show);
   document.getElementById("compareText").textContent = `비교 선택 ${state.compare.length}/3곳`;
   syncCompareButtons();
   syncUrlState();
 }
 
 function openCenter(id) {
+  if (document.body.classList.contains("map-open")) cfMapCloseMobile();
   const panels = document.querySelectorAll(".detail-panel");
   let target = null;
   panels.forEach(p => {
@@ -7971,6 +8122,8 @@ function switchTab(tab) {
   document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.tabNav === tab));
   renderCompareBar();
   syncUrlState();
+  document.body.classList.toggle("tab-explore-on", tab === "explore");
+  if (tab === "explore") cfMapRefresh();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -8523,8 +8676,335 @@ document.querySelectorAll("[data-region-jump]").forEach(btn => {
   };
 });
 
+
+// ─────────────────────────────────────────────────────────────
+//  지도 (Leaflet 1.9.4 로컬 번들 · CartoDB Positron → OSM 폴백 · API 키 없음)
+//  · 좌표: coords_verified.json (2026-12-24 · maps 장소검색 + 주소 지오코딩/역지오코딩 교차검증)
+//  · 데스크톱(>=1024px): 좌측 카드 목록 + 우측 고정 지도
+//  · 모바일(<1024px): 상단 미리보기 지도 + 전체 화면 '지도 보기 ↔ 목록 보기'
+// ─────────────────────────────────────────────────────────────
+const CF_COORDS = {
+  "bumin-magok": [37.561632, 126.8246],
+  "ewha-seoul": [37.55732, 126.836264],
+  "wellton": [37.567194, 126.825227],
+  "bumin-seoul": [37.556895, 126.850927],
+  "songdo": [37.558467, 126.842792],
+  "kahp-seoulwest": [37.553735, 126.850666],
+  "mizmedi": [37.55215, 126.835989],
+  "centralmedicare": [37.561888, 126.837109],
+  "magoksky": [37.567238, 126.823909],
+  "vita-internal": [37.560336, 126.835114],
+  "seoulhim": [37.563005, 126.852206],
+  "seran": [37.554478, 126.851954],
+  "samsung-seoul": [37.488662, 127.085983],
+  "seoulst-marys": [37.501612, 127.004768],
+  "gangnam-severance": [37.492406, 127.046493],
+  "asan-seoul": [37.527003, 127.108343],
+  "gangdong-khmc": [37.553484, 127.157647],
+  "kangdong-sacred": [37.536123, 127.135244],
+  "kahp-gangnam": [37.514404, 127.100709],
+  "yeouido-st-marys": [37.517971, 126.936089],
+  "hallym-gangnam": [37.492843, 126.908631],
+  "kmi-yeouido": [37.524242, 126.924914],
+  "snuh-hpc": [37.579816, 127.001686],
+  "kangbuk-samsung": [37.568868, 126.967813],
+  "severance-hc": [37.556953, 126.973776],
+  "schmc-seoul": [37.533935, 127.004334],
+  "kmi-gwanghwamun": [37.569675, 126.976295],
+  "seoulmedicare": [37.547812, 126.954298],
+  "seoul-dmc": [37.576206, 126.898724],
+  "dongsin": [37.581305, 126.9365],
+  "eunpyeong-st-marys": [37.633884, 126.916559],
+  "korea-anam": [37.587069, 127.026249],
+  "kyunghee": [37.594228, 127.051226],
+  "konkuk": [37.540516, 127.071894],
+  "nowon-eulji": [37.636329, 127.069707],
+  "hanyang": [37.5594, 127.043369],
+  "korea-guro": [37.492217, 126.884948],
+  "guro-sungsim": [37.500028, 126.865719],
+  "chungang": [37.506691, 126.96073],
+  "boramae": [37.492176, 126.924271],
+  "ewha-mokdong": [37.536379, 126.886432]
+};
+const CF_TILES = {
+  carto: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  osm: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  attr: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+};
+const cfMapState = { main: null, preview: null, mainEl: null, prevEl: null, markers: {}, previewMarkers: {}, activeId: null, hoverId: null, visibleIds: [], fitTimer: null, panTimer: null, skipFit: false, resizeTimer: null };
+
+function cfMapAddTiles(map) {
+  const layer = L.tileLayer(CF_TILES.carto, { subdomains: "abcd", maxZoom: 19, attribution: CF_TILES.attr });
+  let switched = false;
+  layer.on("tileerror", () => {
+    if (switched) return;
+    switched = true;
+    try { map.removeLayer(layer); } catch (err) {}
+    const osm = L.tileLayer(CF_TILES.osm, { maxZoom: 19, attribution: CF_TILES.attr });
+    osm.addTo(map);
+  });
+  layer.addTo(map);
+  return layer;
+}
+
+function cfMapPinIcon(num) {
+  return L.divIcon({
+    className: "cf-pin-wrap",
+    html: '<span class="cf-pin"><span class="cf-pin-bubble"><span class="cf-pin-num">' + num + '</span></span></span>',
+    iconSize: [30, 40],
+    iconAnchor: [15, 38],
+    popupAnchor: [0, -36]
+  });
+}
+
+function cfMapZoomClass(map, el) {
+  if (el && el.classList) el.classList.toggle("cf-map-far", map.getZoom() <= 12);
+}
+
+function cfMapPopupNode(id) {
+  const tpl = document.querySelector('.cf-pop-tpl[data-pop="' + id + '"]');
+  if (!tpl || !tpl.content) return null;
+  const el = tpl.content.firstElementChild;
+  return el ? el.cloneNode(true) : null;
+}
+
+function cfMapInit() {
+  if (typeof L === "undefined") return;
+  const mainEl = document.getElementById("careMap");
+  const prevEl = document.getElementById("mapPreviewMap");
+  cfMapState.mainEl = mainEl;
+  cfMapState.prevEl = prevEl;
+  exploreCards.forEach(card => {
+    const id = card.dataset.center;
+    const ll = CF_COORDS[id];
+    if (!ll) return;
+    const num = String(Number(card.dataset.index) + 1);
+    if (mainEl) {
+      if (!cfMapState.main) {
+        const map = L.map(mainEl, { center: [37.555, 126.97], zoom: 11, minZoom: 9, maxZoom: 18, zoomControl: true, scrollWheelZoom: true, attributionControl: true });
+        map.zoomControl.setPosition("topright");
+        cfMapAddTiles(map);
+        map.on("zoomend", () => cfMapZoomClass(map, mainEl));
+        cfMapState.main = map;
+        cfMapZoomClass(map, mainEl);
+      }
+      const m = L.marker(ll, { icon: cfMapPinIcon(num), title: card.dataset.name, alt: card.dataset.name, keyboard: true, riseOnHover: true });
+      m.on("click", () => cfMapPinClick(id));
+      m.on("mouseover", () => cfMapHoverPin(id, true));
+      m.on("mouseout", () => cfMapHoverPinEnd(id));
+      cfMapState.markers[id] = m;
+    }
+    if (prevEl) {
+      if (!cfMapState.preview) {
+        const pm = L.map(prevEl, { center: [37.555, 126.97], zoom: 10, minZoom: 9, maxZoom: 15, zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false, tap: false, inertia: false });
+        pm.attributionControl.setPrefix(false);
+        cfMapAddTiles(pm);
+        cfMapState.preview = pm;
+        cfMapZoomClass(pm, prevEl.parentElement);
+      }
+      const p = L.marker(ll, { icon: cfMapPinIcon(num), interactive: false, keyboard: false });
+      cfMapState.previewMarkers[id] = p;
+    }
+  });
+  cfMapState.visibleIds = exploreCards.map(c => c.dataset.center);
+  cfMapApply(exploreCards);
+
+  // 카드 hover / click → 핀 강조·지도 이동
+  exploreCards.forEach(card => {
+    const id = card.dataset.center;
+    card.addEventListener("mouseenter", () => {
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      cfMapHoverPin(id, false);
+    });
+    card.addEventListener("mouseleave", () => cfMapHoverPinEnd(id));
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("a")) return;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      cfMapHighlight(id);
+      cfMapPanTo(id, false);
+    });
+  });
+
+  // 모바일: 미리보기 탭 / 하단 플로팅 토글
+  const prev = document.getElementById("mapPreview");
+  if (prev) {
+    prev.addEventListener("click", cfMapOpenMobile);
+    prev.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cfMapOpenMobile(); } });
+  }
+  const pill = document.getElementById("mapTogglePill");
+  if (pill) pill.addEventListener("click", () => {
+    if (document.body.classList.contains("map-open")) cfMapCloseMobile();
+    else cfMapOpenMobile();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("map-open")) cfMapCloseMobile();
+  });
+  window.addEventListener("resize", () => {
+    clearTimeout(cfMapState.resizeTimer);
+    cfMapState.resizeTimer = setTimeout(() => {
+      if (cfMapState.main) cfMapState.main.invalidateSize();
+      if (cfMapState.preview) cfMapState.preview.invalidateSize();
+    }, 160);
+  });
+}
+
+function cfMapApply(visible) {
+  const ids = (visible || []).map(c => c.dataset.center);
+  cfMapState.visibleIds = ids;
+  const on = {};
+  ids.forEach(id => { on[id] = true; });
+  const main = cfMapState.main;
+  if (main) {
+    Object.keys(cfMapState.markers).forEach(id => {
+      const m = cfMapState.markers[id];
+      if (on[id]) { if (!main.hasLayer(m)) m.addTo(main); }
+      else {
+        if (main.hasLayer(m)) main.removeLayer(m);
+        if (cfMapState.activeId === id) cfMapState.activeId = null;
+      }
+    });
+  }
+  const pm = cfMapState.preview;
+  if (pm) {
+    Object.keys(cfMapState.previewMarkers).forEach(id => {
+      const m = cfMapState.previewMarkers[id];
+      if (on[id]) { if (!pm.hasLayer(m)) m.addTo(pm); }
+      else if (pm.hasLayer(m)) pm.removeLayer(m);
+    });
+  }
+  const countTxt = ids.length + "곳";
+  ["mapCount", "mapPreviewCount"].forEach(elId => {
+    const el = document.getElementById(elId);
+    if (el) el.textContent = countTxt;
+  });
+  const prev = document.getElementById("mapPreview");
+  if (prev) prev.classList.toggle("is-empty", ids.length === 0);
+  if (cfMapState.skipFit) { cfMapState.skipFit = false; return; }
+  clearTimeout(cfMapState.fitTimer);
+  cfMapState.fitTimer = setTimeout(() => cfMapFit(ids), 140);
+}
+
+function cfMapFit(ids, animate) {
+  const lls = (ids || cfMapState.visibleIds || []).map(id => CF_COORDS[id]).filter(Boolean);
+  if (!lls.length || typeof L === "undefined") return;
+  const bounds = L.latLngBounds(lls);
+  const main = cfMapState.main;
+  if (main && main._container && main._container.offsetWidth > 0) {
+    main.fitBounds(bounds, { padding: [46, 46], maxZoom: 15, animate: animate !== false });
+  }
+  const pm = cfMapState.preview;
+  if (pm && pm._container && pm._container.offsetWidth > 0) {
+    pm.fitBounds(bounds, { padding: [14, 14], maxZoom: 14, animate: false });
+  }
+}
+
+function cfMapRefresh() {
+  const main = cfMapState.main;
+  const pm = cfMapState.preview;
+  if (main) main.invalidateSize();
+  if (pm) pm.invalidateSize();
+  cfMapFit(cfMapState.visibleIds, false);
+}
+
+function cfMapSetElClass(id, cls, on) {
+  [cfMapState.markers[id], cfMapState.previewMarkers[id]].forEach(m => {
+    if (!m || !m.getElement) return;
+    const el = m.getElement();
+    if (el) el.classList.toggle(cls, on);
+  });
+}
+
+function cfMapHighlight(id) {
+  const prev = cfMapState.activeId;
+  if (prev && prev !== id) {
+    cfMapSetElClass(prev, "is-active", false);
+    const pm = cfMapState.markers[prev];
+    if (pm && pm.setZIndexOffset) pm.setZIndexOffset(0);
+    const pc = document.querySelector('#centerGrid .card[data-center="' + prev + '"]');
+    if (pc) pc.classList.remove("map-active");
+  }
+  cfMapState.activeId = id;
+  cfMapSetElClass(id, "is-active", true);
+  const m = cfMapState.markers[id];
+  if (m && m.setZIndexOffset) m.setZIndexOffset(1000);
+  const c = document.querySelector('#centerGrid .card[data-center="' + id + '"]');
+  if (c) c.classList.add("map-active");
+}
+
+function cfMapHoverPin(id, fromPin) {
+  if (cfMapState.hoverId && cfMapState.hoverId !== id) cfMapSetElClass(cfMapState.hoverId, "is-hover", false);
+  cfMapState.hoverId = id;
+  if (!CF_COORDS[id]) return;
+  cfMapSetElClass(id, "is-hover", true);
+  if (fromPin) return;
+  clearTimeout(cfMapState.panTimer);
+  cfMapState.panTimer = setTimeout(() => cfMapPanTo(id, true), 110);
+}
+
+function cfMapHoverPinEnd(id) {
+  if (cfMapState.hoverId === id) cfMapState.hoverId = null;
+  cfMapSetElClass(id, "is-hover", false);
+}
+
+function cfMapPanTo(id, soft) {
+  const ll = CF_COORDS[id];
+  const main = cfMapState.main;
+  if (!ll || !main || !main._container || main._container.offsetWidth === 0) return;
+  if (soft) {
+    const b = main.getBounds();
+    if (b.pad(-0.08).contains(ll)) return;
+  }
+  main.panTo(ll, { animate: true, duration: 0.35 });
+}
+
+function cfMapPinClick(id) {
+  const main = cfMapState.main;
+  const m = cfMapState.markers[id];
+  if (!main || !m) return;
+  cfMapHighlight(id);
+  const node = cfMapPopupNode(id);
+  if (node) {
+    m.bindPopup(node, { className: "cf-popup", maxWidth: 280, minWidth: 216, autoPanPaddingTopLeft: [24, 72], autoPanPaddingBottomRight: [24, 92], closeButton: true, offset: [0, 0] });
+    m.openPopup();
+  }
+  cfTrack("map_pin_click", { center: id });
+  if (window.matchMedia("(min-width: 1024px)").matches) cfMapRevealCard(id);
+}
+
+function cfMapRevealCard(id) {
+  const card = document.querySelector('#centerGrid .card[data-center="' + id + '"]');
+  if (!card) return;
+  if (card.hidden && cardMatches(card)) {
+    shownCount = exploreCards.length;
+    cfMapState.skipFit = true;
+    renderExplore();
+  }
+  if (!card.hidden) card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function cfMapOpenMobile() {
+  document.body.classList.add("map-open");
+  const pill = document.getElementById("mapTogglePill");
+  if (pill) { pill.textContent = "📋 목록 보기"; pill.setAttribute("aria-pressed", "true"); }
+  cfTrack("map_open", { scope: "mobile" });
+  setTimeout(() => {
+    const main = cfMapState.main;
+    if (main) { main.invalidateSize(); cfMapFit(cfMapState.visibleIds, false); }
+  }, 70);
+}
+
+function cfMapCloseMobile() {
+  document.body.classList.remove("map-open");
+  const pill = document.getElementById("mapTogglePill");
+  if (pill) { pill.textContent = "🗺️ 지도 보기"; pill.setAttribute("aria-pressed", "false"); }
+  const main = cfMapState.main;
+  if (main && main.closePopup) main.closePopup();
+}
+
+cfMapInit();
 readUrlState();
 renderThemeCounts();
+document.body.classList.toggle("tab-explore-on", state.tab === "explore");
 if (state.tab && state.tab !== "explore") switchTab(state.tab);
 renderAll();
 
