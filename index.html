@@ -1483,6 +1483,16 @@
   .b2b-inline-link { border: none; background: none; padding: 0 2px; color: var(--brand); font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
   .b2b-mail { color: var(--brand); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
+  /* ── B2B CTA (2026-12-25): 특수검진 결과 상단 1줄 안내 바 + 비교 모달 하단 1줄 링크 ── */
+  .special-b2b-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding: 8px 10px 8px 14px; border: 1px solid var(--brand); border-radius: 12px; background: var(--brand-soft); color: var(--ink); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .special-b2b-bar-text { flex: 1 1 auto; min-width: 0; }
+  .special-b2b-bar-btn { flex: 0 0 auto; height: 34px; padding: 0 12px; border: none; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .special-b2b-bar-btn:hover { background: var(--brand-hover); }
+  .special-b2b-bar-btn:active { transform: scale(.97); }
+  .cmp-b2b-cta { display: flex; align-items: center; justify-content: center; margin: 12px 0 2px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .cmp-b2b-cta-btn { border: none; background: none; padding: 4px 2px; color: var(--brand); font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; word-break: keep-all; }
+  .cmp-b2b-cta-btn:hover { color: var(--brand-hover); }
+
   /* ══════════════════════════════════════════════════════════════
      2026-12-24 추가: 실제 좌표 인터랙티브 지도 (Leaflet 1.9.4 + Esri World Light Gray 타일)
      · 데스크톱(>=1024px): 좌측 카드 목록 + 우측 고정 지도(스플릿)
@@ -3697,19 +3707,58 @@
   <button class="cf-dna-skip" id="cf-dna-skip" type="button">건너뛰기 →</button>
 </div>
 <script>
-/* 인트로 게이트: 탭 세션당 1회(sessionStorage) · ?intro=1 강제 재생 · prefers-reduced-motion 이면 띄우지 않음
+/* 인트로 게이트 (2026-12-25 유입 분기 확정안)
+   · ?intro=1 → 항상 풀버전(5.8초) 강제 재생
+   · 외부 referrer / utm_* / 딥링크(?region=·?special=1·?tier=·?cmp=·?tab=) → 즉시 스킵
+   · sessionStorage 에 최초 유입 소스를 기록해, 세션 중 외부 유입 이력이 있으면 이후에도 스킵
+   · prefers-reduced-motion: reduce 또는 같은 세션 재방문 → 스킵
+   · 직접 방문 첫 진입: 데스크톱(>=769px) 풀버전 5800ms · 모바일(<=768px) 축약(문구 후 1.5초, ~4300ms)
    (본문 스크립트가 URL 의 intro=1 을 정리하기 전에 먼저 판단하도록 오버레이 바로 뒤에서 실행) */
 (function () {
   'use strict';
   try {
     var el = document.getElementById('cf-dna-intro');
     if (!el) return;
-    var force = false;
-    try { force = new URLSearchParams(window.location.search).get('intro') === '1'; } catch (e) {}
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var params = new URLSearchParams(window.location.search || '');
+    var force = params.get('intro') === '1';
+
+    var stored = null;
+    try { stored = window.sessionStorage.getItem('carefit_intro_source'); } catch (e) { stored = null; }
+
+    /* 외부 유입 판별: 다른 호스트 referrer, utm_*, 또는 본문 딥링크 */
+    var externalRef = false;
+    var ref = document.referrer || '';
+    if (ref) {
+      try {
+        var refUrl = new URL(ref);
+        if (refUrl.hostname !== window.location.hostname) externalRef = true;
+        else if (refUrl.pathname !== '/' && refUrl.pathname !== '/index.html') externalRef = true; /* 정적 랜딩·안내 페이지 경유 */
+      } catch (e) { externalRef = true; }
+    }
+    var hasUtm = false;
+    params.forEach(function (v, k) { if (k.indexOf('utm_') === 0 && v) hasUtm = true; });
+    var hasDeepLink = false;
+    ['region', 'special', 'tier', 'cmp', 'tab'].forEach(function (k) {
+      if (params.get(k) !== null && params.get(k) !== '') hasDeepLink = true;
+    });
+    var externalEntry = externalRef || hasUtm || hasDeepLink;
+
+    if (externalEntry) stored = 'external';
+    if (!stored) stored = 'direct';
+    try { window.sessionStorage.setItem('carefit_intro_source', stored); } catch (e) {}
+
     var seen = false;
     try { seen = window.sessionStorage.getItem('carefit_dna_intro_seen') === '1'; } catch (e) { seen = false; }
-    if (!force && seen) return;
+
+    if (force) {
+      window.__cfDnaIntroMode = 'full';                 /* ?intro=1 은 항상 풀버전 */
+    } else {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (seen) return;
+      if (externalEntry || stored === 'external') return;
+      var isMobile = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+      window.__cfDnaIntroMode = isMobile ? 'short' : 'full';
+    }
     try { window.sessionStorage.setItem('carefit_dna_intro_seen', '1'); } catch (e) {}
     el.hidden = false;
     window.__cfDnaIntroPending = true;
@@ -3812,6 +3861,10 @@
     </div>
 
     <div class="content">
+      <div class="special-b2b-bar" id="specialB2bBar" hidden>
+        <span class="special-b2b-bar-text">임직원·단체 특수건강진단 병원 비교가 필요하신가요?</span>
+        <button type="button" class="special-b2b-bar-btn" id="specialB2bBtn" data-b2b-cta="special_banner">B2B 문의하기 →</button>
+      </div>
       <div class="map-preview" id="mapPreview" role="button" tabindex="0" aria-label="지도에서 검진센터 보기">
         <div class="map-preview-canvas" id="mapPreviewMap" aria-hidden="true"></div>
         <span class="map-preview-count" id="mapPreviewCount">102곳</span>
@@ -15684,6 +15737,9 @@
 </tbody>
         </table>
       </div>
+      <div class="cmp-b2b-cta">
+        <button type="button" class="cmp-b2b-cta-btn" data-b2b-cta="compare_modal">기업·단체 검진 제휴/견적 문의 → B2B 문의</button>
+      </div>
     </div>
   </div>
 </div>
@@ -15808,6 +15864,16 @@ function cfTrack(name, params) {
   try {
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
   } catch (err) {}
+}
+// 2026-12-25 GA4 커스텀 이벤트: 필터 변경(filter_type / filter_value) — 개인 식별값 금지
+function cfTrackFilterChange(type, value) {
+  cfTrack("filter_change", { filter_type: String(type), filter_value: String(value) });
+}
+// 기관 메타(등급·특수검진 지정) — GA4 이벤트 파라미터용(개인정보 아님)
+function cfClinicMeta(id) {
+  const card = id ? document.querySelector('#centerGrid .card[data-center="' + id + '"]') : null;
+  if (!card) return { tier: "", is_special: false };
+  return { tier: card.dataset.tier || "", is_special: card.dataset.specialExam === "true" };
 }
 function cfCopyText(text, onDone, onFail) {
   const fail = () => { if (typeof onFail === "function") onFail(); };
@@ -15943,6 +16009,7 @@ function renderSidoChips() {
         state.gu = "전체";
         shownCount = PAGE_SIZE;
         cfTrack("filter_use", { filter: "sido", value: state.sido });
+        cfTrackFilterChange("sido", state.sido);
         renderExplore();
       };
     });
@@ -15986,6 +16053,7 @@ function renderRegionChips() {
         state.gu = "전체";
         shownCount = PAGE_SIZE;
         cfTrack("filter_use", { filter: "region", value: state.region });
+        cfTrackFilterChange("region", state.region);
         renderExplore();
       };
     });
@@ -16009,6 +16077,7 @@ function renderGuChips() {
       state.gu = btn.dataset.gu;
       shownCount = PAGE_SIZE;
       cfTrack("filter_use", { filter: "gu", value: state.gu });
+      cfTrackFilterChange("gu", state.gu);
       renderExplore();
     };
   });
@@ -16141,6 +16210,9 @@ function renderExplore() {
     moreBtn.textContent = "더 보기 (남은 " + remain + "곳)";
   }
   document.getElementById("exploreEmpty").classList.toggle("hidden", visible.length > 0);
+  /* 특수검진 필터 활성 시 결과 영역 상단 B2B CTA 안내 바 (2026-12-25) */
+  const specialB2bBar = document.getElementById("specialB2bBar");
+  if (specialB2bBar) specialB2bBar.hidden = state.theme !== "special";
   cfMapApply(visible);
   syncFilterUi();
 }
@@ -16183,6 +16255,8 @@ function openCenter(id) {
   if (!target) return;
   state.activeCenter = id;
   cfTrack("detail_open", { center: id });
+  const detailMeta = cfClinicMeta(id);
+  cfTrack("clinic_detail_open", { clinic_id: id, tier: detailMeta.tier, is_special: detailMeta.is_special });
   const body = target.querySelector(".sheet-body");
   if (body) body.scrollTop = 0;
   document.getElementById("detailBackdrop").classList.add("open");
@@ -16200,7 +16274,7 @@ function openCompare() {
   });
   const cmpTable = document.getElementById("compareTable");
   if (cmpTable) cmpTable.classList.toggle("cmp-many", state.compare.length >= 4);
-  cfTrack("compare_open", { centers: state.compare.join(",") });
+  cfTrack("compare_open", { count: state.compare.length });
   document.getElementById("compareBackdrop").classList.add("open");
 }
 
@@ -16257,6 +16331,7 @@ function renderEvents() {
 }
 
 function switchTab(tab, opts) {
+  const prevTab = state.tab;
   state.tab = tab;
   document.getElementById("tab-explore").classList.toggle("hidden", tab !== "explore");
   document.getElementById("tab-events").classList.toggle("hidden", tab !== "events");
@@ -16268,6 +16343,10 @@ function switchTab(tab, opts) {
   renderCompareBar();
   syncUrlState();
   document.body.classList.toggle("tab-explore-on", tab === "explore");
+  if (tab === "b2b") {
+    if (prevTab !== "b2b") cfTrack("b2b_form_view", { referrer_tab: prevTab });
+    else if (opts && opts.initial) cfTrack("b2b_form_view", { referrer_tab: "direct" });
+  }
   if (tab === "explore") cfMapRefresh();
   if (!opts || opts.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -16463,6 +16542,7 @@ document.querySelectorAll("#regionBar [data-r], #regionChips [data-r]").forEach(
     state.gu = "전체";
     shownCount = PAGE_SIZE;
     cfTrack("filter_use", { filter: "region", value: state.region });
+    cfTrackFilterChange("region", state.region);
     renderExplore();
   };
 });
@@ -16472,6 +16552,7 @@ document.querySelectorAll("#tierBar [data-tier]").forEach(btn => {
     state.tier = btn.dataset.tier;
     shownCount = PAGE_SIZE;
     cfTrack("filter_use", { filter: "tier", value: state.tier });
+    cfTrackFilterChange("tier", state.tier);
     renderExplore();
   };
 });
@@ -16484,6 +16565,7 @@ document.querySelectorAll("#quickChips [data-quick]").forEach(btn => {
     else { state.theme = state.theme === q ? null : q; }
     shownCount = PAGE_SIZE;
     cfTrack("filter_use", { filter: "quick", value: q });
+    cfTrackFilterChange("quick", q);
     renderExplore();
   };
 });
@@ -16493,6 +16575,7 @@ document.querySelectorAll(".theme-tile").forEach(btn => {
     state.theme = state.theme === btn.dataset.theme ? null : btn.dataset.theme;
     shownCount = PAGE_SIZE;
     cfTrack("filter_use", { filter: "theme", value: state.theme || "all" });
+    cfTrackFilterChange("theme", state.theme || "all");
     renderExplore();
   };
 });
@@ -16503,6 +16586,7 @@ document.querySelectorAll("[data-filter-group] [data-v]").forEach(btn => {
     state[key] = btn.dataset.v;
     shownCount = PAGE_SIZE;
     cfTrack("filter_use", { filter: key, value: btn.dataset.v });
+    cfTrackFilterChange(key, btn.dataset.v);
     renderExplore();
   };
 });
@@ -16578,6 +16662,14 @@ document.getElementById("resetFilters").onclick = () => {
   renderAll();
 };
 document.querySelectorAll(".nav-btn, .nav-link, [data-tab-nav]").forEach(b => b.onclick = () => switchTab(b.dataset.tab || b.dataset.tabNav));
+
+// ── 신규 B2B CTA (특수검진 결과 상단 안내 바 · 비교 모달 하단) ──
+document.querySelectorAll("[data-b2b-cta]").forEach(btn => btn.onclick = () => {
+  const placement = btn.dataset.b2bCta;
+  cfTrack("b2b_cta_click", { placement: placement });
+  if (placement === "compare_modal") document.getElementById("compareBackdrop").classList.remove("open");
+  switchTab("b2b");
+});
 
 // ── 좌측 상단 로고 클릭 → 검색·필터 초기화 후 처음 화면(건강검진 찾기)으로 ──
 const brandHomeEl = document.getElementById("brandHome");
@@ -16679,16 +16771,25 @@ document.getElementById("corrCopy").onclick = () => {
   }, () => { btn.textContent = "위 내용을 길게 눌러 복사"; });
 };
 
-// ── 외부(공식) 링크 클릭 추적 (캡처 단계) ───────────────────
+// ── 외부(공식) 링크 · 전화 클릭 추적 (캡처 단계) ───────────────────
 document.addEventListener("click", (e) => {
   const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
   if (!a) return;
   const href = a.getAttribute("href") || "";
-  if (href.indexOf("http") !== 0) return;
   const detailEl = a.closest("[data-detail]");
   const centerEl = a.closest("[data-center]");
-  const center = (detailEl && detailEl.dataset.detail) || (centerEl && centerEl.dataset.center) || "";
+  const cmpEl = a.closest("[data-cmp-col]");
+  const center = (detailEl && detailEl.dataset.detail) || (centerEl && centerEl.dataset.center) || (cmpEl && cmpEl.dataset.cmpCol) || "";
+  if (href.indexOf("tel:") === 0) {
+    cfTrack("phone_click", { clinic_id: center });
+    return;
+  }
+  if (href.indexOf("http") !== 0) return;
   cfTrack("outbound_official_click", { href: a.href, center: center });
+  if (center) {
+    const outMeta = cfClinicMeta(center);
+    cfTrack("clinic_outbound", { clinic_id: center, tier: outMeta.tier });
+  }
 }, true);
 
 // ── 국가검진(공단검진) 대상·항목 조회 ─────────────────────────────
@@ -16750,6 +16851,13 @@ function nhisRender() {
   }
   NHIS.birth = birth;
   const year = NHIS.year;
+  /* 공단검진 조회 완료: 계산기는 버튼 없이 입력 즉시 결과가 나오므로, 유효한 출생연도로 결과가 산출되는 시점에 1회 집계
+     — GA4에는 exam_year만 전송하고 출생연도·성별·연령대(year_group)는 절대 보내지 않는다. */
+  const nhisTrackKey = birth + "|" + NHIS.gender + "|" + year;
+  if (NHIS._lastTracked !== nhisTrackKey) {
+    NHIS._lastTracked = nhisTrackKey;
+    cfTrack("nhis_calc_submit", { exam_year: year });
+  }
   const isMale = NHIS.gender === "m";
   const age = year - birth;
   const parity = nhisParityMatch(birth, year);
@@ -17271,14 +17379,15 @@ cfMapInit();
 readUrlState();
 renderThemeCounts();
 document.body.classList.toggle("tab-explore-on", state.tab === "explore");
-if (state.tab && state.tab !== "explore") switchTab(state.tab);
+if (state.tab && state.tab !== "explore") switchTab(state.tab, { initial: true });
 renderAll();
 
 </script>
 <script>
-/* ══════════════ 케어핏 DNA 이중나선 인트로 (5.8초 · 캔버스 2D · 외부 의존성 0) ══════════════
+/* ══════════════ 케어핏 DNA 이중나선 인트로 (풀 5.8초 / 모바일 축약 · 캔버스 2D · 외부 의존성 0) ══════════════
    타임라인(ms): P1 분자 비행 0–950 · P2 나선 고정 820–1350 · P3 브랜드 모프 1320–2080
-                 P4 태그라인 1860–2380 · P4.5 3.0초 홀드 2380–5380 · P5 페이드아웃 5380–5800
+                 P4 태그라인 1860–2380 · P4.5 홀드(풀 3.0초 2380–5380 / 축약 1.5초 2380–3880) · P5 페이드아웃(420ms)
+   모드(window.__cfDnaIntroMode): 풀 full=5800ms · 모바일 축약 short=4300ms (게이트 스크립트가 결정)
    본문 .app 은 처음부터 그대로 렌더되고, 이 오버레이만 위(z-index 9999)에 덮었다가
    종료 또는 건너뛰기(버튼 · Esc · Space) 시 부드럽게 사라진 뒤 DOM에서 제거된다. ══════════════ */
 (function () {
@@ -17291,13 +17400,21 @@ renderAll();
   if (!ctx) { if (introEl.parentNode) introEl.parentNode.removeChild(introEl); window.__cfDnaIntroPending = false; return; }
 
   /* ───────────── 타임라인 (ms) ───────────── */
-  var DUR = 5800;
-  var TL = {
+  var MODE = window.__cfDnaIntroMode === 'short' ? 'short' : 'full';
+  var DUR = MODE === 'short' ? 4300 : 5800;
+  var TL = MODE === 'short' ? {
     rungIn: 820, rungDur: 480,
     morph: [1320, 2080],
     tag1: [1860, 2260],
     tag2: [1980, 2380],
-    hold: [2380, 5380],
+    hold: [2380, 3880],   /* 문구 후 1.5초 대기 */
+    out: [3880, 4300]
+  } : {
+    rungIn: 820, rungDur: 480,
+    morph: [1320, 2080],
+    tag1: [1860, 2260],
+    tag2: [1980, 2380],
+    hold: [2380, 5380],   /* 문구 후 3.0초 대기 */
     out: [5380, 5800]
   };
 
@@ -17751,6 +17868,7 @@ renderAll();
 
   window.__carefitIntro = {
     duration: DUR,
+    mode: MODE,
     timeline: TL,
     skip: skip,
     get time() { return t; },
