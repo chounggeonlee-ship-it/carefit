@@ -42,7 +42,7 @@ GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌�
 
 ## 3. D0 체크리스트 (공개 URL 오픈 당일)
 
-- [ ] (선택) **분석 도구 연동**: 화면에는 보이지 않는 `cfTrack(name, params)` 훅만 남겨 두었습니다. 페이지에 분석 도구의 `gtag` 함수가 정의돼 있을 때만 이벤트가 넘어가며, 없으면 아무 일도 하지 않습니다.
+- [x] **분석 도구 연동(완료 · 2026-12-25)**: `index.html` `<head>`에 GA4 공식 `gtag.js` 스니펫(측정 ID `G-S8ZS8NPJ53`)을 넣었습니다. `cfTrack(name, params)` 훅이 `window.gtag('event', ...)`로 이벤트를 전송합니다.
 - [x] **실제 URL로 치환(완료)**: 커스텀 도메인 `https://care-fithealth.com/` 기준으로 `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`·`JSON-LD(@id·url·target)`·`rel="alternate"` RSS, `robots.txt`의 `Sitemap`, `sitemap.xml`의 `loc`, `rss.xml`의 채널·아이템 링크·이미지 주소를 반영했습니다. (사이트 내부 링크는 모두 상대 경로 `./`라 루트(`/`) 제공 시에도 그대로 동작합니다.)
 - [ ] **Google Search Console** 등록 → 속성 추가(URL 접두어: `https://care-fithealth.com/`) → 소유확인(HTML 태그) → `sitemap.xml`·`rss.xml` 제출
       → 발급받은 코드를 `index.html`의 `<!-- [D0] 검색엔진 소유확인 ... -->` 주석 안 `<meta name="google-site-verification" ...>`에 넣고 주석을 풉니다(임의 코드 금지).
@@ -126,3 +126,9 @@ GitHub Pages에서 무료로 바로 배포할 수 있도록 외부 서버·빌�
 - **최대 비교 인원 3 → 4곳**: `MAX_COMPARE = 4`(비교 바 카운터 `n/4곳`, URL `?cmp=id1,id2,id3,id4`, 4곳 선택 시 `.cmp-table.cmp-many` 적용으로 모바일 가로 스크롤에서 열 최소 폭 172px 유지).
 - **GA4 플레이스홀더**: 측정 ID(`G-XXXXXXXXXX`)는 임의로 넣지 않았고 `<head>`에 교체 안내 주석만 추가했습니다. 차트·분석 이벤트는 기존 `cfTrack()` 훅(`window.gtag` 있을 때만 전송) 그대로입니다.
 - **모달 z-index 수정**: 데스크톱 지도 범례(`z-index: 650`)·Leaflet 컨트롤(`800~1000`)이 비교/상세 모달(`.backdrop`) 위로 떠서 비교표를 가리던 문제를 고쳐 `.backdrop`을 `z-index: 1100`으로 올렸습니다(모바일 전체지도 1200 · DNA 인트로 9999 아래 유지).
+
+## 10. GA4 연동 (2026-12-25)
+
+- **측정 ID `G-S8ZS8NPJ53`**: `index.html` `<head>`의 플레이스홀더 주석을 공식 `gtag.js` 스니펫으로 교체했습니다(async 스크립트 + `window.dataLayer` + `gtag('js'/'config')`). 기존 `cfTrack()` 훅은 그대로 두어 `window.gtag('event', ...)`로 같은 이벤트(`filter_use`, `outbound_official_click`, `detail_open`, `compare_open`, `share_copy`, `correction_open` 등)가 전송됩니다.
+- **개인정보처리방침**: `privacy.html` 5항을 `쿠키·방문 통계(Google Analytics 4)`로 갱신(수집 항목·개인 식별 불가·Google LLC 처리·보유기간 최대 14개월·거부 방법 안내), 6항과 요약·시행일(2026-12-25)을 맞춰 갱신했습니다.
+- **보존 확인**: `naver-site-verification`·`google-site-verification` 태그, DNA 인트로(5.8초), 102곳·특수검진 46곳·비교 102열, 5등급 바, 세부권역 접기, `B2B 문의`, `contact@care-fithealth.com` 공개 주소 모두 그대로입니다.
