@@ -6,7 +6,7 @@
     <atom:link href="https://care-fithealth.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>수도권 건강검진 102곳 비교·국가검진 항목 조회 안내. 서울·경기·인천 102개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했습니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://care-fithealth.com/og-image.png</url>
       <title>케어핏 - 수도권 건강검진 102곳 비교</title>
@@ -46,6 +46,27 @@
       <guid isPermaLink="true">https://care-fithealth.com/?tab=events</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>수도권 검진센터의 공식 홈페이지 공개 이벤트·프로모션을 한곳에서 비교해 보세요.</description>
+    </item>
+    <item>
+      <title>2027 국가건강검진 대상자 조회 · 2027 공단검진 항목 총정리</title>
+      <link>https://care-fithealth.com/2027-nhis/</link>
+      <guid isPermaLink="true">https://care-fithealth.com/2027-nhis/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년은 홀수 출생연도가 공단검진 차수입니다. 짝수·홀수 출생연도 기준과 일반검진 공통·성별·연령별 항목, 6대 국가암검진 주기·연령을 표로 정리하고 내 항목을 바로 조회해 보세요.</description>
+    </item>
+    <item>
+      <title>특수건강진단기관 수도권 46곳 — 서울·경기·인천 특수검진 병원 목록</title>
+      <link>https://care-fithealth.com/special-exam/</link>
+      <guid isPermaLink="true">https://care-fithealth.com/special-exam/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>고용노동부 2026년 12월 공표 기준 수도권 특수건강진단기관 46곳(서울 23·경기 15·인천 8)을 권역별로 정리했습니다. 등급·전화·공식 링크와 임직원 단체검진 B2B 문의를 확인하세요.</description>
+    </item>
+    <item>
+      <title>마곡 건강검진 · 강서구 건강검진 병원 14곳 비교</title>
+      <link>https://care-fithealth.com/regions/magok/</link>
+      <guid isPermaLink="true">https://care-fithealth.com/regions/magok/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>마곡·강서구 검진센터 14곳(강서구 13곳·양천구 목동 1곳)의 등급·특수검진 지정 여부·공개 가격과 공식 예약 링크를 카드형으로 비교해 보세요.</description>
     </item>
   </channel>
 </rss>
