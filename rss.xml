@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>케어핏 - 수도권 건강검진 102곳 비교</title>
+    <title>케어핏 - 수도권 건강검진 118곳 비교</title>
     <link>https://care-fithealth.com/</link>
     <atom:link href="https://care-fithealth.com/rss.xml" rel="self" type="application/rss+xml" />
-    <description>수도권 건강검진 102곳 비교·국가검진 항목 조회 안내. 서울·경기·인천 102개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했습니다.</description>
+    <description>수도권 건강검진 118곳 비교·국가검진 항목 조회 안내. 서울·경기·인천 118개 검진센터의 공개 가격·이벤트·공식 예약 링크와 국가건강검진(공단검진) 대상·항목을 정리했습니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://care-fithealth.com/og-image.png</url>
-      <title>케어핏 - 수도권 건강검진 102곳 비교</title>
+      <title>케어핏 - 수도권 건강검진 118곳 비교</title>
       <link>https://care-fithealth.com/</link>
     </image>
     <item>
-      <title>케어핏 - 수도권 건강검진 102곳 비교 · 가격·국가검진 항목</title>
+      <title>케어핏 - 수도권 건강검진 118곳 비교 · 가격·국가검진 항목</title>
       <link>https://care-fithealth.com/</link>
       <guid isPermaLink="true">https://care-fithealth.com/</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>수도권 22개 권역 102개 검진센터(서울 54·경기 39·인천 9)의 공개 가격·이벤트·운영시간·공식 예약 링크를 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 항목을 확인하세요.</description>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>수도권 24개 권역 118개 검진센터(서울 54·경기 39·인천 25)의 공개 가격·이벤트·운영시간·공식 예약 링크를 비교하고, 올해 내 국가건강검진(공단검진) 대상 여부와 항목을 확인하세요.</description>
     </item>
     <item>
       <title>올해 국가검진(공단검진) 대상과 항목 확인</title>
@@ -27,11 +27,11 @@
       <description>일반건강검진 대상 차수(출생연도 짝·홀수)와 공통·성별·연령별 항목, 6대 국가암검진을 2026년·2027년 기준으로 확인하세요.</description>
     </item>
     <item>
-      <title>수도권 22개 권역별 건강검진센터 안내</title>
+      <title>수도권 24개 권역별 건강검진센터 안내</title>
       <link>https://care-fithealth.com/#regions</link>
       <guid isPermaLink="true">https://care-fithealth.com/#regions</guid>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>서울 8개 권역, 경기 9개 권역, 인천 4개 권역의 검진센터를 한눈에.</description>
+      <description>서울 8개 권역, 경기 10개 권역, 인천 6개 권역의 검진센터를 한눈에.</description>
     </item>
     <item>
       <title>수도권 건강검진 비교 자주 묻는 질문</title>
@@ -55,11 +55,11 @@
       <description>2027년은 홀수 출생연도가 공단검진 차수입니다. 짝수·홀수 출생연도 기준과 일반검진 공통·성별·연령별 항목, 6대 국가암검진 주기·연령을 표로 정리하고 내 항목을 바로 조회해 보세요.</description>
     </item>
     <item>
-      <title>특수건강진단기관 수도권 46곳 — 서울·경기·인천 특수검진 병원 목록</title>
+      <title>특수건강진단기관 수도권 58곳 — 서울·경기·인천 특수검진 병원 목록</title>
       <link>https://care-fithealth.com/special-exam/</link>
       <guid isPermaLink="true">https://care-fithealth.com/special-exam/</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>고용노동부 2026년 12월 공표 기준 수도권 특수건강진단기관 46곳(서울 23·경기 15·인천 8)을 권역별로 정리했습니다. 등급·전화·공식 링크와 임직원 단체검진 B2B 문의를 확인하세요.</description>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>고용노동부 2026년 12월 공표 기준 수도권 특수건강진단기관 58곳(서울 23·경기 15·인천 20)을 권역별로 정리했습니다. 등급·전화·공식 링크와 임직원 단체검진 B2B 문의를 확인하세요.</description>
     </item>
     <item>
       <title>마곡 건강검진 · 강서구 건강검진 병원 14곳 비교</title>
@@ -83,11 +83,11 @@
       <description>분당·성남(판교 포함) 건강검진 병원 6곳(분당 4곳·서현 1곳·판교 1곳)의 등급·특수검진 지정 여부·공개 가격과 공식 예약 링크를 카드형으로 비교해 보세요.</description>
     </item>
     <item>
-      <title>인천 건강검진 · 송도·남동·부평 등 인천 건강검진 병원 9곳 비교</title>
+      <title>인천 건강검진 · 송도·남동·부평·주안 등 인천 건강검진 병원 25곳 비교</title>
       <link>https://care-fithealth.com/regions/incheon/</link>
       <guid isPermaLink="true">https://care-fithealth.com/regions/incheon/</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>인천 건강검진 병원 9곳(송도·연수 2곳·구월·남동 2곳·부평·계양 3곳·서구·검단 2곳)의 등급·특수검진 지정 여부·공개 가격과 공식 예약 링크를 카드형으로 비교해 보세요.</description>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>인천 건강검진 병원 25곳(송도·연수 4곳·구월·남동 3곳·부평·계양 5곳·서구·검단 4곳·미추홀·주안 4곳·제물포·영종 5곳)의 등급·특수검진 지정 여부·공개 가격과 공식 예약 링크를 카드형으로 비교해 보세요.</description>
     </item>
     <item>
       <title>파주 건강검진 · 금촌·운정·문산 건강검진 병원 4곳 비교</title>
