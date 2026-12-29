@@ -595,8 +595,8 @@
     width: 100%;
     max-width: 600px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
   }
   .nav-btn {
     border: none;
@@ -608,7 +608,8 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    font-size: 11.5px;
+    font-size: 11px;
+    white-space: nowrap;
     font-weight: 700;
     color: var(--ink-3);
     cursor: pointer;
@@ -1243,7 +1244,7 @@
   /* ══════════════════════════════════════════════════════════════
      케어핏 초미니멀 UX 레이어 (2026-12-23 · Gemini 합의 반영)
      · 첫 화면 4층: 컴팩트 헤더 → 검색 → 권역/빠른칩 → 리스트 메타
-     · 카드 3~4줄 · 초기 10곳 + 더 보기 · 나머지는 상세 시트/탭/하단
+     · 카드 3~4줄 · 초기 5곳 + 더 보기(5곳씩) · 나머지는 상세 시트/탭/하단
      · 중립 톤 + 포인트 컬러 1개(딥틸 #0A6C6E) · 터치 영역 44px
      ══════════════════════════════════════════════════════════════ */
   :root {
@@ -1424,7 +1425,7 @@
   }
   @media (min-width: 1200px) {
     .app { max-width: 1240px; }
-    .topbar-inner, .explore-top, .content, .site-footer { max-width: 1200px; }
+    .topbar-inner, .explore-top, .content, .guide-page, .site-footer { max-width: 1200px; }
     .grid { gap: 12px; }
   }
   @media (max-width: 400px) {
@@ -1492,6 +1493,11 @@
   .seo-guide .faq-item p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
   .seo-guide .faq-item summary { font-size: 13.5px; }
   @media (min-width: 720px) { .seo-region-list { grid-template-columns: 1fr 1fr; gap: 10px 18px; } }
+
+  /* ── 이용 가이드 탭 (2026-12-29): 이용법·권역 안내·FAQ를 한 탭에 모음 ── */
+  .guide-page { max-width: 1088px; margin: 0 auto; padding: 0 16px 24px; }
+  .guide-page .tab-panel-head { padding: 24px 0 8px; }
+  .guide-page .seo-guide { margin: 10px 0 0; }
 
   /* ── 2026-12-24 소비자용 화면: 히어로 헤드라인 · 푸터 ── */
   .hero-head { padding: 6px 0 14px; }
@@ -1582,6 +1588,18 @@
   .cf-pop-open:active { transform: scale(.97); }
   .cf-pop-dir { flex: 0 0 auto; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) !important; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; text-decoration: none !important; white-space: nowrap; }
   .cf-pop-dir:hover { border-color: #0A6C6E; color: #0A6C6E !important; }
+
+  /* 지도 마커 hover 미리보기 툴팁 (2026-12-29 · 데스크톱 hover 기기 전용) */
+  .leaflet-tooltip.cf-hover-tip { padding: 0; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 14px 34px rgba(7,30,32,.24); white-space: normal; pointer-events: none; }
+  .leaflet-tooltip.cf-hover-tip::before { display: none; }
+  .cf-hover-tip .cf-tip { padding: 10px 12px 10px; width: max-content; min-width: 176px; max-width: 236px; }
+  .cf-hover-tip .cf-pop-name { margin: 0 0 3px; padding-right: 0; font-size: 13.5px; line-height: 1.35; }
+  .cf-hover-tip .cf-pop-meta { margin: 0 0 4px; font-size: 11.5px; }
+  .cf-hover-tip .cf-pop-special { margin: 0 0 4px; }
+  .cf-hover-tip .cf-pop-special .tag-special { font-size: 10.5px; }
+  .cf-hover-tip .cf-pop-price { margin: 0; font-size: 13.5px; }
+  .cf-hover-tip .cf-pop-price span { font-size: 11.5px; }
+  .cf-hover-tip .cf-pop-price.none { font-size: 12px; }
 
   .card.map-active { border-color: #0A6C6E; box-shadow: 0 0 0 2px #0A6C6E, var(--shadow-md); }
 
@@ -4109,6 +4127,7 @@
         <button type="button" class="nav-link" data-tab-nav="events">이벤트</button>
         <button type="button" class="nav-link" data-tab-nav="saved">관심</button>
         <button type="button" class="nav-link" data-tab-nav="guide">예약안내</button>
+        <button type="button" class="nav-link" data-tab-nav="howto">이용 가이드</button>
         <button type="button" class="nav-link" data-tab-nav="b2b">B2B 문의</button>
       </nav>
       <button type="button" class="info-badge" id="infoBadge" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="info-badge-full">공식 정보 기준 · 광고 아님</span><span class="info-badge-short">공식 정보 기준</span></button>
@@ -5977,7 +5996,7 @@
       </div>
     </article>
       </div>
-      <div class="more-row"><button type="button" class="more-btn" id="moreBtn">더 보기 (남은 108곳)</button></div>
+      <div class="more-row"><button type="button" class="more-btn" id="moreBtn">더 보기 (+5곳 · 남은 113곳)</button></div>
       <div class="empty hidden" id="exploreEmpty">
         <h3>조건에 맞는 검진센터가 없어요</h3>
         <p>필터를 초기화하거나 검색어를 바꿔 보세요.</p>
@@ -6200,64 +6219,6 @@
         </div>
         <div class="share-note hidden" id="shareNote" role="status"></div>
       </div>
-      <section class="seo-guide" id="guide-info" aria-labelledby="seoGuideTitle">
-        <div class="seo-card">
-          <h2 id="seoGuideTitle">건강검진 비교, 이렇게 활용하세요</h2>
-          <p>케어핏은 수도권 건강검진 118곳 비교·국가검진 항목 조회를 돕는 무료 서비스예요. 서울·경기·인천 118개 검진센터(서울 54곳 · 경기 39곳 · 인천 25곳)의 공식 홈페이지 공개 정보를 정리했어요. 서울 8개 권역, 경기 10개 권역, 인천 6개 권역까지 가격·이벤트·운영시간·공식 예약 링크 기준으로 비교해 볼 수 있어요.</p>
-          <p>표시된 가격은 각 병원 공식 홈페이지에 공개된 패키지 기준(2026-12-28 확인)이고, 요금을 공개하지 않는 센터는 추정하지 않고 ‘홈페이지 문의’로 표시해요. ‘정보 공개순’은 가격 공개(+2) · 테마 정보 공개(+1) · 이벤트 공개(+1) 합산순이며 동률 시 가나다순(광고·제휴 무관)이에요. 예약과 결제는 각 병원 공식 페이지나 전화로 진행해요. 기관 종별 ‘상급종합’ 표기는 2027-01-01 시행 제6기(2027~2029) 상급종합병원 지정 명단(보건복지부 2026-12-23 발표, 2026-12-29 확인) 기준이에요.</p>
-          <p><strong>국가건강검진(공단검진)과 종합검진이 헷갈린다면?</strong> 국가건강검진은 국민건강보험공단이 비용을 부담하는 기본 검진으로 출생연도 홀·짝 차수와 연령에 따라 항목이 정해지고, 종합검진은 병원이 자체 구성한 유료 패키지예요.</p>
-        </div>
-        <div class="seo-card" id="regions">
-          <h2>수도권 24개 권역별 건강검진센터 안내</h2>
-          <p>권역 이름을 누르면 위 목록이 해당 지역(시·도·권역)으로 바로 좁혀져요.</p>
-          <ul class="seo-region-list">
-            <li><button type="button" class="seo-region-btn" data-region-jump="gangseo">강서·마곡</button> (<span data-region-count="gangseo">14</span>곳) — 마곡·가양·화곡·등촌과 목동 일대. 내과 의원부터 대학병원·전문검진기관까지 선택지가 가장 넓어요. 2026년 12월 문을 연 르웨스트헬스케어의원(르웨스트시티 D동, 특수건강진단기관 신규 지정)도 있어요.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="gangnam">강남·서초</button> (<span data-region-count="gangnam">9</span>곳) — 삼성서울병원·서울성모병원 등 상급종합병원과 강남세브란스병원·KMI 강남·하나로 강남·서울대 강남센터, 강남·서초 의원급 검진센터.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="songpa">송파·강동</button> (<span data-region-count="songpa">4</span>곳) — 서울아산병원, 강동경희대·강동성심병원, 한국건강관리협회 서울강남지부.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="yeouido">여의도·영등포</button> (<span data-region-count="yeouido">4</span>곳) — 여의도성모병원, 한림대 강남성심병원, KMI 여의도검진센터, 명지성모병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="downtown">도심(종로·중구·용산)</button> (<span data-region-count="downtown">7</span>곳) — 서울대병원, 강북삼성병원, 세브란스 헬스체크업, 순천향대 서울병원, KMI 광화문검진센터, 하나로 종로센터, GC녹십자아이메드 강북의원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="mapo">마포·서대문·은평</button> (<span data-region-count="mapo">4</span>곳) — 서울메디케어·서울DMC건강의원, 동신병원, 은평성모병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="northeast">동북(노원·성북·동대문·광진)</button> (<span data-region-count="northeast">6</span>곳) — 고대안암·경희대·건국대·한양대병원, 노원을지대병원, 한국건강관리협회 서울동부지부.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="south">남부(구로·금천·동작·관악)</button> (<span data-region-count="south">6</span>곳) — 고대구로병원, 구로성심병원, 중앙대병원, 서울특별시보라매병원, 에이치플러스 양지병원, 대한산업보건협회 서울지역본부(가산).</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="gimpo-bucheon">김포·부천·광명</button> (<span data-region-count="gimpo-bucheon">6</span>곳) — 김포우리병원·뉴고려병원, 순천향대 부천병원·부천성모병원·부천세종병원, 중앙대 광명병원 소하검진센터.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="goyang">고양·일산</button> (<span data-region-count="goyang">5</span>곳) — 국민건강보험 일산병원, 국립암센터, 일산백병원, 동국대 일산병원, 명지병원 종합건강진단센터(덕양구 화정).</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="paju">파주</button> (<span data-region-count="paju">4</span>곳) — 경기도의료원 파주병원(금촌), 메디인병원(금촌), 운정와이즈병원(운정), 문산중앙병원(문산).</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="uijeongbu">의정부</button> (<span data-region-count="uijeongbu">3</span>곳) — 의정부성모병원, 의정부을지대학교병원, 대한산업보건협회 경기북부지역본부.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="seongnam">성남·분당</button> (<span data-region-count="seongnam">6</span>곳) — 분당서울대병원, 분당차병원, 분당제생병원, 필립메디컬센터, 메디피움 분당·판교.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="guri">구리</button> (<span data-region-count="guri">1</span>곳) — 한양대학교구리병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="suwon">수원·화성(동탄)</button> (<span data-region-count="suwon">7</span>곳) — 아주대병원, 성빈센트병원, KMI 수원검진센터, 한국건강관리협회 경기지부, 한림대 동탄성심병원(동탄), 동탄시티병원, 대한산업보건협회 경기지역본부(인계동).</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="yongin">용인</button> (<span data-region-count="yongin">2</span>곳) — 용인세브란스병원 헬스체크업, 강북삼성수원의원(강북삼성병원 수원종합건진센터).</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="anyang-ansan">안양·안산</button> (<span data-region-count="anyang-ansan">4</span>곳) — 한림대 성심병원(평촌), 고려대 안산병원, 대한산업보건협회 경기서부지역본부(안산), 근로복지공단 안산병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="pyeongtaek">평택</button> (<span data-region-count="pyeongtaek">1</span>곳) — 평택성모병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-songdo">송도·연수</button> (<span data-region-count="incheon-songdo">4</span>곳) — 나사렛국제병원, 인천적십자병원, 지안의원, 진헬스의원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-guil">구월·남동</button> (<span data-region-count="incheon-guil">3</span>곳) — 가천대 길병원, 한국건강관리협회 인천지부, 인천힘찬종합병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-bupyeong">부평·계양</button> (<span data-region-count="incheon-bupyeong">5</span>곳) — 인천성모병원, 한림병원, 근로복지공단 인천병원, 인천세종병원, 부평세림병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-seogu">서구·검단</button> (<span data-region-count="incheon-seogu">4</span>곳) — 국제성모병원, 검단탑병원, 나은병원 청담검진센터, 온누리병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-michuhol">미추홀·주안</button> (<span data-region-count="incheon-michuhol">4</span>곳) — 인천사랑병원, 현대유비스병원, 아인병원, 곧바로병원.</li>
-            <li><button type="button" class="seo-region-btn" data-region-jump="incheon-jemulpo">제물포·영종</button> (<span data-region-count="incheon-jemulpo">5</span>곳) — 인하대병원, 인천광역시의료원, 인천백병원, 인천기독병원, 영종국제병원.</li>
-          </ul>
-        </div>
-        <div class="seo-card" id="nhis-guide">
-          <h2>국가건강검진(공단검진) 대상과 항목</h2>
-          <p>일반건강검진은 만 20세 이상 중 출생연도 끝자리가 짝수면 짝수년도, 홀수면 홀수년도에 받아요(비사무직 직장가입자는 매년). 공통 항목에 더해 성별·연령에 따라 이상지질혈증, B형간염, 골밀도, 인지기능장애, 정신건강 검사 등이 추가되고, 만 40세 이상은 위암·간암, 만 50세 이상은 대장암 등 6대 국가암검진 대상이 될 수 있어요. 2027년 1월 1일 검진분부터는 흉부 X선이 50세 이상(20~49세는 고위험 직업군 70개 직종)만 기본 대상이에요.</p>
-          <p>출생연도와 성별만으로 올해(2026년) 또는 내년(2027년) 내 항목을 미리 확인해 볼 수 있어요. 입력한 정보는 저장되거나 전송되지 않아요.</p>
-          <p><button type="button" class="seo-region-btn" data-nhis-open>내 국가검진(공단검진) 항목 확인하기 ›</button></p>
-        </div>
-        <div class="seo-card" id="faq">
-          <h2>수도권 건강검진 비교 자주 묻는 질문</h2>
-          <details class="faq-item"><summary>국가건강검진 대상인지 어떻게 확인하나요?</summary><p>대상 여부와 주기는 국민건강보험공단(1577-1000)에서 확인할 수 있어요. 일반건강검진은 출생연도 끝자리가 짝수면 짝수년도, 홀수면 홀수년도에 받고, 비사무직 직장가입자는 매년 대상이에요. 케어핏 첫 화면의 ‘국가검진 내 항목 확인’에서도 출생연도와 성별만으로 올해 대상 여부와 항목을 미리 확인할 수 있어요.</p></details>
-        <details class="faq-item"><summary>케어핏에서 바로 예약하나요?</summary><p>아니요. 케어핏은 무료 비교·안내 서비스이고, 예약·결제는 각 병원 공식 페이지나 전화로 진행돼요.</p></details>
-        <details class="faq-item"><summary>표시된 가격이 실제 결제 금액과 같나요?</summary><p>각 병원 공식 홈페이지에 공개된 최저가(2026-12-28 확인)예요. 선택검사·수면비 등에 따라 달라질 수 있으니 상세 시트와 공식 페이지에서 확인하세요.</p></details>
-        <details class="faq-item"><summary>수면내시경 추가비용은 병원마다 다른가요?</summary><p>병원마다 수면비 포함 여부가 달라요. 각 센터 상세 시트의 공개 패키지 내용과 ‘꼭 확인하세요’를 확인해 주세요.</p></details>
-        <details class="faq-item"><summary>가격이 공개되지 않은 센터는 왜 있나요?</summary><p>홈페이지에 요금을 공개하지 않는 센터는 가격을 추정하지 않고 ‘가격 미공개’로 표시해요. 전화나 홈페이지로 문의해 주세요.</p></details>
-        <details class="faq-item"><summary>수도권 건강검진 비용은 보통 얼마인가요?</summary><p>병원과 검진 구성에 따라 차이가 커요. 케어핏에 공개된 시작 가격은 15만원대부터 수백만원대까지 다양하고, MRI·정밀검사·숙박이 포함된 패키지는 더 높아질 수 있어요. 공개 가격이 없는 센터는 ‘홈페이지 문의’로 표시하니 정확한 비용은 각 센터 공식 안내에서 확인하세요.</p></details>
-        <details class="faq-item"><summary>국가건강검진과 종합검진(민간 검진)은 어떻게 다른가요?</summary><p>국가건강검진(공단검진)은 국민건강보험공단이 비용을 부담하는 기본 검진으로, 대상 연령·주기에 따라 공통 항목과 성·연령별 항목, 6대 암검진을 받아요. 종합검진은 병원이 자체 구성한 유료 패키지로 초음파·MRI·내시경 등 검사 범위와 비용이 센터마다 달라요.</p></details>
-        <details class="faq-item"><summary>올해 내가 받아야 할 국가검진 항목은 어떻게 확인하나요?</summary><p>케어핏 첫 화면 위의 ‘올해 국가검진(공단검진) 내 항목 확인’을 눌러 출생연도와 성별을 고르면 일반검진 대상 차수, 공통·성별·연령별 항목, 6대 암검진을 2026년·2027년 기준으로 바로 볼 수 있어요. 2027년 1월 1일 검진분부터는 흉부 X선이 50세 이상(20~49세는 고위험 직업군 70개 직종) 기준으로 바뀌어요. 정확한 대상 여부는 국민건강보험공단(1577-1000) 또는 공단 홈페이지에서 확인하세요.</p></details>
-        <details class="faq-item"><summary>국가건강검진에서 수면내시경 비용도 포함되나요?</summary><p>아니요. 국가암검진 위내시경·대장내시경의 수면비나 용종 제거 등 추가 발생 비용은 일반적으로 본인 부담이에요. 자세한 비용은 검진기관에 문의하세요.</p></details>
-        <details class="faq-item"><summary>주말(토요일)에 검진 가능한 센터는 어떻게 찾나요?</summary><p>첫 화면의 빠른 필터에서 ‘주말’을 누르거나 검색창에 ‘토요일’을 입력하면 주말 검진이 가능한 센터만 볼 수 있어요. 토요일 운영 시간은 센터별로 다르니 공식 안내를 확인하세요.</p></details>
-        <details class="faq-item"><summary>케어핏은 특정 병원을 추천하거나 광고를 받나요?</summary><p>아니요. 케어핏은 광고·제휴 비용을 받지 않으며, 정렬은 광고와 무관하게 가격 공개(+2) · 테마 정보 공개(+1) · 이벤트 공개(+1) 합산순(동률 시 가나다순)이에요. 특정 병원을 알선하거나 할인 중개를 하지 않아요.</p></details>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -9788,6 +9749,73 @@
     </div>
   </section>
 
+  <section id="tab-howto" class="hidden">
+    <div class="guide-page">
+      <div class="tab-panel-head">
+        <h2>이용 가이드</h2>
+        <p>케어핏 사용법, 수도권 24개 권역별 검진센터 안내, 자주 묻는 질문을 한곳에 모았어요.</p>
+      </div>
+        <section class="seo-guide" id="guide-info" aria-labelledby="seoGuideTitle">
+          <div class="seo-card">
+            <h2 id="seoGuideTitle">건강검진 비교, 이렇게 활용하세요</h2>
+            <p>케어핏은 수도권 건강검진 118곳 비교·국가검진 항목 조회를 돕는 무료 서비스예요. 서울·경기·인천 118개 검진센터(서울 54곳 · 경기 39곳 · 인천 25곳)의 공식 홈페이지 공개 정보를 정리했어요. 서울 8개 권역, 경기 10개 권역, 인천 6개 권역까지 가격·이벤트·운영시간·공식 예약 링크 기준으로 비교해 볼 수 있어요.</p>
+            <p>표시된 가격은 각 병원 공식 홈페이지에 공개된 패키지 기준(2026-12-28 확인)이고, 요금을 공개하지 않는 센터는 추정하지 않고 ‘홈페이지 문의’로 표시해요. ‘정보 공개순’은 가격 공개(+2) · 테마 정보 공개(+1) · 이벤트 공개(+1) 합산순이며 동률 시 가나다순(광고·제휴 무관)이에요. 예약과 결제는 각 병원 공식 페이지나 전화로 진행해요. 기관 종별 ‘상급종합’ 표기는 2027-01-01 시행 제6기(2027~2029) 상급종합병원 지정 명단(보건복지부 2026-12-23 발표, 2026-12-29 확인) 기준이에요.</p>
+            <p><strong>국가건강검진(공단검진)과 종합검진이 헷갈린다면?</strong> 국가건강검진은 국민건강보험공단이 비용을 부담하는 기본 검진으로 출생연도 홀·짝 차수와 연령에 따라 항목이 정해지고, 종합검진은 병원이 자체 구성한 유료 패키지예요.</p>
+          </div>
+          <div class="seo-card" id="regions">
+            <h2>수도권 24개 권역별 건강검진센터 안내</h2>
+            <p>권역 이름을 누르면 ‘건강검진 찾기’ 탭으로 이동해 해당 지역(시·도·권역) 목록만 바로 보여줘요.</p>
+            <ul class="seo-region-list">
+              <li><button type="button" class="seo-region-btn" data-region-jump="gangseo">강서·마곡</button> (<span data-region-count="gangseo">14</span>곳) — 마곡·가양·화곡·등촌과 목동 일대. 내과 의원부터 대학병원·전문검진기관까지 선택지가 가장 넓어요. 2026년 12월 문을 연 르웨스트헬스케어의원(르웨스트시티 D동, 특수건강진단기관 신규 지정)도 있어요.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="gangnam">강남·서초</button> (<span data-region-count="gangnam">9</span>곳) — 삼성서울병원·서울성모병원 등 상급종합병원과 강남세브란스병원·KMI 강남·하나로 강남·서울대 강남센터, 강남·서초 의원급 검진센터.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="songpa">송파·강동</button> (<span data-region-count="songpa">4</span>곳) — 서울아산병원, 강동경희대·강동성심병원, 한국건강관리협회 서울강남지부.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="yeouido">여의도·영등포</button> (<span data-region-count="yeouido">4</span>곳) — 여의도성모병원, 한림대 강남성심병원, KMI 여의도검진센터, 명지성모병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="downtown">도심(종로·중구·용산)</button> (<span data-region-count="downtown">7</span>곳) — 서울대병원, 강북삼성병원, 세브란스 헬스체크업, 순천향대 서울병원, KMI 광화문검진센터, 하나로 종로센터, GC녹십자아이메드 강북의원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="mapo">마포·서대문·은평</button> (<span data-region-count="mapo">4</span>곳) — 서울메디케어·서울DMC건강의원, 동신병원, 은평성모병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="northeast">동북(노원·성북·동대문·광진)</button> (<span data-region-count="northeast">6</span>곳) — 고대안암·경희대·건국대·한양대병원, 노원을지대병원, 한국건강관리협회 서울동부지부.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="south">남부(구로·금천·동작·관악)</button> (<span data-region-count="south">6</span>곳) — 고대구로병원, 구로성심병원, 중앙대병원, 서울특별시보라매병원, 에이치플러스 양지병원, 대한산업보건협회 서울지역본부(가산).</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="gimpo-bucheon">김포·부천·광명</button> (<span data-region-count="gimpo-bucheon">6</span>곳) — 김포우리병원·뉴고려병원, 순천향대 부천병원·부천성모병원·부천세종병원, 중앙대 광명병원 소하검진센터.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="goyang">고양·일산</button> (<span data-region-count="goyang">5</span>곳) — 국민건강보험 일산병원, 국립암센터, 일산백병원, 동국대 일산병원, 명지병원 종합건강진단센터(덕양구 화정).</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="paju">파주</button> (<span data-region-count="paju">4</span>곳) — 경기도의료원 파주병원(금촌), 메디인병원(금촌), 운정와이즈병원(운정), 문산중앙병원(문산).</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="uijeongbu">의정부</button> (<span data-region-count="uijeongbu">3</span>곳) — 의정부성모병원, 의정부을지대학교병원, 대한산업보건협회 경기북부지역본부.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="seongnam">성남·분당</button> (<span data-region-count="seongnam">6</span>곳) — 분당서울대병원, 분당차병원, 분당제생병원, 필립메디컬센터, 메디피움 분당·판교.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="guri">구리</button> (<span data-region-count="guri">1</span>곳) — 한양대학교구리병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="suwon">수원·화성(동탄)</button> (<span data-region-count="suwon">7</span>곳) — 아주대병원, 성빈센트병원, KMI 수원검진센터, 한국건강관리협회 경기지부, 한림대 동탄성심병원(동탄), 동탄시티병원, 대한산업보건협회 경기지역본부(인계동).</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="yongin">용인</button> (<span data-region-count="yongin">2</span>곳) — 용인세브란스병원 헬스체크업, 강북삼성수원의원(강북삼성병원 수원종합건진센터).</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="anyang-ansan">안양·안산</button> (<span data-region-count="anyang-ansan">4</span>곳) — 한림대 성심병원(평촌), 고려대 안산병원, 대한산업보건협회 경기서부지역본부(안산), 근로복지공단 안산병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="pyeongtaek">평택</button> (<span data-region-count="pyeongtaek">1</span>곳) — 평택성모병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-songdo">송도·연수</button> (<span data-region-count="incheon-songdo">4</span>곳) — 나사렛국제병원, 인천적십자병원, 지안의원, 진헬스의원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-guil">구월·남동</button> (<span data-region-count="incheon-guil">3</span>곳) — 가천대 길병원, 한국건강관리협회 인천지부, 인천힘찬종합병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-bupyeong">부평·계양</button> (<span data-region-count="incheon-bupyeong">5</span>곳) — 인천성모병원, 한림병원, 근로복지공단 인천병원, 인천세종병원, 부평세림병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-seogu">서구·검단</button> (<span data-region-count="incheon-seogu">4</span>곳) — 국제성모병원, 검단탑병원, 나은병원 청담검진센터, 온누리병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-michuhol">미추홀·주안</button> (<span data-region-count="incheon-michuhol">4</span>곳) — 인천사랑병원, 현대유비스병원, 아인병원, 곧바로병원.</li>
+              <li><button type="button" class="seo-region-btn" data-region-jump="incheon-jemulpo">제물포·영종</button> (<span data-region-count="incheon-jemulpo">5</span>곳) — 인하대병원, 인천광역시의료원, 인천백병원, 인천기독병원, 영종국제병원.</li>
+            </ul>
+          </div>
+          <div class="seo-card" id="nhis-guide">
+            <h2>국가건강검진(공단검진) 대상과 항목</h2>
+            <p>일반건강검진은 만 20세 이상 중 출생연도 끝자리가 짝수면 짝수년도, 홀수면 홀수년도에 받아요(비사무직 직장가입자는 매년). 공통 항목에 더해 성별·연령에 따라 이상지질혈증, B형간염, 골밀도, 인지기능장애, 정신건강 검사 등이 추가되고, 만 40세 이상은 위암·간암, 만 50세 이상은 대장암 등 6대 국가암검진 대상이 될 수 있어요. 2027년 1월 1일 검진분부터는 흉부 X선이 50세 이상(20~49세는 고위험 직업군 70개 직종)만 기본 대상이에요.</p>
+            <p>출생연도와 성별만으로 올해(2026년) 또는 내년(2027년) 내 항목을 미리 확인해 볼 수 있어요. 입력한 정보는 저장되거나 전송되지 않아요.</p>
+            <p><button type="button" class="seo-region-btn" data-nhis-open>내 국가검진(공단검진) 항목 확인하기 ›</button></p>
+          </div>
+          <div class="seo-card" id="faq">
+            <h2>수도권 건강검진 비교 자주 묻는 질문</h2>
+            <details class="faq-item"><summary>국가건강검진 대상인지 어떻게 확인하나요?</summary><p>대상 여부와 주기는 국민건강보험공단(1577-1000)에서 확인할 수 있어요. 일반건강검진은 출생연도 끝자리가 짝수면 짝수년도, 홀수면 홀수년도에 받고, 비사무직 직장가입자는 매년 대상이에요. 케어핏 첫 화면의 ‘국가검진 내 항목 확인’에서도 출생연도와 성별만으로 올해 대상 여부와 항목을 미리 확인할 수 있어요.</p></details>
+          <details class="faq-item"><summary>케어핏에서 바로 예약하나요?</summary><p>아니요. 케어핏은 무료 비교·안내 서비스이고, 예약·결제는 각 병원 공식 페이지나 전화로 진행돼요.</p></details>
+          <details class="faq-item"><summary>표시된 가격이 실제 결제 금액과 같나요?</summary><p>각 병원 공식 홈페이지에 공개된 최저가(2026-12-28 확인)예요. 선택검사·수면비 등에 따라 달라질 수 있으니 상세 시트와 공식 페이지에서 확인하세요.</p></details>
+          <details class="faq-item"><summary>수면내시경 추가비용은 병원마다 다른가요?</summary><p>병원마다 수면비 포함 여부가 달라요. 각 센터 상세 시트의 공개 패키지 내용과 ‘꼭 확인하세요’를 확인해 주세요.</p></details>
+          <details class="faq-item"><summary>가격이 공개되지 않은 센터는 왜 있나요?</summary><p>홈페이지에 요금을 공개하지 않는 센터는 가격을 추정하지 않고 ‘가격 미공개’로 표시해요. 전화나 홈페이지로 문의해 주세요.</p></details>
+          <details class="faq-item"><summary>수도권 건강검진 비용은 보통 얼마인가요?</summary><p>병원과 검진 구성에 따라 차이가 커요. 케어핏에 공개된 시작 가격은 15만원대부터 수백만원대까지 다양하고, MRI·정밀검사·숙박이 포함된 패키지는 더 높아질 수 있어요. 공개 가격이 없는 센터는 ‘홈페이지 문의’로 표시하니 정확한 비용은 각 센터 공식 안내에서 확인하세요.</p></details>
+          <details class="faq-item"><summary>국가건강검진과 종합검진(민간 검진)은 어떻게 다른가요?</summary><p>국가건강검진(공단검진)은 국민건강보험공단이 비용을 부담하는 기본 검진으로, 대상 연령·주기에 따라 공통 항목과 성·연령별 항목, 6대 암검진을 받아요. 종합검진은 병원이 자체 구성한 유료 패키지로 초음파·MRI·내시경 등 검사 범위와 비용이 센터마다 달라요.</p></details>
+          <details class="faq-item"><summary>올해 내가 받아야 할 국가검진 항목은 어떻게 확인하나요?</summary><p>케어핏 첫 화면 위의 ‘올해 국가검진(공단검진) 내 항목 확인’을 눌러 출생연도와 성별을 고르면 일반검진 대상 차수, 공통·성별·연령별 항목, 6대 암검진을 2026년·2027년 기준으로 바로 볼 수 있어요. 2027년 1월 1일 검진분부터는 흉부 X선이 50세 이상(20~49세는 고위험 직업군 70개 직종) 기준으로 바뀌어요. 정확한 대상 여부는 국민건강보험공단(1577-1000) 또는 공단 홈페이지에서 확인하세요.</p></details>
+          <details class="faq-item"><summary>국가건강검진에서 수면내시경 비용도 포함되나요?</summary><p>아니요. 국가암검진 위내시경·대장내시경의 수면비나 용종 제거 등 추가 발생 비용은 일반적으로 본인 부담이에요. 자세한 비용은 검진기관에 문의하세요.</p></details>
+          <details class="faq-item"><summary>주말(토요일)에 검진 가능한 센터는 어떻게 찾나요?</summary><p>첫 화면의 빠른 필터에서 ‘주말’을 누르거나 검색창에 ‘토요일’을 입력하면 주말 검진이 가능한 센터만 볼 수 있어요. 토요일 운영 시간은 센터별로 다르니 공식 안내를 확인하세요.</p></details>
+          <details class="faq-item"><summary>케어핏은 특정 병원을 추천하거나 광고를 받나요?</summary><p>아니요. 케어핏은 광고·제휴 비용을 받지 않으며, 정렬은 광고와 무관하게 가격 공개(+2) · 테마 정보 공개(+1) · 이벤트 공개(+1) 합산순(동률 시 가나다순)이에요. 특정 병원을 알선하거나 할인 중개를 하지 않아요.</p></details>
+          </div>
+        </section>
+    </div>
+  </section>
+
   <section id="tab-b2b" class="hidden">
     <div class="tab-panel-head">
       <h2>기업·단체 건강검진(B2B) 문의</h2>
@@ -9857,6 +9885,10 @@
     <button type="button" class="nav-btn" data-tab="guide">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15h8M8 18h5"/></svg>
       <span>예약안내</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="howto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h7M9 12h5"/></svg>
+      <span>이용 가이드</span>
     </button>
   </div>
 </nav>
@@ -18002,7 +18034,7 @@
 // ─────────────────────────────────────────────────────────────
 
 const FILTER_DEFAULTS = { clinic: "전체", type: "전체", price: "all" };
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 5;
 const MAX_COMPARE = 4;
 const THEME_KEYS = ["value", "colon", "mri", "weekend", "event", "stay"];
 const THEME_LABELS = {
@@ -18439,9 +18471,9 @@ function renderExplore() {
     visible.sort((a, b) => (pinnedRank(a) - pinnedRank(b)) || (infoScore(b) - infoScore(a)) || a.dataset.name.localeCompare(b.dataset.name, "ko"));
   }
 
-  // 검색·필터가 없을 때만 초기 10곳 + '더 보기' 접기. 검색·필터 시에는 결과 전체를 즉시 표시.
-  const desktopWide = window.matchMedia("(min-width: 1024px)").matches;
-  const limit = (hasActiveFilter() || desktopWide) ? visible.length : Math.min(shownCount, visible.length);
+  // 2026-12-29: 데스크톱·모바일 공통 첫 화면 5곳 + '더 보기' 5곳씩. 검색·필터·정렬 결과도 5곳부터 시작한다.
+  // (HTML의 카드 118개·JSON-LD ItemList는 그대로 두므로 SEO 색인에는 영향이 없다.)
+  const limit = Math.min(shownCount, visible.length);
   exploreCards.forEach(card => { card.hidden = true; });
   visible.forEach((card, i) => {
     card.hidden = i >= limit;
@@ -18453,7 +18485,7 @@ function renderExplore() {
   if (moreBtn) {
     const remain = visible.length - limit;
     moreBtn.hidden = remain <= 0;
-    moreBtn.textContent = "더 보기 (남은 " + remain + "곳)";
+    moreBtn.textContent = "더 보기 (+" + Math.min(PAGE_SIZE, remain) + "곳 · 남은 " + remain + "곳)";
   }
   document.getElementById("exploreEmpty").classList.toggle("hidden", visible.length > 0);
   /* 특수검진 필터 활성 시 결과 영역 상단 B2B CTA 안내 바 (2026-12-25) */
@@ -18611,6 +18643,8 @@ function switchTab(tab, opts) {
   document.getElementById("tab-events").classList.toggle("hidden", tab !== "events");
   document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
   document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
+  const howtoEl = document.getElementById("tab-howto");
+  if (howtoEl) howtoEl.classList.toggle("hidden", tab !== "howto");
   document.getElementById("tab-b2b").classList.toggle("hidden", tab !== "b2b");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".top-nav .nav-link").forEach(b => b.classList.toggle("active", b.dataset.tabNav === tab));
@@ -18692,7 +18726,7 @@ function readUrlState() {
     const q = p.get("q");
     if (q) { state.query = q; if (searchInput) searchInput.value = q; }
     const tab = p.get("tab");
-    if (tab && ["explore", "events", "saved", "guide", "b2b"].indexOf(tab) !== -1) state.tab = tab;
+    if (tab && ["explore", "events", "saved", "guide", "howto", "b2b"].indexOf(tab) !== -1) state.tab = tab;
     const cmp = p.get("cmp");
     if (cmp) {
       const valid = exploreCards.map(c => c.dataset.center);
@@ -18920,6 +18954,7 @@ searchInput.addEventListener("change", () => {
 });
 sortSelect.onchange = (e) => {
   state.sort = e.target.value;
+  shownCount = PAGE_SIZE;
   cfTrack("filter_use", { filter: "sort", value: state.sort });
   renderExplore();
 };
@@ -19282,9 +19317,14 @@ document.querySelectorAll("[data-region-jump]").forEach(btn => {
     state.region = btn.dataset.regionJump;
     state.gu = "전체";
     shownCount = PAGE_SIZE;
+    // 이용 가이드 탭에서 권역을 누르면 건강검진 찾기 탭으로 전환하고 해당 권역 필터를 적용한다.
+    if (state.tab !== "explore") switchTab("explore", { scroll: false });
     cfTrack("filter_use", { filter: "region", value: state.region });
     renderExplore();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    syncUrlState();
+    const anchor = document.querySelector(".list-meta");
+    const y = anchor ? Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - 72) : 0;
+    window.scrollTo({ top: y, behavior: "smooth" });
   };
 });
 
@@ -19425,7 +19465,7 @@ const CF_TILES = {
   attrEsri: "Tiles &copy; Esri &mdash; Sources: Esri, DeLorme, HERE, MapmyIndia",
   attrOsm: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
 };
-const cfMapState = { main: null, preview: null, mainEl: null, prevEl: null, markers: {}, previewMarkers: {}, activeId: null, hoverId: null, visibleIds: [], fitTimer: null, panTimer: null, skipFit: false, resizeTimer: null };
+const cfMapState = { main: null, preview: null, mainEl: null, prevEl: null, markers: {}, previewMarkers: {}, activeId: null, hoverId: null, hoverTip: null, hoverTipId: null, visibleIds: [], fitTimer: null, panTimer: null, skipFit: false, resizeTimer: null };
 
 function cfMapAddTiles(map) {
   const base = L.tileLayer(CF_TILES.esriBase, { maxZoom: 16, maxNativeZoom: 13, attribution: CF_TILES.attrEsri });
@@ -19494,6 +19534,12 @@ function cfMapInit() {
       m.on("mouseover", () => cfMapHoverPin(id, true));
       m.on("mouseout", () => cfMapHoverPinEnd(id));
       cfMapState.markers[id] = m;
+      // 2026-12-29: 데스크톱(hover 가능한 포인터)에서 마커에 마우스를 올리면 간단한 미리보기 툴팁을 띄운다.
+      // 터치 기기(hover 없음)에서는 bindTooltip의 click 열림이 상세 팝업과 겹치므로 아예 붙이지 않는다.
+      if (cfMapHoverCapable()) {
+        m.on("mouseover", () => { if (!(m.isPopupOpen && m.isPopupOpen())) cfMapShowHoverTip(id); });
+        m.on("mouseout", () => cfMapHideHoverTip(id));
+      }
     }
     if (prevEl) {
       if (!cfMapState.preview) {
@@ -19554,6 +19600,7 @@ function cfMapApply(visible) {
   cfMapState.visibleIds = ids;
   const on = {};
   ids.forEach(id => { on[id] = true; });
+  if (cfMapState.hoverTipId && !on[cfMapState.hoverTipId]) cfMapHideHoverTip();
   const main = cfMapState.main;
   if (main) {
     Object.keys(cfMapState.markers).forEach(id => {
@@ -19658,10 +19705,65 @@ function cfMapPanTo(id, soft) {
   main.panTo(ll, { animate: true, duration: 0.35 });
 }
 
+function cfMapHoverCapable() {
+  return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+}
+
+// 지도 팝업 템플릿(.cf-pop-tpl)에서 이름·권역·종별·가격을 그대로 가져와 hover 미리보기 노드를 만든다.
+// (정적 HTML 내용만 복제하므로 스크립트가 링크나 문구를 새로 만들지 않는다.)
+function cfMapTipNode(card) {
+  const id = card.dataset.center;
+  const tpl = document.querySelector('.cf-pop-tpl[data-pop="' + id + '"]');
+  if (!tpl || !tpl.content) return null;
+  const src = tpl.content.querySelector(".cf-pop");
+  if (!src) return null;
+  const tip = src.cloneNode(true);
+  tip.className = "cf-tip";
+  tip.querySelectorAll(".cf-pop-actions").forEach(el => el.remove());
+  const meta = tip.querySelector(".cf-pop-meta");
+  if (meta) {
+    const region = REGION_LABELS[card.dataset.region] || "";
+    const clinic = card.dataset.clinic || "";
+    const parts = [region, clinic].filter(Boolean);
+    if (parts.length) meta.textContent = parts.join(" · ");
+  }
+  const node = document.createElement("div");
+  node.className = "cf-tip-wrap";
+  node.appendChild(tip);
+  return node;
+}
+
+function cfMapShowHoverTip(id) {
+  const main = cfMapState.main;
+  const ll = CF_COORDS[id];
+  if (!main || !ll || !cfMapHoverCapable()) return;
+  if (cfMapState.activeId === id) return;
+  const card = document.querySelector('#centerGrid .card[data-center="' + id + '"]');
+  if (!card) return;
+  const node = cfMapTipNode(card);
+  if (!node) return;
+  if (!cfMapState.hoverTip) {
+    cfMapState.hoverTip = L.tooltip({ className: "cf-hover-tip", direction: "auto", offset: [0, -38], opacity: 1, interactive: false });
+  }
+  cfMapState.hoverTipId = id;
+  cfMapState.hoverTip.setLatLng(ll);
+  cfMapState.hoverTip.setContent(node);
+  if (!main.hasLayer(cfMapState.hoverTip)) cfMapState.hoverTip.addTo(main);
+}
+
+function cfMapHideHoverTip(id) {
+  if (id && cfMapState.hoverTipId && cfMapState.hoverTipId !== id) return;
+  const main = cfMapState.main;
+  const tip = cfMapState.hoverTip;
+  cfMapState.hoverTipId = null;
+  if (tip && main && main.hasLayer(tip)) main.removeLayer(tip);
+}
+
 function cfMapPinClick(id) {
   const main = cfMapState.main;
   const m = cfMapState.markers[id];
   if (!main || !m) return;
+  cfMapHideHoverTip();
   cfMapHighlight(id);
   const node = cfMapPopupNode(id);
   if (node) {
@@ -19676,7 +19778,10 @@ function cfMapRevealCard(id) {
   const card = document.querySelector('#centerGrid .card[data-center="' + id + '"]');
   if (!card) return;
   if (card.hidden && cardMatches(card)) {
-    shownCount = exploreCards.length;
+    // 지도 핀을 눌러 해당 카드가 아직 접혀 있으면, 그 카드가 나올 때까지 5곳 단위로 펼친다.
+    const ord = card.style.order === "" ? NaN : Number(card.style.order);
+    const need = isFinite(ord) ? ord + 1 : exploreCards.length;
+    shownCount = Math.max(shownCount, Math.ceil(need / PAGE_SIZE) * PAGE_SIZE);
     cfMapState.skipFit = true;
     renderExplore();
   }
@@ -19708,7 +19813,22 @@ cfApplyEventExpiry();
 renderThemeCounts();
 document.body.classList.toggle("tab-explore-on", state.tab === "explore");
 if (state.tab && state.tab !== "explore") switchTab(state.tab, { initial: true });
+// 해시 링크(#faq · #regions · #nhis-guide · #guide-info)로 들어오면 이용 가이드 탭을 열고 해당 위치로 이동
+// (rss.xml·/2027-nhis/ 등 이미 배포된 외부 링크가 이용 가이드 탭으로 옮긴 뒤에도 계속 동작하도록)
+// renderAll()의 syncUrlState가 URL에서 해시를 지우기 전에 먼저 처리한다.
+cfHashOpenGuide();
+window.addEventListener("hashchange", cfHashOpenGuide);
 renderAll();
+function cfHashOpenGuide() {
+  const id = (location.hash || "").replace(/^#/, "");
+  if (["guide-info", "regions", "nhis-guide", "faq"].indexOf(id) === -1) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (state.tab !== "howto") switchTab("howto", { scroll: false });
+  setTimeout(() => {
+    try { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -68); } catch (err) {}
+  }, 80);
+}
 
 </script>
 <script>
